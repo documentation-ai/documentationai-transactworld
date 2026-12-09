@@ -1,0 +1,1360 @@
+---
+title: Synchronous
+---
+
+<br />
+
+Merchant needs to be PCI compliant in order to perform synchronous payment.
+
+In a synchronous workflow the payment data are directly sent to the server with initial payment request. That means that the transaction can be processed straight away.
+
+Your request has to include the following information:
+
+- \- Authentication Credentials
+- \- Type and amount of transactions
+- \- Payment information like card details, Payment Mode and Payment Brand
+
+For our Synchronous Workflow REST API you can use the following types of initial payments:
+
+- [Preauthorization (PA)](#preauth)
+- [Debit (DB)](#debit)
+
+---
+
+<a id="preauth"></a>
+
+## Preauthorization (PA):
+
+Preauthorization request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
+
+The `paymentType` for this request will be `PA`.
+
+You can also place a capture transaction request against a successful PA using our [Backoffice](/integration/backoffice) APIs.
+
+<br />
+
+<a id="debit"></a>
+
+## Debit (DB):
+
+Debit request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
+
+With a DB request a successfully authorized transaction gets captured immediately.
+
+The `paymentType` for this request will be `DB`. 
+
+<br /> <br />
+
+In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+<br />
+
+Merchant needs to set Authentication token in header while posting request. To generate authentication token, please refer [Auth token API](/integration/transaction-AuthToken).
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<Tabs>
+  <Tab title="VISA">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=3d1079465e8f3ffef07c086605289df1" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=01234" \
+      	-d "amount=50.00" \
+      	-d "currency=USD" \
+      	-d "orderDescriptor=Test Transaction" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.email=john.doe@xyz.com" \
+      	-d "customer.givenName=John" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "customer.birthDate=19890202" \
+      	-d "card.number= 4000000000000051" \
+      	-d "card.expiryMonth=07" \
+      	-d "card.expiryYear=2022" \
+      	-d "card.cvv=745" \
+      	-d "paymentBrand=VISA" \
+      	-d "paymentMode=CC" \
+      	-d "paymentType=DB" \
+      	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+      	-d "notificationUrl=www.merchantNotificationUrl.com" \
+      	-d "tmpl_amount=50.00" \
+      	-d "tmpl_currency=USD" \
+      	-d "recurringType=INITIAL" \
+      	-d "createRegistration=true" \
+      	-d "customer.customerId=12345" \
+      	-d "recurringDetails.isNotificationSend=1" \
+      	-d "recurringDetails.maxRecurringAmount=1000.00" \
+      	-d "recurringDetails.numberOfPayments=12" \
+      	-d "recurringDetails.frequency=UNSCHEDULED" \
+      	-d "recurringDetails.recurringConsents=1" \
+      	-d "recurringDetails.is_mit=1" \
+      	-d "merchant_website_url=https://www.abc.com"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=3d1079465e8f3ffef07c086605289df1" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=01234" +
+          "&amount=50.00" +
+          "&currency=USD" +
+          "&orderDescriptor=Test Transaction" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&customer.telnocc=+44" +
+          "&customer.phone=07730432996" +
+          "&customer.email=john.doe@xyz.com" +
+          "&customer.givenName=John" +
+          "&customer.surname=Doe" +
+          "&customer.ip=192.168.0.1" +
+          "&customer.birthDate=19890202" +
+          "&card.number= 4000000000000051" +
+          "&card.expiryMonth=07" +
+          "&card.expiryYear=2022" +
+          "&card.cvv=745" +
+          "&paymentBrand=VISA" +
+          "&paymentMode=CC" +
+          "&paymentType=DB" +
+          "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+          "&notificationUrl=www.merchantNotificationUrl.com" +
+          "&tmpl_amount=50.00" +
+          "&tmpl_currency=USD" +
+          "&recurringType=INITIAL" +
+          "&createRegistration=true" +
+          "&customer.customerId=12345" +
+          "&recurringDetails.isNotificationSend=1" +
+          "&recurringDetails.maxRecurringAmount=1000.00" +
+          "&recurringDetails.numberOfPayments=12" +
+          "&recurringDetails.frequency=UNSCHEDULED" +
+          "&recurringDetails.recurringConsents=1" +
+          "&recurringDetails.is_mit=1" +
+          "&merchant_website_url=https://www.abc.com"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=3d1079465e8f3ffef07c086605289df1"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=01234"
+      		+ "&amount=50.00"
+      		+ "&currency=USD"
+      		+ "&orderDescriptor=Test Transaction"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.email=john.doe@xyz.com"
+      		+ "&customer.givenName=John"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&customer.birthDate=19890202"
+      		+ "&card.number= 4000000000000051"
+      		+ "&card.expiryMonth=07"
+      		+ "&card.expiryYear=2022"
+      		+ "&card.cvv=745"
+      		+ "&paymentBrand=VISA"
+      		+ "&paymentMode=CC"
+      		+ "&paymentType=DB"
+      		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+      		+ "&notificationUrl=www.merchantNotificationUrl.com"
+      		+ "&tmpl_amount=50.00"
+      		+ "&tmpl_currency=USD"
+      		+ "&recurringType=INITIAL"
+      		+ "&createRegistration=true"
+      		+ "&customer.customerId=12345"
+      		+ "&recurringDetails.isNotificationSend=1"
+      		+ "&recurringDetails.maxRecurringAmount=1000.00"
+      		+ "&recurringDetails.numberOfPayments=12"
+      		+ "&recurringDetails.frequency=UNSCHEDULED"
+      		+ "&recurringDetails.recurringConsents=1"
+      		+ "&recurringDetails.is_mit=1"
+      		+ "&merchant_website_url=https://www.abc.com";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '3d1079465e8f3ffef07c086605289df1',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : ' 4000000000000051',
+      		'card.expiryMonth' : '07',
+      		'card.expiryYear' : '2022',
+      		'card.cvv' : '745',
+      		'paymentBrand' : 'VISA',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true',
+      		'customer.customerId' : '12345',
+      		'recurringDetails.isNotificationSend' : '1',
+      		'recurringDetails.maxRecurringAmount' : '1000.00',
+      		'recurringDetails.numberOfPayments' : '12',
+      		'recurringDetails.frequency' : 'UNSCHEDULED',
+      		'recurringDetails.recurringConsents' : '1',
+      		'recurringDetails.is_mit' : '1',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=3d1079465e8f3ffef07c086605289df1" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=01234" .
+      		"&amount=50.00" .
+      		"&currency=USD" .
+      		"&orderDescriptor=Test Transaction" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&customer.telnocc=+44" .
+      		"&customer.phone=07730432996" .
+      		"&customer.email=john.doe@xyz.com" .
+      		"&customer.givenName=John" .
+      		"&customer.surname=Doe" .
+      		"&customer.ip=192.168.0.1" .
+      		"&customer.birthDate=19890202" .
+      		"&card.number= 4000000000000051" .
+      		"&card.expiryMonth=07" .
+      		"&card.expiryYear=2022" .
+      		"&card.cvv=745" .
+      		"&paymentBrand=VISA" .
+      		"&paymentMode=CC" .
+      		"&paymentType=DB" .
+      		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+      		"&notificationUrl=www.merchantNotificationUrl.com" .
+      		"&tmpl_amount=50.00" .
+      		"&tmpl_currency=USD" .
+      		"&recurringType=INITIAL" .
+      		"&createRegistration=true" .
+      		"&customer.customerId=12345" .
+      		"&recurringDetails.isNotificationSend=1" .
+      		"&recurringDetails.maxRecurringAmount=1000.00" .
+      		"&recurringDetails.numberOfPayments=12" .
+      		"&recurringDetails.frequency=UNSCHEDULED" .
+      		"&recurringDetails.recurringConsents=1" .
+      		"&recurringDetails.is_mit=1" .
+      		"&merchant_website_url=https://www.abc.com";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '3d1079465e8f3ffef07c086605289df1',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : ' 4000000000000051',
+      		'card.expiryMonth' : '07',
+      		'card.expiryYear' : '2022',
+      		'card.cvv' : '745',
+      		'paymentBrand' : 'VISA',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true',
+      		'customer.customerId' : '12345',
+      		'recurringDetails.isNotificationSend' : '1',
+      		'recurringDetails.maxRecurringAmount' : '1000.00',
+      		'recurringDetails.numberOfPayments' : '12',
+      		'recurringDetails.frequency' : 'UNSCHEDULED',
+      		'recurringDetails.recurringConsents' : '1',
+      		'recurringDetails.is_mit' : '1',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '3d1079465e8f3ffef07c086605289df1',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : ' 4000000000000051',
+      		'card.expiryMonth' : '07',
+      		'card.expiryYear' : '2022',
+      		'card.cvv' : '745',
+      		'paymentBrand' : 'VISA',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true',
+      		'customer.customerId' : '12345',
+      		'recurringDetails.isNotificationSend' : '1',
+      		'recurringDetails.maxRecurringAmount' : '1000.00',
+      		'recurringDetails.numberOfPayments' : '12',
+      		'recurringDetails.frequency' : 'UNSCHEDULED',
+      		'recurringDetails.recurringConsents' : '1',
+      		'recurringDetails.is_mit' : '1',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => '3d1079465e8f3ffef07c086605289df1',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '01234',
+      		'amount' => '50.00',
+      		'currency' => 'USD',
+      		'orderDescriptor' => 'Test Transaction',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'customer.telnocc' => '+44',
+      		'customer.phone' => '07730432996',
+      		'customer.email' => 'john.doe@xyz.com',
+      		'customer.givenName' => 'John',
+      		'customer.surname' => 'Doe',
+      		'customer.ip' => '192.168.0.1',
+      		'customer.birthDate' => '19890202',
+      		'card.number' => ' 4000000000000051',
+      		'card.expiryMonth' => '07',
+      		'card.expiryYear' => '2022',
+      		'card.cvv' => '745',
+      		'paymentBrand' => 'VISA',
+      		'paymentMode' => 'CC',
+      		'paymentType' => 'DB',
+      		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' => 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' => '50.00',
+      		'tmpl_currency' => 'USD',
+      		'recurringType' => 'INITIAL',
+      		'createRegistration' => 'true',
+      		'customer.customerId' => '12345',
+      		'recurringDetails.isNotificationSend' => '1',
+      		'recurringDetails.maxRecurringAmount' => '1000.00',
+      		'recurringDetails.numberOfPayments' => '12',
+      		'recurringDetails.frequency' => 'UNSCHEDULED',
+      		'recurringDetails.recurringConsents' => '1',
+      		'recurringDetails.is_mit' => '1',
+      		'merchant_website_url' => 'https://www.abc.com'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "3d1079465e8f3ffef07c086605289df1",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "01234",
+        "amount": "50.00",
+        "currency": "USD",
+        "orderDescriptor": "Test Transaction",
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "customer": {
+          "telnocc": "+44",
+          "phone": "07730432996",
+          "email": "john.doe@xyz.com",
+          "givenName": "John",
+          "surname": "Doe",
+          "ip": "192.168.0.1",
+          "birthDate": "19890202",
+          "customerId": "12345"
+        },
+        "card": {
+          "number": " 4000000000000051",
+          "expiryMonth": "07",
+          "expiryYear": "2022",
+          "cvv": "745"
+        },
+        "paymentBrand": "VISA",
+        "paymentMode": "CC",
+        "paymentType": "DB",
+        "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+        "notificationUrl": "www.merchantNotificationUrl.com",
+        "tmpl_amount": "50.00",
+        "tmpl_currency": "USD",
+        "recurringType": "INITIAL",
+        "createRegistration": "true",
+        "recurringDetails": {
+          "isNotificationSend": "1",
+          "maxRecurringAmount": "1000.00",
+          "numberOfPayments": "12",
+          "frequency": "UNSCHEDULED",
+          "recurringConsents": "1",
+          "is_mit": "1"
+        },
+        "merchant_website_url": "https://www.abc.com"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="MC">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=01234" \
+      	-d "amount=50.00" \
+      	-d "currency=GBP" \
+      	-d "orderDescriptor=Test Transaction" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.email=john.doe@xyz.com" \
+      	-d "customer.givenName=John" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "customer.birthDate=19890202" \
+      	-d "card.number=5101082187256500" \
+      	-d "card.expiryMonth=12" \
+      	-d "card.expiryYear= 2018" \
+      	-d "card.cvv=123" \
+      	-d "paymentBrand=MC" \
+      	-d "paymentMode=CC" \
+      	-d "paymentType=DB" \
+      	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+      	-d "notificationUrl=www.merchantNotificationUrl.com" \
+      	-d "tmpl_amount=50.00" \
+      	-d "tmpl_currency=GBP" \
+      	-d "customer.customerId=12345" \
+      	-d "recurringDetails.isNotificationSend=1" \
+      	-d "recurringDetails.maxRecurringAmount=1000.00" \
+      	-d "recurringDetails.numberOfPayments=12" \
+      	-d "recurringDetails.frequency=UNSCHEDULED" \
+      	-d "recurringDetails.recurringConsents=1" \
+      	-d "recurringDetails.is_mit=1" \
+      	-d "merchant_website_url=https://www.abc.com"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=01234" +
+          "&amount=50.00" +
+          "&currency=GBP" +
+          "&orderDescriptor=Test Transaction" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&customer.telnocc=+44" +
+          "&customer.phone=07730432996" +
+          "&customer.email=john.doe@xyz.com" +
+          "&customer.givenName=John" +
+          "&customer.surname=Doe" +
+          "&customer.ip=192.168.0.1" +
+          "&customer.birthDate=19890202" +
+          "&card.number=5101082187256500" +
+          "&card.expiryMonth=12" +
+          "&card.expiryYear= 2018" +
+          "&card.cvv=123" +
+          "&paymentBrand=MC" +
+          "&paymentMode=CC" +
+          "&paymentType=DB" +
+          "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+          "&notificationUrl=www.merchantNotificationUrl.com" +
+          "&tmpl_amount=50.00" +
+          "&tmpl_currency=GBP" +
+          "&customer.customerId=12345" +
+          "&recurringDetails.isNotificationSend=1" +
+          "&recurringDetails.maxRecurringAmount=1000.00" +
+          "&recurringDetails.numberOfPayments=12" +
+          "&recurringDetails.frequency=UNSCHEDULED" +
+          "&recurringDetails.recurringConsents=1" +
+          "&recurringDetails.is_mit=1" +
+          "&merchant_website_url=https://www.abc.com"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=01234"
+      		+ "&amount=50.00"
+      		+ "&currency=GBP"
+      		+ "&orderDescriptor=Test Transaction"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.email=john.doe@xyz.com"
+      		+ "&customer.givenName=John"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&customer.birthDate=19890202"
+      		+ "&card.number=5101082187256500"
+      		+ "&card.expiryMonth=12"
+      		+ "&card.expiryYear= 2018"
+      		+ "&card.cvv=123"
+      		+ "&paymentBrand=MC"
+      		+ "&paymentMode=CC"
+      		+ "&paymentType=DB"
+      		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+      		+ "&notificationUrl=www.merchantNotificationUrl.com"
+      		+ "&tmpl_amount=50.00"
+      		+ "&tmpl_currency=GBP"
+      		+ "&customer.customerId=12345"
+      		+ "&recurringDetails.isNotificationSend=1"
+      		+ "&recurringDetails.maxRecurringAmount=1000.00"
+      		+ "&recurringDetails.numberOfPayments=12"
+      		+ "&recurringDetails.frequency=UNSCHEDULED"
+      		+ "&recurringDetails.recurringConsents=1"
+      		+ "&recurringDetails.is_mit=1"
+      		+ "&merchant_website_url=https://www.abc.com";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '5101082187256500',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : ' 2018',
+      		'card.cvv' : '123',
+      		'paymentBrand' : 'MC',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'GBP',
+      		'customer.customerId' : '12345',
+      		'recurringDetails.isNotificationSend' : '1',
+      		'recurringDetails.maxRecurringAmount' : '1000.00',
+      		'recurringDetails.numberOfPayments' : '12',
+      		'recurringDetails.frequency' : 'UNSCHEDULED',
+      		'recurringDetails.recurringConsents' : '1',
+      		'recurringDetails.is_mit' : '1',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=01234" .
+      		"&amount=50.00" .
+      		"&currency=GBP" .
+      		"&orderDescriptor=Test Transaction" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&customer.telnocc=+44" .
+      		"&customer.phone=07730432996" .
+      		"&customer.email=john.doe@xyz.com" .
+      		"&customer.givenName=John" .
+      		"&customer.surname=Doe" .
+      		"&customer.ip=192.168.0.1" .
+      		"&customer.birthDate=19890202" .
+      		"&card.number=5101082187256500" .
+      		"&card.expiryMonth=12" .
+      		"&card.expiryYear= 2018" .
+      		"&card.cvv=123" .
+      		"&paymentBrand=MC" .
+      		"&paymentMode=CC" .
+      		"&paymentType=DB" .
+      		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+      		"&notificationUrl=www.merchantNotificationUrl.com" .
+      		"&tmpl_amount=50.00" .
+      		"&tmpl_currency=GBP" .
+      		"&customer.customerId=12345" .
+      		"&recurringDetails.isNotificationSend=1" .
+      		"&recurringDetails.maxRecurringAmount=1000.00" .
+      		"&recurringDetails.numberOfPayments=12" .
+      		"&recurringDetails.frequency=UNSCHEDULED" .
+      		"&recurringDetails.recurringConsents=1" .
+      		"&recurringDetails.is_mit=1" .
+      		"&merchant_website_url=https://www.abc.com";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '5101082187256500',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : ' 2018',
+      		'card.cvv' : '123',
+      		'paymentBrand' : 'MC',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'GBP',
+      		'customer.customerId' : '12345',
+      		'recurringDetails.isNotificationSend' : '1',
+      		'recurringDetails.maxRecurringAmount' : '1000.00',
+      		'recurringDetails.numberOfPayments' : '12',
+      		'recurringDetails.frequency' : 'UNSCHEDULED',
+      		'recurringDetails.recurringConsents' : '1',
+      		'recurringDetails.is_mit' : '1',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '5101082187256500',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : ' 2018',
+      		'card.cvv' : '123',
+      		'paymentBrand' : 'MC',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'GBP',
+      		'customer.customerId' : '12345',
+      		'recurringDetails.isNotificationSend' : '1',
+      		'recurringDetails.maxRecurringAmount' : '1000.00',
+      		'recurringDetails.numberOfPayments' : '12',
+      		'recurringDetails.frequency' : 'UNSCHEDULED',
+      		'recurringDetails.recurringConsents' : '1',
+      		'recurringDetails.is_mit' : '1',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '01234',
+      		'amount' => '50.00',
+      		'currency' => 'GBP',
+      		'orderDescriptor' => 'Test Transaction',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'customer.telnocc' => '+44',
+      		'customer.phone' => '07730432996',
+      		'customer.email' => 'john.doe@xyz.com',
+      		'customer.givenName' => 'John',
+      		'customer.surname' => 'Doe',
+      		'customer.ip' => '192.168.0.1',
+      		'customer.birthDate' => '19890202',
+      		'card.number' => '5101082187256500',
+      		'card.expiryMonth' => '12',
+      		'card.expiryYear' => ' 2018',
+      		'card.cvv' => '123',
+      		'paymentBrand' => 'MC',
+      		'paymentMode' => 'CC',
+      		'paymentType' => 'DB',
+      		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' => 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' => '50.00',
+      		'tmpl_currency' => 'GBP',
+      		'customer.customerId' => '12345',
+      		'recurringDetails.isNotificationSend' => '1',
+      		'recurringDetails.maxRecurringAmount' => '1000.00',
+      		'recurringDetails.numberOfPayments' => '12',
+      		'recurringDetails.frequency' => 'UNSCHEDULED',
+      		'recurringDetails.recurringConsents' => '1',
+      		'recurringDetails.is_mit' => '1',
+      		'merchant_website_url' => 'https://www.abc.com'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "efac101d0b30bc51771567f9957cec58",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "01234",
+        "amount": "50.00",
+        "currency": "GBP",
+        "orderDescriptor": "Test Transaction",
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "customer": {
+          "telnocc": "+44",
+          "phone": "07730432996",
+          "email": "john.doe@xyz.com",
+          "givenName": "John",
+          "surname": "Doe",
+          "ip": "192.168.0.1",
+          "birthDate": "19890202",
+          "customerId": "12345"
+        },
+        "card": {
+          "number": "5101082187256500",
+          "expiryMonth": "12",
+          "expiryYear": " 2018",
+          "cvv": "123"
+        },
+        "paymentBrand": "MC",
+        "paymentMode": "CC",
+        "paymentType": "DB",
+        "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+        "notificationUrl": "www.merchantNotificationUrl.com",
+        "tmpl_amount": "50.00",
+        "tmpl_currency": "GBP",
+        "recurringDetails": {
+          "isNotificationSend": "1",
+          "maxRecurringAmount": "1000.00",
+          "numberOfPayments": "12",
+          "frequency": "UNSCHEDULED",
+          "recurringConsents": "1",
+          "is_mit": "1"
+        },
+        "merchant_website_url": "https://www.abc.com"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+## Sample Response
+
+<Tabs>
+  <Tab title="VISA">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "54279",
+       "paymentBrand": "VISA",
+       "paymentType": "DB",
+       "paymentMode": "CC",
+       "amount": "50.00",
+       "descriptor": "RestTransDescriptor",
+       "result": {
+        "code": "00001",
+        "description": "Transaction succeeded"
+       },
+       "card": {
+        "bin": "400000",
+        "last4Digits": "0051",
+        "holder": "John Doe",
+        "expiryMonth": "07",
+        "expiryYear": "2022"
+       },
+       "timestamp": "2018-06-01 16:31:36",
+       "transactionStatus": "Y",
+       "merchantTransactionId": "01234",
+       "remark": "AUTHORIZATION SUCCESS",
+       "currency": "GBP",
+       "tmpl_currency": "GBP",
+       "tmpl_amount": "50.00"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>54279</paymentId>	
+      	<paymentBrand>VISA</paymentBrand>	
+      	<paymentType>DB</paymentType>	
+      	<paymentMode>CC</paymentMode>	
+      	<amount>50.00</amount>	
+      	<descriptor>RestTransDescriptor</descriptor>	
+      	<result>	
+      		<code>00001</code>	
+      		<description>Transaction succeeded</description>	
+      	</result>
+      	<card>	
+      		<bin>400000</bin>	
+      		<last4Digits>0051</last4Digits>	
+      		<holder>John Doe</holder>	
+      		<expiryMonth>07</expiryMonth>	
+      		<expiryYear>2022</expiryYear>	
+      	</card>
+      	<timestamp>2018-06-01 16:31:36</timestamp>	
+      	<transactionStatus>Y</transactionStatus>	
+      	<merchantTransactionId>01234</merchantTransactionId>	
+      	<remark>AUTHORIZATION SUCCESS</remark>	
+      	<currency>GBP</currency>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<tmpl_amount>50.00</tmpl_amount>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="MC">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "54279",
+       "paymentBrand": "VISA",
+       "paymentType": "DB",
+       "paymentMode": "CC",
+       "amount": "50.00",
+       "descriptor": "RestTransDescriptor",
+       "result": {
+        "code": "00001",
+        "description": "Transaction succeeded"
+       },
+       "card": {
+        "bin": "400000",
+        "last4Digits": "0051",
+        "holder": "John Doe",
+        "expiryMonth": "07",
+        "expiryYear": "2022"
+       },
+       "timestamp": "2018-06-01 16:31:36",
+       "transactionStatus": "Y",
+       "merchantTransactionId": "01234",
+       "remark": "AUTHORIZATION SUCCESS",
+       "currency": "GBP",
+       "tmpl_currency": "GBP",
+       "tmpl_amount": "50.00"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>54279</paymentId>	
+      	<paymentBrand>VISA</paymentBrand>	
+      	<paymentType>DB</paymentType>	
+      	<paymentMode>CC</paymentMode>	
+      	<amount>50.00</amount>	
+      	<descriptor>RestTransDescriptor</descriptor>	
+      	<result>	
+      		<code>00001</code>	
+      		<description>Transaction succeeded</description>	
+      	</result>
+      	<card>	
+      		<bin>400000</bin>	
+      		<last4Digits>0051</last4Digits>	
+      		<holder>John Doe</holder>	
+      		<expiryMonth>07</expiryMonth>	
+      		<expiryYear>2022</expiryYear>	
+      	</card>
+      	<timestamp>2018-06-01 16:31:36</timestamp>	
+      	<transactionStatus>Y</transactionStatus>	
+      	<merchantTransactionId>01234</merchantTransactionId>	
+      	<remark>AUTHORIZATION SUCCESS</remark>	
+      	<currency>GBP</currency>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<tmpl_amount>50.00</tmpl_amount>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+<br />
+
+Below is the description of fields use for generating checksum.
+
+- memberId &lt;Merchant ID as shared by Transactworld >
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- merchantTransactionId &lt;Unique transaction ID prived by merchant>
+- amount &lt;Amount of transaction>
+
+<br />
+
+How to generate Checksum ?
+
+Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:<br />&lt;memberId>|&lt;secureKey>|&lt;merchantTransactionId>|&lt;amount>
+
+---
+
+Standard Notification/ Callback
+
+Checksum has to be calculated with following combination. <br />&lt;paymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;short status of transaction>|&lt;secret key>
+
+Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|RestTransaction01|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|secureKey|RestTransaction01|50.00";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|secureKey|RestTransaction01|50.00";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|secureKey|RestTransaction01|50.00";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---
+
+### Payment Modes and Brands
+
+Find below the list of payment modes and brands for synchronous workflow.
+
+<a id="showAllBrandsBtn"></a> Show all modes & brands

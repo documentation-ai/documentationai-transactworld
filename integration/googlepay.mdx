@@ -1,0 +1,2362 @@
+---
+title: Google Pay ™
+---
+
+<br />
+
+# Google Pay
+
+<br />
+
+Google Pay allows customers to make payments in your app or website using any credit or debit card saved to their Google Account, including those from Google Play, YouTube, Chrome, or an Android device. Use the Google Pay API to request any credit or debit card stored in your customer’s Google account.
+
+## Direct Google Pay Integration
+
+In case a direct integration with Google Pay is required, and not through Components, the following parameters should be used when working with the Google Pay integration:
+
+gateway: `transactworldcy`
+
+gatewayMerchantID: `mrchnt_{merchant_id}`
+
+Your merchant ID can be found on the dashboard on the Google pay Developer tab.
+
+### Hosts
+
+- Test:
+
+  https://sandbox.transactworld.com/
+- Live: Kindly contact to our support team
+
+---
+
+## Different Integration Options
+
+1. **Host to Host Integration & decryption at Merchant Side**
+
+   For merchants who are PCI Level 1 certified and integrating directly with Google Pay, network tokens can be decrypted by the merchant before sending to **Transactworld** for processing. In this case **tokenType=googlepayToken**.
+
+   While **Transactworld** supports both auth methods **PAN\_ONLY** and **CRYPTOGRAM\_3DS** strongly encourages the sole use of authMethod **CRYPTOGRAM\_3DS** to mitigate fraud.
+2. **Host to Host Integration & decryption at **Transactworld** side**
+
+   For merchants who are not certified or do not want to detokenize Google Pay payment data, the encrypted blob can be sent to **Transactworld** for both decryption and processing. Merchants are not exposed to PCI Scope for obtaining the Google Pay token. In this case **tokenType=googlepayEncrypted**.
+3. **Google Pay Button hosted on **Transactworld** side (Redirect Flow)**
+
+   For merchants who do not want to manage the Google Pay payment data and need Google Pay button hosted on **Transactworld** side. Merchants are not exposed to PCI Scope for obtaining the Google Pay token. In this case **tokenType=googlepayRedirect**.
+
+   In order to get it enabled, kindly contact our **Transactworld** Support Team.
+4. **Google Pay Hosted Checkout**
+
+   In order to use Google Pay hosted checkout option, you need to integrate with our [standard checkout](/integration/standard-checkout) option.
+
+   In order to get it enabled, kindly contact our **Transactworld** Support Team.
+
+---
+
+In a Google pay workflow the payment data are directly sent to the server with initial payment request. That means that the transaction can be processed straight away.
+
+Your request has to include the following information:
+
+- \- Authentication Credentials
+- \- Type and amount of transactions
+- \- Payment information like pan\_only/cryptogram\_3ds/encrypted
+
+For our Google pay Workflow REST API you can use the following types of initial payments:
+
+- [Preauthorization (PA)](#preauth)
+- [Debit (DB)](#debit)
+
+## Perform 3DS on a PAN\_ONLY Google Pay token
+
+In case of PAN Only, based on risk parameters 3D secure flow may trigger, please refer [3D workflow](/integration/3d-workflow) for more details
+
+We do provide 3DS on Google Pay PAN\_ONLY transactions. Pass [attemptThreeD](/integration/rest-api-specifications#attemptthreeD) parameter in request on every PAN\_ONLY credential returned from a Google Pay PAN\_ONLY encrypted payload to initiate 3DS verification.
+
+For more details on each parameters please refer our [API Specifications](/integration/rest-api-specifications#panonly).
+
+---
+
+<a id="preauth"></a>
+
+## Preauthorization (PA):
+
+Request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
+
+The `paymentType` for this request will be `PA`.
+
+You can also place a capture transaction request against a successful PA using our [Backoffice](/integration/backoffice) APIs.
+
+<br />
+
+<a id="debit"></a>
+
+## Debit (DB):
+
+Debit request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
+
+With a DB request a successfully authorized transaction gets captured immediately.
+
+The `paymentType` for this request will be `DB`. 
+
+<br />
+
+In our [API Specifications](/integration/rest-api-specifications#panonly) you can find a full list of parameters that can be sent in the initial request. 
+
+<br />
+
+Merchant needs to set Authentication token in header while posting request. To generate authentication token, please refer [Auth token API](/integration/transaction-AuthToken).
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<Tabs>
+  <Tab title="Googlepay Token">
+    <Tabs>
+      <Tab title="Pan only">
+        <CodeGroup>
+          ```bash title="curl"
+          curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+          curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+          	-d "authentication.memberId=11344" \
+          	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+          	-d "authentication.terminalId=1106" \
+          	-d "merchantTransactionId=01234" \
+          	-d "paymentBrand=GOOGLEPAY" \
+          	-d "paymentMode=GPAY" \
+          	-d "tokenType=googlepayToken" \
+          	-d "paymentType=DB" \
+          	-d "amount=50.00" \
+          	-d "currency=GBP" \
+          	-d "orderDescriptor=Test Transaction" \
+          	-d "shipping.country=UK" \
+          	-d "shipping.city=Aston" \
+          	-d "shipping.state=NA" \
+          	-d "shipping.postcode=CH5 3LJ" \
+          	-d "shipping.street1=19 Scrimshire Lane" \
+          	-d "customer.telnocc=+44" \
+          	-d "customer.phone=07730432996" \
+          	-d "customer.email=john.doe@xyz.com" \
+          	-d "customer.givenName=John" \
+          	-d "customer.surname=Doe" \
+          	-d "customer.ip=192.168.0.1" \
+          	-d "customer.birthDate=19890202" \
+          	-d "googlepayTokenpayload.gatewayMerchantId=googletest" \
+          	-d "googlepayTokenpayload.messageExpiration=1769454359037" \
+          	-d "googlepayTokenpayload.messageId=AH2EjtdwSP6J2P2OGggapJBhlyEkd12q6W9Vm1FIGkeOTryaLqkb4LnycYNoPMew9GwTFzd4Pc9th0B9HEnu2EzYkwEE097wPLFNaNmEspSv0b5OeZkzUQw" \
+          	-d "googlepayTokenpayload.paymentMethod=CARD" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.authMethod=PAN_ONLY" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.pan= 1111222233334444" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.expirationMonth=10" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.expirationYear=2025" \
+          	-d "googlepayTokenpayload.assuranceDetails.accountVerified=true" \
+          	-d "googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated=false" \
+          	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+          	-d "notificationUrl=www.merchantNotificationUrl.com" \
+          	-d "tmpl_amount=50.00" \
+          	-d "tmpl_currency=GBP" \
+          	-d "customer.customerId=12345" \
+          	-d "merchant_website_url=https://www.abc.com"
+          ```
+
+          ```groovy title="groovy"
+          import groovy.json.JsonSlurper
+
+          public static String request() {
+            def data = "authentication.memberId=11344" +
+              "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+              "&authentication.terminalId=1106" +
+              "&merchantTransactionId=01234" +
+              "&paymentBrand=GOOGLEPAY" +
+              "&paymentMode=GPAY" +
+              "&tokenType=googlepayToken" +
+              "&paymentType=DB" +
+              "&amount=50.00" +
+              "&currency=GBP" +
+              "&orderDescriptor=Test Transaction" +
+              "&shipping.country=UK" +
+              "&shipping.city=Aston" +
+              "&shipping.state=NA" +
+              "&shipping.postcode=CH5 3LJ" +
+              "&shipping.street1=19 Scrimshire Lane" +
+              "&customer.telnocc=+44" +
+              "&customer.phone=07730432996" +
+              "&customer.email=john.doe@xyz.com" +
+              "&customer.givenName=John" +
+              "&customer.surname=Doe" +
+              "&customer.ip=192.168.0.1" +
+              "&customer.birthDate=19890202" +
+              "&googlepayTokenpayload.gatewayMerchantId=googletest" +
+              "&googlepayTokenpayload.messageExpiration=1769454359037" +
+              "&googlepayTokenpayload.messageId=AH2EjtdwSP6J2P2OGggapJBhlyEkd12q6W9Vm1FIGkeOTryaLqkb4LnycYNoPMew9GwTFzd4Pc9th0B9HEnu2EzYkwEE097wPLFNaNmEspSv0b5OeZkzUQw" +
+              "&googlepayTokenpayload.paymentMethod=CARD" +
+              "&googlepayTokenpayload.paymentMethodDetails.authMethod=PAN_ONLY" +
+              "&googlepayTokenpayload.paymentMethodDetails.pan= 1111222233334444" +
+              "&googlepayTokenpayload.paymentMethodDetails.expirationMonth=10" +
+              "&googlepayTokenpayload.paymentMethodDetails.expirationYear=2025" +
+              "&googlepayTokenpayload.assuranceDetails.accountVerified=true" +
+              "&googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated=false" +
+              "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+              "&notificationUrl=www.merchantNotificationUrl.com" +
+              "&tmpl_amount=50.00" +
+              "&tmpl_currency=GBP" +
+              "&customer.customerId=12345" +
+              "&merchant_website_url=https://www.abc.com"
+            def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+            def connection = url.openConnection()
+            connection.setRequestMethod("POST")
+            connection.doOutput = true
+            connection.outputStream << data
+            connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+            def json = new JsonSlurper().parseText(connection.inputStream.text)
+            json
+          }
+          println request()
+          ```
+
+          ```java title="java"
+          private String request() throws IOException {
+          	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+          	httpURLConnection conn = (httpURLConnection) url.openConnection();
+          	conn.setRequestMethod("POST");
+          	conn.setDoInput(true);
+          	conn.setDoOutput(true);
+          	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+          	String data = ""
+          		+ "authentication.memberId=11344"
+          		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+          		+ "&authentication.terminalId=1106"
+          		+ "&merchantTransactionId=01234"
+          		+ "&paymentBrand=GOOGLEPAY"
+          		+ "&paymentMode=GPAY"
+          		+ "&tokenType=googlepayToken"
+          		+ "&paymentType=DB"
+          		+ "&amount=50.00"
+          		+ "&currency=GBP"
+          		+ "&orderDescriptor=Test Transaction"
+          		+ "&shipping.country=UK"
+          		+ "&shipping.city=Aston"
+          		+ "&shipping.state=NA"
+          		+ "&shipping.postcode=CH5 3LJ"
+          		+ "&shipping.street1=19 Scrimshire Lane"
+          		+ "&customer.telnocc=+44"
+          		+ "&customer.phone=07730432996"
+          		+ "&customer.email=john.doe@xyz.com"
+          		+ "&customer.givenName=John"
+          		+ "&customer.surname=Doe"
+          		+ "&customer.ip=192.168.0.1"
+          		+ "&customer.birthDate=19890202"
+          		+ "&googlepayTokenpayload.gatewayMerchantId=googletest"
+          		+ "&googlepayTokenpayload.messageExpiration=1769454359037"
+          		+ "&googlepayTokenpayload.messageId=AH2EjtdwSP6J2P2OGggapJBhlyEkd12q6W9Vm1FIGkeOTryaLqkb4LnycYNoPMew9GwTFzd4Pc9th0B9HEnu2EzYkwEE097wPLFNaNmEspSv0b5OeZkzUQw"
+          		+ "&googlepayTokenpayload.paymentMethod=CARD"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.authMethod=PAN_ONLY"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.pan= 1111222233334444"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.expirationMonth=10"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.expirationYear=2025"
+          		+ "&googlepayTokenpayload.assuranceDetails.accountVerified=true"
+          		+ "&googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated=false"
+          		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+          		+ "&notificationUrl=www.merchantNotificationUrl.com"
+          		+ "&tmpl_amount=50.00"
+          		+ "&tmpl_currency=GBP"
+          		+ "&customer.customerId=12345"
+          		+ "&merchant_website_url=https://www.abc.com";
+
+          	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+          	wr.writeBytes(data);
+          	wr.flush();
+          	wr.close();
+          	int responseCode = conn.getResponseCode();
+          	InputStream is;
+
+          	if (responseCode >= 400) is = conn.getErrorStream();
+          	else is = conn.getInputStream();
+
+          	return IOUtils.toString(is);
+          }
+          ```
+
+          ```javascript title="node.js"
+          var http = require('https');
+          var querystring = require('querystring');
+
+          function request(callback) {
+          	var path='/transactionServices/REST/v1/payments';
+          	var data = querystring.stringify( {
+          		'authentication.memberId' : '11344',
+          		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+          		'authentication.terminalId' : '1106',
+          		'merchantTransactionId' : '01234',
+          		'paymentBrand' : 'GOOGLEPAY',
+          		'paymentMode' : 'GPAY',
+          		'tokenType' : 'googlepayToken',
+          		'paymentType' : 'DB',
+          		'amount' : '50.00',
+          		'currency' : 'GBP',
+          		'orderDescriptor' : 'Test Transaction',
+          		'shipping.country' : 'UK',
+          		'shipping.city' : 'Aston',
+          		'shipping.state' : 'NA',
+          		'shipping.postcode' : 'CH5 3LJ',
+          		'shipping.street1' : '19 Scrimshire Lane',
+          		'customer.telnocc' : '+44',
+          		'customer.phone' : '07730432996',
+          		'customer.email' : 'john.doe@xyz.com',
+          		'customer.givenName' : 'John',
+          		'customer.surname' : 'Doe',
+          		'customer.ip' : '192.168.0.1',
+          		'customer.birthDate' : '19890202',
+          		'googlepayTokenpayload.gatewayMerchantId' : 'googletest',
+          		'googlepayTokenpayload.messageExpiration' : '1769454359037',
+          		'googlepayTokenpayload.messageId' : 'AH2EjtdwSP6J2P2OGggapJBhlyEkd12q6W9Vm1FIGkeOTryaLqkb4LnycYNoPMew9GwTFzd4Pc9th0B9HEnu2EzYkwEE097wPLFNaNmEspSv0b5OeZkzUQw',
+          		'googlepayTokenpayload.paymentMethod' : 'CARD',
+          		'googlepayTokenpayload.paymentMethodDetails.authMethod' : 'PAN_ONLY',
+          		'googlepayTokenpayload.paymentMethodDetails.pan' : ' 1111222233334444',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationMonth' : '10',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationYear' : '2025',
+          		'googlepayTokenpayload.assuranceDetails.accountVerified' : 'true',
+          		'googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated' : 'false',
+          		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+          		'notificationUrl' : 'www.merchantNotificationUrl.com',
+          		'tmpl_amount' : '50.00',
+          		'tmpl_currency' : 'GBP',
+          		'customer.customerId' : '12345',
+          		'merchant_website_url' : 'https://www.abc.com'
+          	});
+          	var options = {
+          		port: 443,
+          		host: 'sandbox.transactworld.com',
+          		path: path,
+          		method: 'POST',
+          		headers: {
+          			'Content-Type': 'application/x-www-form-urlencoded',
+          			'Content-Length': data.length
+          			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+          		}
+          	};
+          	var postRequest = http.request(options, function(res) {
+          		res.setEncoding('utf8');
+          		res.on('data', function (chunk) {
+          			jsonRes = JSON.parse(chunk);
+          			return callback(jsonRes);
+          		});
+          	});
+          	postRequest.write(data);
+          	postRequest.end();
+          }
+          	
+          request(function(responseData) {
+          	console.log(responseData);
+          });
+          ```
+
+          ```php title="php"
+          function request() {
+          	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+          	$data = "authentication.memberId=11344" .
+          		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+          		"&authentication.terminalId=1106" .
+          		"&merchantTransactionId=01234" .
+          		"&paymentBrand=GOOGLEPAY" .
+          		"&paymentMode=GPAY" .
+          		"&tokenType=googlepayToken" .
+          		"&paymentType=DB" .
+          		"&amount=50.00" .
+          		"&currency=GBP" .
+          		"&orderDescriptor=Test Transaction" .
+          		"&shipping.country=UK" .
+          		"&shipping.city=Aston" .
+          		"&shipping.state=NA" .
+          		"&shipping.postcode=CH5 3LJ" .
+          		"&shipping.street1=19 Scrimshire Lane" .
+          		"&customer.telnocc=+44" .
+          		"&customer.phone=07730432996" .
+          		"&customer.email=john.doe@xyz.com" .
+          		"&customer.givenName=John" .
+          		"&customer.surname=Doe" .
+          		"&customer.ip=192.168.0.1" .
+          		"&customer.birthDate=19890202" .
+          		"&googlepayTokenpayload.gatewayMerchantId=googletest" .
+          		"&googlepayTokenpayload.messageExpiration=1769454359037" .
+          		"&googlepayTokenpayload.messageId=AH2EjtdwSP6J2P2OGggapJBhlyEkd12q6W9Vm1FIGkeOTryaLqkb4LnycYNoPMew9GwTFzd4Pc9th0B9HEnu2EzYkwEE097wPLFNaNmEspSv0b5OeZkzUQw" .
+          		"&googlepayTokenpayload.paymentMethod=CARD" .
+          		"&googlepayTokenpayload.paymentMethodDetails.authMethod=PAN_ONLY" .
+          		"&googlepayTokenpayload.paymentMethodDetails.pan= 1111222233334444" .
+          		"&googlepayTokenpayload.paymentMethodDetails.expirationMonth=10" .
+          		"&googlepayTokenpayload.paymentMethodDetails.expirationYear=2025" .
+          		"&googlepayTokenpayload.assuranceDetails.accountVerified=true" .
+          		"&googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated=false" .
+          		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+          		"&notificationUrl=www.merchantNotificationUrl.com" .
+          		"&tmpl_amount=50.00" .
+          		"&tmpl_currency=GBP" .
+          		"&customer.customerId=12345" .
+          		"&merchant_website_url=https://www.abc.com";
+
+          	$ch = curl_init();
+          	curl_setopt($ch, CURLOPT_URL, $url);
+          	curl_setopt($ch, CURLOPT_POST, 1);
+          	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+          	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+          	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+          	$responseData = curl_exec($ch);
+          	if(curl_errno($ch)) {
+          		return curl_error($ch);
+          	}
+          	curl_close($ch);
+          	return $responseData;
+          }
+          $responseData = request();
+          ```
+
+          ```python title="python2.7"
+          import urllib, urllib2, json
+
+          def request():
+          	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+          	data = {
+          		'authentication.memberId' : '11344',
+          		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+          		'authentication.terminalId' : '1106',
+          		'merchantTransactionId' : '01234',
+          		'paymentBrand' : 'GOOGLEPAY',
+          		'paymentMode' : 'GPAY',
+          		'tokenType' : 'googlepayToken',
+          		'paymentType' : 'DB',
+          		'amount' : '50.00',
+          		'currency' : 'GBP',
+          		'orderDescriptor' : 'Test Transaction',
+          		'shipping.country' : 'UK',
+          		'shipping.city' : 'Aston',
+          		'shipping.state' : 'NA',
+          		'shipping.postcode' : 'CH5 3LJ',
+          		'shipping.street1' : '19 Scrimshire Lane',
+          		'customer.telnocc' : '+44',
+          		'customer.phone' : '07730432996',
+          		'customer.email' : 'john.doe@xyz.com',
+          		'customer.givenName' : 'John',
+          		'customer.surname' : 'Doe',
+          		'customer.ip' : '192.168.0.1',
+          		'customer.birthDate' : '19890202',
+          		'googlepayTokenpayload.gatewayMerchantId' : 'googletest',
+          		'googlepayTokenpayload.messageExpiration' : '1769454359037',
+          		'googlepayTokenpayload.messageId' : 'AH2EjtdwSP6J2P2OGggapJBhlyEkd12q6W9Vm1FIGkeOTryaLqkb4LnycYNoPMew9GwTFzd4Pc9th0B9HEnu2EzYkwEE097wPLFNaNmEspSv0b5OeZkzUQw',
+          		'googlepayTokenpayload.paymentMethod' : 'CARD',
+          		'googlepayTokenpayload.paymentMethodDetails.authMethod' : 'PAN_ONLY',
+          		'googlepayTokenpayload.paymentMethodDetails.pan' : ' 1111222233334444',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationMonth' : '10',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationYear' : '2025',
+          		'googlepayTokenpayload.assuranceDetails.accountVerified' : 'true',
+          		'googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated' : 'false',
+          		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+          		'notificationUrl' : 'www.merchantNotificationUrl.com',
+          		'tmpl_amount' : '50.00',
+          		'tmpl_currency' : 'GBP',
+          		'customer.customerId' : '12345',
+          		'merchant_website_url' : 'https://www.abc.com'
+          	}
+          	try:
+          		opener = urllib2.build_opener(urllib2.HTTPHandler)
+          		request = urllib2.Request(url, data=urllib.urlencode(data))
+          		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+          		request.get_method = lambda: 'POST'
+          		response = opener.open(request)
+          		return json.loads(response.read());
+          	except urllib2.HTTPError, e:
+          		return e.code;
+
+          responseData = request();
+          print responseData;
+          ```
+
+          ```python title="python3"
+          import urllib.request, urllib.parse, urllib.error, json
+
+          def request():
+          	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+          	data = {
+          		'authentication.memberId' : '11344',
+          		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+          		'authentication.terminalId' : '1106',
+          		'merchantTransactionId' : '01234',
+          		'paymentBrand' : 'GOOGLEPAY',
+          		'paymentMode' : 'GPAY',
+          		'tokenType' : 'googlepayToken',
+          		'paymentType' : 'DB',
+          		'amount' : '50.00',
+          		'currency' : 'GBP',
+          		'orderDescriptor' : 'Test Transaction',
+          		'shipping.country' : 'UK',
+          		'shipping.city' : 'Aston',
+          		'shipping.state' : 'NA',
+          		'shipping.postcode' : 'CH5 3LJ',
+          		'shipping.street1' : '19 Scrimshire Lane',
+          		'customer.telnocc' : '+44',
+          		'customer.phone' : '07730432996',
+          		'customer.email' : 'john.doe@xyz.com',
+          		'customer.givenName' : 'John',
+          		'customer.surname' : 'Doe',
+          		'customer.ip' : '192.168.0.1',
+          		'customer.birthDate' : '19890202',
+          		'googlepayTokenpayload.gatewayMerchantId' : 'googletest',
+          		'googlepayTokenpayload.messageExpiration' : '1769454359037',
+          		'googlepayTokenpayload.messageId' : 'AH2EjtdwSP6J2P2OGggapJBhlyEkd12q6W9Vm1FIGkeOTryaLqkb4LnycYNoPMew9GwTFzd4Pc9th0B9HEnu2EzYkwEE097wPLFNaNmEspSv0b5OeZkzUQw',
+          		'googlepayTokenpayload.paymentMethod' : 'CARD',
+          		'googlepayTokenpayload.paymentMethodDetails.authMethod' : 'PAN_ONLY',
+          		'googlepayTokenpayload.paymentMethodDetails.pan' : ' 1111222233334444',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationMonth' : '10',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationYear' : '2025',
+          		'googlepayTokenpayload.assuranceDetails.accountVerified' : 'true',
+          		'googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated' : 'false',
+          		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+          		'notificationUrl' : 'www.merchantNotificationUrl.com',
+          		'tmpl_amount' : '50.00',
+          		'tmpl_currency' : 'GBP',
+          		'customer.customerId' : '12345',
+          		'merchant_website_url' : 'https://www.abc.com'
+          	}
+          	try:
+          		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+          		data = urllib.parse.urlencode(data)
+          		data = data.encode('utf-8')
+          		request = urllib.request.Request(url, data)
+          		request.get_method = lambda: 'POST'
+          		response = opener.open(request)
+          		return json.loads(response.read());
+          	except urllib.error.HTTPError as e:
+          		return e.code;
+
+          responseData = request();
+          print (responseData)
+          ```
+
+          ```ruby title="ruby"
+          require 'net/https'
+          require 'uri'
+          require 'json'
+
+          def request()
+          	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+          	https = Net::HTTP.new(uri.host, uri.port)
+          	http.use_ssl = true
+          	req = Net::HTTP::Post.new(uri.path)
+          	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+          	req.set_form_data({
+          		'authentication.memberId' => '11344',
+          		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+          		'authentication.terminalId' => '1106',
+          		'merchantTransactionId' => '01234',
+          		'paymentBrand' => 'GOOGLEPAY',
+          		'paymentMode' => 'GPAY',
+          		'tokenType' => 'googlepayToken',
+          		'paymentType' => 'DB',
+          		'amount' => '50.00',
+          		'currency' => 'GBP',
+          		'orderDescriptor' => 'Test Transaction',
+          		'shipping.country' => 'UK',
+          		'shipping.city' => 'Aston',
+          		'shipping.state' => 'NA',
+          		'shipping.postcode' => 'CH5 3LJ',
+          		'shipping.street1' => '19 Scrimshire Lane',
+          		'customer.telnocc' => '+44',
+          		'customer.phone' => '07730432996',
+          		'customer.email' => 'john.doe@xyz.com',
+          		'customer.givenName' => 'John',
+          		'customer.surname' => 'Doe',
+          		'customer.ip' => '192.168.0.1',
+          		'customer.birthDate' => '19890202',
+          		'googlepayTokenpayload.gatewayMerchantId' => 'googletest',
+          		'googlepayTokenpayload.messageExpiration' => '1769454359037',
+          		'googlepayTokenpayload.messageId' => 'AH2EjtdwSP6J2P2OGggapJBhlyEkd12q6W9Vm1FIGkeOTryaLqkb4LnycYNoPMew9GwTFzd4Pc9th0B9HEnu2EzYkwEE097wPLFNaNmEspSv0b5OeZkzUQw',
+          		'googlepayTokenpayload.paymentMethod' => 'CARD',
+          		'googlepayTokenpayload.paymentMethodDetails.authMethod' => 'PAN_ONLY',
+          		'googlepayTokenpayload.paymentMethodDetails.pan' => ' 1111222233334444',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationMonth' => '10',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationYear' => '2025',
+          		'googlepayTokenpayload.assuranceDetails.accountVerified' => 'true',
+          		'googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated' => 'false',
+          		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+          		'notificationUrl' => 'www.merchantNotificationUrl.com',
+          		'tmpl_amount' => '50.00',
+          		'tmpl_currency' => 'GBP',
+          		'customer.customerId' => '12345',
+          		'merchant_website_url' => 'https://www.abc.com'
+          	})
+          	res = https.request(req)
+          	return JSON.parse(res.body)
+          end
+
+          puts request()
+          ```
+
+          ```json title="json"
+          {
+            "authentication": {
+              "memberId": "11344",
+              "checksum": "efac101d0b30bc51771567f9957cec58",
+              "terminalId": "1106"
+            },
+            "merchantTransactionId": "01234",
+            "paymentBrand": "GOOGLEPAY",
+            "paymentMode": "GPAY",
+            "tokenType": "googlepayToken",
+            "paymentType": "DB",
+            "amount": "50.00",
+            "currency": "GBP",
+            "orderDescriptor": "Test Transaction",
+            "shipping": {
+              "country": "UK",
+              "city": "Aston",
+              "state": "NA",
+              "postcode": "CH5 3LJ",
+              "street1": "19 Scrimshire Lane"
+            },
+            "customer": {
+              "telnocc": "+44",
+              "phone": "07730432996",
+              "email": "john.doe@xyz.com",
+              "givenName": "John",
+              "surname": "Doe",
+              "ip": "192.168.0.1",
+              "birthDate": "19890202",
+              "customerId": "12345"
+            },
+            "googlepayTokenpayload": {
+              "gatewayMerchantId": "googletest",
+              "messageExpiration": "1769454359037",
+              "messageId": "AH2EjtdwSP6J2P2OGggapJBhlyEkd12q6W9Vm1FIGkeOTryaLqkb4LnycYNoPMew9GwTFzd4Pc9th0B9HEnu2EzYkwEE097wPLFNaNmEspSv0b5OeZkzUQw",
+              "paymentMethod": "CARD",
+              "paymentMethodDetails": {
+                "authMethod": "PAN_ONLY",
+                "pan": " 1111222233334444",
+                "expirationMonth": "10",
+                "expirationYear": "2025"
+              },
+              "assuranceDetails": {
+                "accountVerified": "true",
+                "cardHolderAuthenticated": "false"
+              }
+            },
+            "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+            "notificationUrl": "www.merchantNotificationUrl.com",
+            "tmpl_amount": "50.00",
+            "tmpl_currency": "GBP",
+            "merchant_website_url": "https://www.abc.com"
+          }
+          ```
+        </CodeGroup>
+      </Tab>
+
+      <Tab title="Cryptogram 3ds">
+        <CodeGroup>
+          ```bash title="curl"
+          curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+          curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+          	-d "authentication.memberId=11344" \
+          	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+          	-d "authentication.terminalId=1106" \
+          	-d "merchantTransactionId=01234" \
+          	-d "paymentBrand=GOOGLEPAY" \
+          	-d "paymentMode=GPAY" \
+          	-d "tokenType=googlepayToken" \
+          	-d "paymentType=DB" \
+          	-d "amount=50.00" \
+          	-d "currency=GBP" \
+          	-d "orderDescriptor=Test Transaction" \
+          	-d "shipping.country=UK" \
+          	-d "shipping.city=Aston" \
+          	-d "shipping.state=NA" \
+          	-d "shipping.postcode=CH5 3LJ" \
+          	-d "shipping.street1=19 Scrimshire Lane" \
+          	-d "customer.telnocc=+44" \
+          	-d "customer.phone=07730432996" \
+          	-d "customer.email=john.doe@xyz.com" \
+          	-d "customer.givenName=John" \
+          	-d "customer.surname=Doe" \
+          	-d "customer.ip=192.168.0.1" \
+          	-d "customer.birthDate=19890202" \
+          	-d "googlepayTokenpayload.paymentMethod=CARD" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.authMethod=CRYPTOGRAM_3DS" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.pan= 1111222233334444" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.expirationMonth=10" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.expirationYear=2025" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.cryptogram=AAAAAA..." \
+          	-d "googlepayTokenpayload.paymentMethodDetails.eciIndicator=eci indicator" \
+          	-d "googlepayTokenpayload.paymentMethodDetails.cardFundingSource=CREDIT" \
+          	-d "googlepayTokenpayload.assuranceDetails.accountVerified=true" \
+          	-d "googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated=true" \
+          	-d "googlepayTokenpayload.gatewayMerchantId=some-merchant-id" \
+          	-d "googlepayTokenpayload.messageId=some-message-id" \
+          	-d "googlepayTokenpayload.messageExpiration=1577862000000" \
+          	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+          	-d "notificationUrl=www.merchantNotificationUrl.com" \
+          	-d "tmpl_amount=50.00" \
+          	-d "tmpl_currency=GBP" \
+          	-d "customer.customerId=12345" \
+          	-d "merchant_website_url=https://www.abc.com"
+          ```
+
+          ```groovy title="groovy"
+          import groovy.json.JsonSlurper
+
+          public static String request() {
+            def data = "authentication.memberId=11344" +
+              "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+              "&authentication.terminalId=1106" +
+              "&merchantTransactionId=01234" +
+              "&paymentBrand=GOOGLEPAY" +
+              "&paymentMode=GPAY" +
+              "&tokenType=googlepayToken" +
+              "&paymentType=DB" +
+              "&amount=50.00" +
+              "&currency=GBP" +
+              "&orderDescriptor=Test Transaction" +
+              "&shipping.country=UK" +
+              "&shipping.city=Aston" +
+              "&shipping.state=NA" +
+              "&shipping.postcode=CH5 3LJ" +
+              "&shipping.street1=19 Scrimshire Lane" +
+              "&customer.telnocc=+44" +
+              "&customer.phone=07730432996" +
+              "&customer.email=john.doe@xyz.com" +
+              "&customer.givenName=John" +
+              "&customer.surname=Doe" +
+              "&customer.ip=192.168.0.1" +
+              "&customer.birthDate=19890202" +
+              "&googlepayTokenpayload.paymentMethod=CARD" +
+              "&googlepayTokenpayload.paymentMethodDetails.authMethod=CRYPTOGRAM_3DS" +
+              "&googlepayTokenpayload.paymentMethodDetails.pan= 1111222233334444" +
+              "&googlepayTokenpayload.paymentMethodDetails.expirationMonth=10" +
+              "&googlepayTokenpayload.paymentMethodDetails.expirationYear=2025" +
+              "&googlepayTokenpayload.paymentMethodDetails.cryptogram=AAAAAA..." +
+              "&googlepayTokenpayload.paymentMethodDetails.eciIndicator=eci indicator" +
+              "&googlepayTokenpayload.paymentMethodDetails.cardFundingSource=CREDIT" +
+              "&googlepayTokenpayload.assuranceDetails.accountVerified=true" +
+              "&googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated=true" +
+              "&googlepayTokenpayload.gatewayMerchantId=some-merchant-id" +
+              "&googlepayTokenpayload.messageId=some-message-id" +
+              "&googlepayTokenpayload.messageExpiration=1577862000000" +
+              "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+              "&notificationUrl=www.merchantNotificationUrl.com" +
+              "&tmpl_amount=50.00" +
+              "&tmpl_currency=GBP" +
+              "&customer.customerId=12345" +
+              "&merchant_website_url=https://www.abc.com"
+            def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+            def connection = url.openConnection()
+            connection.setRequestMethod("POST")
+            connection.doOutput = true
+            connection.outputStream << data
+            connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+            def json = new JsonSlurper().parseText(connection.inputStream.text)
+            json
+          }
+          println request()
+          ```
+
+          ```java title="java"
+          private String request() throws IOException {
+          	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+          	httpURLConnection conn = (httpURLConnection) url.openConnection();
+          	conn.setRequestMethod("POST");
+          	conn.setDoInput(true);
+          	conn.setDoOutput(true);
+          	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+          	String data = ""
+          		+ "authentication.memberId=11344"
+          		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+          		+ "&authentication.terminalId=1106"
+          		+ "&merchantTransactionId=01234"
+          		+ "&paymentBrand=GOOGLEPAY"
+          		+ "&paymentMode=GPAY"
+          		+ "&tokenType=googlepayToken"
+          		+ "&paymentType=DB"
+          		+ "&amount=50.00"
+          		+ "&currency=GBP"
+          		+ "&orderDescriptor=Test Transaction"
+          		+ "&shipping.country=UK"
+          		+ "&shipping.city=Aston"
+          		+ "&shipping.state=NA"
+          		+ "&shipping.postcode=CH5 3LJ"
+          		+ "&shipping.street1=19 Scrimshire Lane"
+          		+ "&customer.telnocc=+44"
+          		+ "&customer.phone=07730432996"
+          		+ "&customer.email=john.doe@xyz.com"
+          		+ "&customer.givenName=John"
+          		+ "&customer.surname=Doe"
+          		+ "&customer.ip=192.168.0.1"
+          		+ "&customer.birthDate=19890202"
+          		+ "&googlepayTokenpayload.paymentMethod=CARD"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.authMethod=CRYPTOGRAM_3DS"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.pan= 1111222233334444"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.expirationMonth=10"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.expirationYear=2025"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.cryptogram=AAAAAA..."
+          		+ "&googlepayTokenpayload.paymentMethodDetails.eciIndicator=eci indicator"
+          		+ "&googlepayTokenpayload.paymentMethodDetails.cardFundingSource=CREDIT"
+          		+ "&googlepayTokenpayload.assuranceDetails.accountVerified=true"
+          		+ "&googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated=true"
+          		+ "&googlepayTokenpayload.gatewayMerchantId=some-merchant-id"
+          		+ "&googlepayTokenpayload.messageId=some-message-id"
+          		+ "&googlepayTokenpayload.messageExpiration=1577862000000"
+          		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+          		+ "&notificationUrl=www.merchantNotificationUrl.com"
+          		+ "&tmpl_amount=50.00"
+          		+ "&tmpl_currency=GBP"
+          		+ "&customer.customerId=12345"
+          		+ "&merchant_website_url=https://www.abc.com";
+
+          	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+          	wr.writeBytes(data);
+          	wr.flush();
+          	wr.close();
+          	int responseCode = conn.getResponseCode();
+          	InputStream is;
+
+          	if (responseCode >= 400) is = conn.getErrorStream();
+          	else is = conn.getInputStream();
+
+          	return IOUtils.toString(is);
+          }
+          ```
+
+          ```javascript title="node.js"
+          var http = require('https');
+          var querystring = require('querystring');
+
+          function request(callback) {
+          	var path='/transactionServices/REST/v1/payments';
+          	var data = querystring.stringify( {
+          		'authentication.memberId' : '11344',
+          		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+          		'authentication.terminalId' : '1106',
+          		'merchantTransactionId' : '01234',
+          		'paymentBrand' : 'GOOGLEPAY',
+          		'paymentMode' : 'GPAY',
+          		'tokenType' : 'googlepayToken',
+          		'paymentType' : 'DB',
+          		'amount' : '50.00',
+          		'currency' : 'GBP',
+          		'orderDescriptor' : 'Test Transaction',
+          		'shipping.country' : 'UK',
+          		'shipping.city' : 'Aston',
+          		'shipping.state' : 'NA',
+          		'shipping.postcode' : 'CH5 3LJ',
+          		'shipping.street1' : '19 Scrimshire Lane',
+          		'customer.telnocc' : '+44',
+          		'customer.phone' : '07730432996',
+          		'customer.email' : 'john.doe@xyz.com',
+          		'customer.givenName' : 'John',
+          		'customer.surname' : 'Doe',
+          		'customer.ip' : '192.168.0.1',
+          		'customer.birthDate' : '19890202',
+          		'googlepayTokenpayload.paymentMethod' : 'CARD',
+          		'googlepayTokenpayload.paymentMethodDetails.authMethod' : 'CRYPTOGRAM_3DS',
+          		'googlepayTokenpayload.paymentMethodDetails.pan' : ' 1111222233334444',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationMonth' : '10',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationYear' : '2025',
+          		'googlepayTokenpayload.paymentMethodDetails.cryptogram' : 'AAAAAA...',
+          		'googlepayTokenpayload.paymentMethodDetails.eciIndicator' : 'eci indicator',
+          		'googlepayTokenpayload.paymentMethodDetails.cardFundingSource' : 'CREDIT',
+          		'googlepayTokenpayload.assuranceDetails.accountVerified' : 'true',
+          		'googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated' : 'true',
+          		'googlepayTokenpayload.gatewayMerchantId' : 'some-merchant-id',
+          		'googlepayTokenpayload.messageId' : 'some-message-id',
+          		'googlepayTokenpayload.messageExpiration' : '1577862000000',
+          		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+          		'notificationUrl' : 'www.merchantNotificationUrl.com',
+          		'tmpl_amount' : '50.00',
+          		'tmpl_currency' : 'GBP',
+          		'customer.customerId' : '12345',
+          		'merchant_website_url' : 'https://www.abc.com'
+          	});
+          	var options = {
+          		port: 443,
+          		host: 'sandbox.transactworld.com',
+          		path: path,
+          		method: 'POST',
+          		headers: {
+          			'Content-Type': 'application/x-www-form-urlencoded',
+          			'Content-Length': data.length
+          			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+          		}
+          	};
+          	var postRequest = http.request(options, function(res) {
+          		res.setEncoding('utf8');
+          		res.on('data', function (chunk) {
+          			jsonRes = JSON.parse(chunk);
+          			return callback(jsonRes);
+          		});
+          	});
+          	postRequest.write(data);
+          	postRequest.end();
+          }
+          	
+          request(function(responseData) {
+          	console.log(responseData);
+          });
+          ```
+
+          ```php title="php"
+          function request() {
+          	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+          	$data = "authentication.memberId=11344" .
+          		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+          		"&authentication.terminalId=1106" .
+          		"&merchantTransactionId=01234" .
+          		"&paymentBrand=GOOGLEPAY" .
+          		"&paymentMode=GPAY" .
+          		"&tokenType=googlepayToken" .
+          		"&paymentType=DB" .
+          		"&amount=50.00" .
+          		"&currency=GBP" .
+          		"&orderDescriptor=Test Transaction" .
+          		"&shipping.country=UK" .
+          		"&shipping.city=Aston" .
+          		"&shipping.state=NA" .
+          		"&shipping.postcode=CH5 3LJ" .
+          		"&shipping.street1=19 Scrimshire Lane" .
+          		"&customer.telnocc=+44" .
+          		"&customer.phone=07730432996" .
+          		"&customer.email=john.doe@xyz.com" .
+          		"&customer.givenName=John" .
+          		"&customer.surname=Doe" .
+          		"&customer.ip=192.168.0.1" .
+          		"&customer.birthDate=19890202" .
+          		"&googlepayTokenpayload.paymentMethod=CARD" .
+          		"&googlepayTokenpayload.paymentMethodDetails.authMethod=CRYPTOGRAM_3DS" .
+          		"&googlepayTokenpayload.paymentMethodDetails.pan= 1111222233334444" .
+          		"&googlepayTokenpayload.paymentMethodDetails.expirationMonth=10" .
+          		"&googlepayTokenpayload.paymentMethodDetails.expirationYear=2025" .
+          		"&googlepayTokenpayload.paymentMethodDetails.cryptogram=AAAAAA..." .
+          		"&googlepayTokenpayload.paymentMethodDetails.eciIndicator=eci indicator" .
+          		"&googlepayTokenpayload.paymentMethodDetails.cardFundingSource=CREDIT" .
+          		"&googlepayTokenpayload.assuranceDetails.accountVerified=true" .
+          		"&googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated=true" .
+          		"&googlepayTokenpayload.gatewayMerchantId=some-merchant-id" .
+          		"&googlepayTokenpayload.messageId=some-message-id" .
+          		"&googlepayTokenpayload.messageExpiration=1577862000000" .
+          		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+          		"&notificationUrl=www.merchantNotificationUrl.com" .
+          		"&tmpl_amount=50.00" .
+          		"&tmpl_currency=GBP" .
+          		"&customer.customerId=12345" .
+          		"&merchant_website_url=https://www.abc.com";
+
+          	$ch = curl_init();
+          	curl_setopt($ch, CURLOPT_URL, $url);
+          	curl_setopt($ch, CURLOPT_POST, 1);
+          	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+          	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+          	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+          	$responseData = curl_exec($ch);
+          	if(curl_errno($ch)) {
+          		return curl_error($ch);
+          	}
+          	curl_close($ch);
+          	return $responseData;
+          }
+          $responseData = request();
+          ```
+
+          ```python title="python2.7"
+          import urllib, urllib2, json
+
+          def request():
+          	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+          	data = {
+          		'authentication.memberId' : '11344',
+          		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+          		'authentication.terminalId' : '1106',
+          		'merchantTransactionId' : '01234',
+          		'paymentBrand' : 'GOOGLEPAY',
+          		'paymentMode' : 'GPAY',
+          		'tokenType' : 'googlepayToken',
+          		'paymentType' : 'DB',
+          		'amount' : '50.00',
+          		'currency' : 'GBP',
+          		'orderDescriptor' : 'Test Transaction',
+          		'shipping.country' : 'UK',
+          		'shipping.city' : 'Aston',
+          		'shipping.state' : 'NA',
+          		'shipping.postcode' : 'CH5 3LJ',
+          		'shipping.street1' : '19 Scrimshire Lane',
+          		'customer.telnocc' : '+44',
+          		'customer.phone' : '07730432996',
+          		'customer.email' : 'john.doe@xyz.com',
+          		'customer.givenName' : 'John',
+          		'customer.surname' : 'Doe',
+          		'customer.ip' : '192.168.0.1',
+          		'customer.birthDate' : '19890202',
+          		'googlepayTokenpayload.paymentMethod' : 'CARD',
+          		'googlepayTokenpayload.paymentMethodDetails.authMethod' : 'CRYPTOGRAM_3DS',
+          		'googlepayTokenpayload.paymentMethodDetails.pan' : ' 1111222233334444',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationMonth' : '10',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationYear' : '2025',
+          		'googlepayTokenpayload.paymentMethodDetails.cryptogram' : 'AAAAAA...',
+          		'googlepayTokenpayload.paymentMethodDetails.eciIndicator' : 'eci indicator',
+          		'googlepayTokenpayload.paymentMethodDetails.cardFundingSource' : 'CREDIT',
+          		'googlepayTokenpayload.assuranceDetails.accountVerified' : 'true',
+          		'googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated' : 'true',
+          		'googlepayTokenpayload.gatewayMerchantId' : 'some-merchant-id',
+          		'googlepayTokenpayload.messageId' : 'some-message-id',
+          		'googlepayTokenpayload.messageExpiration' : '1577862000000',
+          		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+          		'notificationUrl' : 'www.merchantNotificationUrl.com',
+          		'tmpl_amount' : '50.00',
+          		'tmpl_currency' : 'GBP',
+          		'customer.customerId' : '12345',
+          		'merchant_website_url' : 'https://www.abc.com'
+          	}
+          	try:
+          		opener = urllib2.build_opener(urllib2.HTTPHandler)
+          		request = urllib2.Request(url, data=urllib.urlencode(data))
+          		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+          		request.get_method = lambda: 'POST'
+          		response = opener.open(request)
+          		return json.loads(response.read());
+          	except urllib2.HTTPError, e:
+          		return e.code;
+
+          responseData = request();
+          print responseData;
+          ```
+
+          ```python title="python3"
+          import urllib.request, urllib.parse, urllib.error, json
+
+          def request():
+          	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+          	data = {
+          		'authentication.memberId' : '11344',
+          		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+          		'authentication.terminalId' : '1106',
+          		'merchantTransactionId' : '01234',
+          		'paymentBrand' : 'GOOGLEPAY',
+          		'paymentMode' : 'GPAY',
+          		'tokenType' : 'googlepayToken',
+          		'paymentType' : 'DB',
+          		'amount' : '50.00',
+          		'currency' : 'GBP',
+          		'orderDescriptor' : 'Test Transaction',
+          		'shipping.country' : 'UK',
+          		'shipping.city' : 'Aston',
+          		'shipping.state' : 'NA',
+          		'shipping.postcode' : 'CH5 3LJ',
+          		'shipping.street1' : '19 Scrimshire Lane',
+          		'customer.telnocc' : '+44',
+          		'customer.phone' : '07730432996',
+          		'customer.email' : 'john.doe@xyz.com',
+          		'customer.givenName' : 'John',
+          		'customer.surname' : 'Doe',
+          		'customer.ip' : '192.168.0.1',
+          		'customer.birthDate' : '19890202',
+          		'googlepayTokenpayload.paymentMethod' : 'CARD',
+          		'googlepayTokenpayload.paymentMethodDetails.authMethod' : 'CRYPTOGRAM_3DS',
+          		'googlepayTokenpayload.paymentMethodDetails.pan' : ' 1111222233334444',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationMonth' : '10',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationYear' : '2025',
+          		'googlepayTokenpayload.paymentMethodDetails.cryptogram' : 'AAAAAA...',
+          		'googlepayTokenpayload.paymentMethodDetails.eciIndicator' : 'eci indicator',
+          		'googlepayTokenpayload.paymentMethodDetails.cardFundingSource' : 'CREDIT',
+          		'googlepayTokenpayload.assuranceDetails.accountVerified' : 'true',
+          		'googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated' : 'true',
+          		'googlepayTokenpayload.gatewayMerchantId' : 'some-merchant-id',
+          		'googlepayTokenpayload.messageId' : 'some-message-id',
+          		'googlepayTokenpayload.messageExpiration' : '1577862000000',
+          		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+          		'notificationUrl' : 'www.merchantNotificationUrl.com',
+          		'tmpl_amount' : '50.00',
+          		'tmpl_currency' : 'GBP',
+          		'customer.customerId' : '12345',
+          		'merchant_website_url' : 'https://www.abc.com'
+          	}
+          	try:
+          		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+          		data = urllib.parse.urlencode(data)
+          		data = data.encode('utf-8')
+          		request = urllib.request.Request(url, data)
+          		request.get_method = lambda: 'POST'
+          		response = opener.open(request)
+          		return json.loads(response.read());
+          	except urllib.error.HTTPError as e:
+          		return e.code;
+
+          responseData = request();
+          print (responseData)
+          ```
+
+          ```ruby title="ruby"
+          require 'net/https'
+          require 'uri'
+          require 'json'
+
+          def request()
+          	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+          	https = Net::HTTP.new(uri.host, uri.port)
+          	http.use_ssl = true
+          	req = Net::HTTP::Post.new(uri.path)
+          	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+          	req.set_form_data({
+          		'authentication.memberId' => '11344',
+          		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+          		'authentication.terminalId' => '1106',
+          		'merchantTransactionId' => '01234',
+          		'paymentBrand' => 'GOOGLEPAY',
+          		'paymentMode' => 'GPAY',
+          		'tokenType' => 'googlepayToken',
+          		'paymentType' => 'DB',
+          		'amount' => '50.00',
+          		'currency' => 'GBP',
+          		'orderDescriptor' => 'Test Transaction',
+          		'shipping.country' => 'UK',
+          		'shipping.city' => 'Aston',
+          		'shipping.state' => 'NA',
+          		'shipping.postcode' => 'CH5 3LJ',
+          		'shipping.street1' => '19 Scrimshire Lane',
+          		'customer.telnocc' => '+44',
+          		'customer.phone' => '07730432996',
+          		'customer.email' => 'john.doe@xyz.com',
+          		'customer.givenName' => 'John',
+          		'customer.surname' => 'Doe',
+          		'customer.ip' => '192.168.0.1',
+          		'customer.birthDate' => '19890202',
+          		'googlepayTokenpayload.paymentMethod' => 'CARD',
+          		'googlepayTokenpayload.paymentMethodDetails.authMethod' => 'CRYPTOGRAM_3DS',
+          		'googlepayTokenpayload.paymentMethodDetails.pan' => ' 1111222233334444',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationMonth' => '10',
+          		'googlepayTokenpayload.paymentMethodDetails.expirationYear' => '2025',
+          		'googlepayTokenpayload.paymentMethodDetails.cryptogram' => 'AAAAAA...',
+          		'googlepayTokenpayload.paymentMethodDetails.eciIndicator' => 'eci indicator',
+          		'googlepayTokenpayload.paymentMethodDetails.cardFundingSource' => 'CREDIT',
+          		'googlepayTokenpayload.assuranceDetails.accountVerified' => 'true',
+          		'googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated' => 'true',
+          		'googlepayTokenpayload.gatewayMerchantId' => 'some-merchant-id',
+          		'googlepayTokenpayload.messageId' => 'some-message-id',
+          		'googlepayTokenpayload.messageExpiration' => '1577862000000',
+          		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+          		'notificationUrl' => 'www.merchantNotificationUrl.com',
+          		'tmpl_amount' => '50.00',
+          		'tmpl_currency' => 'GBP',
+          		'customer.customerId' => '12345',
+          		'merchant_website_url' => 'https://www.abc.com'
+          	})
+          	res = https.request(req)
+          	return JSON.parse(res.body)
+          end
+
+          puts request()
+          ```
+
+          ```json title="json"
+          {
+            "authentication": {
+              "memberId": "11344",
+              "checksum": "efac101d0b30bc51771567f9957cec58",
+              "terminalId": "1106"
+            },
+            "merchantTransactionId": "01234",
+            "paymentBrand": "GOOGLEPAY",
+            "paymentMode": "GPAY",
+            "tokenType": "googlepayToken",
+            "paymentType": "DB",
+            "amount": "50.00",
+            "currency": "GBP",
+            "orderDescriptor": "Test Transaction",
+            "shipping": {
+              "country": "UK",
+              "city": "Aston",
+              "state": "NA",
+              "postcode": "CH5 3LJ",
+              "street1": "19 Scrimshire Lane"
+            },
+            "customer": {
+              "telnocc": "+44",
+              "phone": "07730432996",
+              "email": "john.doe@xyz.com",
+              "givenName": "John",
+              "surname": "Doe",
+              "ip": "192.168.0.1",
+              "birthDate": "19890202",
+              "customerId": "12345"
+            },
+            "googlepayTokenpayload": {
+              "paymentMethod": "CARD",
+              "paymentMethodDetails": {
+                "authMethod": "CRYPTOGRAM_3DS",
+                "pan": " 1111222233334444",
+                "expirationMonth": "10",
+                "expirationYear": "2025",
+                "cryptogram": "AAAAAA...",
+                "eciIndicator": "eci indicator",
+                "cardFundingSource": "CREDIT"
+              },
+              "assuranceDetails": {
+                "accountVerified": "true",
+                "cardHolderAuthenticated": "true"
+              },
+              "gatewayMerchantId": "some-merchant-id",
+              "messageId": "some-message-id",
+              "messageExpiration": "1577862000000"
+            },
+            "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+            "notificationUrl": "www.merchantNotificationUrl.com",
+            "tmpl_amount": "50.00",
+            "tmpl_currency": "GBP",
+            "merchant_website_url": "https://www.abc.com"
+          }
+          ```
+        </CodeGroup>
+      </Tab>
+    </Tabs>
+  </Tab>
+
+  <Tab title="Googlepay Encrypted">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=01234" \
+      	-d "paymentBrand=GOOGLEPAY" \
+      	-d "paymentMode=GPAY" \
+      	-d "tokenType=googlepayEncrypted" \
+      	-d "paymentType=DB" \
+      	-d "amount=50.00" \
+      	-d "currency=GBP" \
+      	-d "orderDescriptor=Test Transaction" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.email=john.doe@xyz.com" \
+      	-d "customer.givenName=John" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "customer.birthDate=19890202" \
+      	-d "googlepayEncryptedpayload.encryptedToken={"signature":"MEUCIDrJz4KQV1QmLm+5lWksMr8ZSpEVxE8aFOT6wIxUDA2oAiEA8am6CPusWWO8gVuSVQa8LmIcmc8TR/d6bNjPSeHmoKY\u003d","intermediateSigningKey":{"signedKey":"{\"keyValue\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ7AkkpyYWxKlyGbzB8EIh9jmq9Bc1Gqs1VaPNgp5swkR0f+Z5HTmudKnIhbS+TOrgIH1LXIeYZdcG5GOtbyFIw\\u003d\\u003d\",\"keyExpiration\":\"1791021962408\"}","signatures":["MEUCIFoLroD11R7ydWNxl1zcKbYQlOwg6A8jPBBsGC8sPU3OAiEAu1T/NQiK0wBzMW2t5CDKd/6AtqpfSmKNU9yQ0qSqJKQ\u003d"]},"protocolVersion":"ECv2","signedMessage":"{\"encryptedMessage\":\"8FItOTZ4BCX244dUuOqon2iy3hiGrD5fAG5DJhhfGKV9E5ct+/0BYdTe8QWy3L+EcC09kUelH9YF96dBdx9tCznClasXM9TOnwYXLWPX04jhP2rrZLyJ63IVwuE+Yd2llsjUHJuRj+EGSzvjXgVrGWet0Nz3cKK7Bh5qWtb1RpMGqjrhUYc8fwqGZ2v6RxUoBzZjntW4m2OJ+caITLyOBPvmdrzPY2PBbhPDx66u61arOEJS9MwwAJV+sbCuivlu41tRUydbGGp2khMVZTcww3Cz0Rcd1OCydNRfQa9tqncAlKoW9a6jWDpy3md+RoBtwm07Guc+fVY/Vy9UnYQ37q6g+rh2eKs325FLZihmF+W1vpCzXl9NaAc6OpYD+H/YCb5Z3u8mqS0aAxcLZD9DdQ9HQ5XQCqGO9FXDQ32DCp/4MUbhT4R+ypOpcQ1onndOF1QHw6u8tvJnWtT5XMYMK2dr420GvEAL/AWOgVhd/2T867HxsyPZD8Y1fzy4msXJdJSjg9bAI/sIy0DdzX2v1BRmXQtMQJeVmx3BSzQoA4KBM3klWZK+P8cWF/lADjq7kh6aTCc3ZW/X1tImOQ\\u003d\\u003d\",\"ephemeralPublicKey\":\"BE/78H8VW+RZoWsy+s4M/ev7BaI2JWsrckvogyINFbkTu84NgA8V2jgu/e75Xj3Bzq6tSRWmOQ0FXN2STPgZc8I\\u003d\",\"tag\":\"BNtkpR9LNzeR1X6SnJs4qleYr5SBCCiZg7zjVPbDZik\\u003d\"}"}" \
+      	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+      	-d "notificationUrl=www.merchantNotificationUrl.com" \
+      	-d "tmpl_amount=50.00" \
+      	-d "tmpl_currency=GBP" \
+      	-d "customer.customerId=12345" \
+      	-d "merchant_website_url=https://www.abc.com"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=01234" +
+          "&paymentBrand=GOOGLEPAY" +
+          "&paymentMode=GPAY" +
+          "&tokenType=googlepayEncrypted" +
+          "&paymentType=DB" +
+          "&amount=50.00" +
+          "&currency=GBP" +
+          "&orderDescriptor=Test Transaction" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&customer.telnocc=+44" +
+          "&customer.phone=07730432996" +
+          "&customer.email=john.doe@xyz.com" +
+          "&customer.givenName=John" +
+          "&customer.surname=Doe" +
+          "&customer.ip=192.168.0.1" +
+          "&customer.birthDate=19890202" +
+          "&googlepayEncryptedpayload.encryptedToken={"signature":"MEUCIDrJz4KQV1QmLm+5lWksMr8ZSpEVxE8aFOT6wIxUDA2oAiEA8am6CPusWWO8gVuSVQa8LmIcmc8TR/d6bNjPSeHmoKY\u003d","intermediateSigningKey":{"signedKey":"{\"keyValue\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ7AkkpyYWxKlyGbzB8EIh9jmq9Bc1Gqs1VaPNgp5swkR0f+Z5HTmudKnIhbS+TOrgIH1LXIeYZdcG5GOtbyFIw\\u003d\\u003d\",\"keyExpiration\":\"1791021962408\"}","signatures":["MEUCIFoLroD11R7ydWNxl1zcKbYQlOwg6A8jPBBsGC8sPU3OAiEAu1T/NQiK0wBzMW2t5CDKd/6AtqpfSmKNU9yQ0qSqJKQ\u003d"]},"protocolVersion":"ECv2","signedMessage":"{\"encryptedMessage\":\"8FItOTZ4BCX244dUuOqon2iy3hiGrD5fAG5DJhhfGKV9E5ct+/0BYdTe8QWy3L+EcC09kUelH9YF96dBdx9tCznClasXM9TOnwYXLWPX04jhP2rrZLyJ63IVwuE+Yd2llsjUHJuRj+EGSzvjXgVrGWet0Nz3cKK7Bh5qWtb1RpMGqjrhUYc8fwqGZ2v6RxUoBzZjntW4m2OJ+caITLyOBPvmdrzPY2PBbhPDx66u61arOEJS9MwwAJV+sbCuivlu41tRUydbGGp2khMVZTcww3Cz0Rcd1OCydNRfQa9tqncAlKoW9a6jWDpy3md+RoBtwm07Guc+fVY/Vy9UnYQ37q6g+rh2eKs325FLZihmF+W1vpCzXl9NaAc6OpYD+H/YCb5Z3u8mqS0aAxcLZD9DdQ9HQ5XQCqGO9FXDQ32DCp/4MUbhT4R+ypOpcQ1onndOF1QHw6u8tvJnWtT5XMYMK2dr420GvEAL/AWOgVhd/2T867HxsyPZD8Y1fzy4msXJdJSjg9bAI/sIy0DdzX2v1BRmXQtMQJeVmx3BSzQoA4KBM3klWZK+P8cWF/lADjq7kh6aTCc3ZW/X1tImOQ\\u003d\\u003d\",\"ephemeralPublicKey\":\"BE/78H8VW+RZoWsy+s4M/ev7BaI2JWsrckvogyINFbkTu84NgA8V2jgu/e75Xj3Bzq6tSRWmOQ0FXN2STPgZc8I\\u003d\",\"tag\":\"BNtkpR9LNzeR1X6SnJs4qleYr5SBCCiZg7zjVPbDZik\\u003d\"}"}" +
+          "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+          "&notificationUrl=www.merchantNotificationUrl.com" +
+          "&tmpl_amount=50.00" +
+          "&tmpl_currency=GBP" +
+          "&customer.customerId=12345" +
+          "&merchant_website_url=https://www.abc.com"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=01234"
+      		+ "&paymentBrand=GOOGLEPAY"
+      		+ "&paymentMode=GPAY"
+      		+ "&tokenType=googlepayEncrypted"
+      		+ "&paymentType=DB"
+      		+ "&amount=50.00"
+      		+ "&currency=GBP"
+      		+ "&orderDescriptor=Test Transaction"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.email=john.doe@xyz.com"
+      		+ "&customer.givenName=John"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&customer.birthDate=19890202"
+      		+ "&googlepayEncryptedpayload.encryptedToken={"signature":"MEUCIDrJz4KQV1QmLm+5lWksMr8ZSpEVxE8aFOT6wIxUDA2oAiEA8am6CPusWWO8gVuSVQa8LmIcmc8TR/d6bNjPSeHmoKY\u003d","intermediateSigningKey":{"signedKey":"{\"keyValue\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ7AkkpyYWxKlyGbzB8EIh9jmq9Bc1Gqs1VaPNgp5swkR0f+Z5HTmudKnIhbS+TOrgIH1LXIeYZdcG5GOtbyFIw\\u003d\\u003d\",\"keyExpiration\":\"1791021962408\"}","signatures":["MEUCIFoLroD11R7ydWNxl1zcKbYQlOwg6A8jPBBsGC8sPU3OAiEAu1T/NQiK0wBzMW2t5CDKd/6AtqpfSmKNU9yQ0qSqJKQ\u003d"]},"protocolVersion":"ECv2","signedMessage":"{\"encryptedMessage\":\"8FItOTZ4BCX244dUuOqon2iy3hiGrD5fAG5DJhhfGKV9E5ct+/0BYdTe8QWy3L+EcC09kUelH9YF96dBdx9tCznClasXM9TOnwYXLWPX04jhP2rrZLyJ63IVwuE+Yd2llsjUHJuRj+EGSzvjXgVrGWet0Nz3cKK7Bh5qWtb1RpMGqjrhUYc8fwqGZ2v6RxUoBzZjntW4m2OJ+caITLyOBPvmdrzPY2PBbhPDx66u61arOEJS9MwwAJV+sbCuivlu41tRUydbGGp2khMVZTcww3Cz0Rcd1OCydNRfQa9tqncAlKoW9a6jWDpy3md+RoBtwm07Guc+fVY/Vy9UnYQ37q6g+rh2eKs325FLZihmF+W1vpCzXl9NaAc6OpYD+H/YCb5Z3u8mqS0aAxcLZD9DdQ9HQ5XQCqGO9FXDQ32DCp/4MUbhT4R+ypOpcQ1onndOF1QHw6u8tvJnWtT5XMYMK2dr420GvEAL/AWOgVhd/2T867HxsyPZD8Y1fzy4msXJdJSjg9bAI/sIy0DdzX2v1BRmXQtMQJeVmx3BSzQoA4KBM3klWZK+P8cWF/lADjq7kh6aTCc3ZW/X1tImOQ\\u003d\\u003d\",\"ephemeralPublicKey\":\"BE/78H8VW+RZoWsy+s4M/ev7BaI2JWsrckvogyINFbkTu84NgA8V2jgu/e75Xj3Bzq6tSRWmOQ0FXN2STPgZc8I\\u003d\",\"tag\":\"BNtkpR9LNzeR1X6SnJs4qleYr5SBCCiZg7zjVPbDZik\\u003d\"}"}"
+      		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+      		+ "&notificationUrl=www.merchantNotificationUrl.com"
+      		+ "&tmpl_amount=50.00"
+      		+ "&tmpl_currency=GBP"
+      		+ "&customer.customerId=12345"
+      		+ "&merchant_website_url=https://www.abc.com";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'GOOGLEPAY',
+      		'paymentMode' : 'GPAY',
+      		'tokenType' : 'googlepayEncrypted',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'googlepayEncryptedpayload.encryptedToken' : '{"signature":"MEUCIDrJz4KQV1QmLm+5lWksMr8ZSpEVxE8aFOT6wIxUDA2oAiEA8am6CPusWWO8gVuSVQa8LmIcmc8TR/d6bNjPSeHmoKY\u003d","intermediateSigningKey":{"signedKey":"{\"keyValue\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ7AkkpyYWxKlyGbzB8EIh9jmq9Bc1Gqs1VaPNgp5swkR0f+Z5HTmudKnIhbS+TOrgIH1LXIeYZdcG5GOtbyFIw\\u003d\\u003d\",\"keyExpiration\":\"1791021962408\"}","signatures":["MEUCIFoLroD11R7ydWNxl1zcKbYQlOwg6A8jPBBsGC8sPU3OAiEAu1T/NQiK0wBzMW2t5CDKd/6AtqpfSmKNU9yQ0qSqJKQ\u003d"]},"protocolVersion":"ECv2","signedMessage":"{\"encryptedMessage\":\"8FItOTZ4BCX244dUuOqon2iy3hiGrD5fAG5DJhhfGKV9E5ct+/0BYdTe8QWy3L+EcC09kUelH9YF96dBdx9tCznClasXM9TOnwYXLWPX04jhP2rrZLyJ63IVwuE+Yd2llsjUHJuRj+EGSzvjXgVrGWet0Nz3cKK7Bh5qWtb1RpMGqjrhUYc8fwqGZ2v6RxUoBzZjntW4m2OJ+caITLyOBPvmdrzPY2PBbhPDx66u61arOEJS9MwwAJV+sbCuivlu41tRUydbGGp2khMVZTcww3Cz0Rcd1OCydNRfQa9tqncAlKoW9a6jWDpy3md+RoBtwm07Guc+fVY/Vy9UnYQ37q6g+rh2eKs325FLZihmF+W1vpCzXl9NaAc6OpYD+H/YCb5Z3u8mqS0aAxcLZD9DdQ9HQ5XQCqGO9FXDQ32DCp/4MUbhT4R+ypOpcQ1onndOF1QHw6u8tvJnWtT5XMYMK2dr420GvEAL/AWOgVhd/2T867HxsyPZD8Y1fzy4msXJdJSjg9bAI/sIy0DdzX2v1BRmXQtMQJeVmx3BSzQoA4KBM3klWZK+P8cWF/lADjq7kh6aTCc3ZW/X1tImOQ\\u003d\\u003d\",\"ephemeralPublicKey\":\"BE/78H8VW+RZoWsy+s4M/ev7BaI2JWsrckvogyINFbkTu84NgA8V2jgu/e75Xj3Bzq6tSRWmOQ0FXN2STPgZc8I\\u003d\",\"tag\":\"BNtkpR9LNzeR1X6SnJs4qleYr5SBCCiZg7zjVPbDZik\\u003d\"}"}',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'GBP',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=01234" .
+      		"&paymentBrand=GOOGLEPAY" .
+      		"&paymentMode=GPAY" .
+      		"&tokenType=googlepayEncrypted" .
+      		"&paymentType=DB" .
+      		"&amount=50.00" .
+      		"&currency=GBP" .
+      		"&orderDescriptor=Test Transaction" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&customer.telnocc=+44" .
+      		"&customer.phone=07730432996" .
+      		"&customer.email=john.doe@xyz.com" .
+      		"&customer.givenName=John" .
+      		"&customer.surname=Doe" .
+      		"&customer.ip=192.168.0.1" .
+      		"&customer.birthDate=19890202" .
+      		"&googlepayEncryptedpayload.encryptedToken={"signature":"MEUCIDrJz4KQV1QmLm+5lWksMr8ZSpEVxE8aFOT6wIxUDA2oAiEA8am6CPusWWO8gVuSVQa8LmIcmc8TR/d6bNjPSeHmoKY\u003d","intermediateSigningKey":{"signedKey":"{\"keyValue\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ7AkkpyYWxKlyGbzB8EIh9jmq9Bc1Gqs1VaPNgp5swkR0f+Z5HTmudKnIhbS+TOrgIH1LXIeYZdcG5GOtbyFIw\\u003d\\u003d\",\"keyExpiration\":\"1791021962408\"}","signatures":["MEUCIFoLroD11R7ydWNxl1zcKbYQlOwg6A8jPBBsGC8sPU3OAiEAu1T/NQiK0wBzMW2t5CDKd/6AtqpfSmKNU9yQ0qSqJKQ\u003d"]},"protocolVersion":"ECv2","signedMessage":"{\"encryptedMessage\":\"8FItOTZ4BCX244dUuOqon2iy3hiGrD5fAG5DJhhfGKV9E5ct+/0BYdTe8QWy3L+EcC09kUelH9YF96dBdx9tCznClasXM9TOnwYXLWPX04jhP2rrZLyJ63IVwuE+Yd2llsjUHJuRj+EGSzvjXgVrGWet0Nz3cKK7Bh5qWtb1RpMGqjrhUYc8fwqGZ2v6RxUoBzZjntW4m2OJ+caITLyOBPvmdrzPY2PBbhPDx66u61arOEJS9MwwAJV+sbCuivlu41tRUydbGGp2khMVZTcww3Cz0Rcd1OCydNRfQa9tqncAlKoW9a6jWDpy3md+RoBtwm07Guc+fVY/Vy9UnYQ37q6g+rh2eKs325FLZihmF+W1vpCzXl9NaAc6OpYD+H/YCb5Z3u8mqS0aAxcLZD9DdQ9HQ5XQCqGO9FXDQ32DCp/4MUbhT4R+ypOpcQ1onndOF1QHw6u8tvJnWtT5XMYMK2dr420GvEAL/AWOgVhd/2T867HxsyPZD8Y1fzy4msXJdJSjg9bAI/sIy0DdzX2v1BRmXQtMQJeVmx3BSzQoA4KBM3klWZK+P8cWF/lADjq7kh6aTCc3ZW/X1tImOQ\\u003d\\u003d\",\"ephemeralPublicKey\":\"BE/78H8VW+RZoWsy+s4M/ev7BaI2JWsrckvogyINFbkTu84NgA8V2jgu/e75Xj3Bzq6tSRWmOQ0FXN2STPgZc8I\\u003d\",\"tag\":\"BNtkpR9LNzeR1X6SnJs4qleYr5SBCCiZg7zjVPbDZik\\u003d\"}"}" .
+      		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+      		"&notificationUrl=www.merchantNotificationUrl.com" .
+      		"&tmpl_amount=50.00" .
+      		"&tmpl_currency=GBP" .
+      		"&customer.customerId=12345" .
+      		"&merchant_website_url=https://www.abc.com";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'GOOGLEPAY',
+      		'paymentMode' : 'GPAY',
+      		'tokenType' : 'googlepayEncrypted',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'googlepayEncryptedpayload.encryptedToken' : '{"signature":"MEUCIDrJz4KQV1QmLm+5lWksMr8ZSpEVxE8aFOT6wIxUDA2oAiEA8am6CPusWWO8gVuSVQa8LmIcmc8TR/d6bNjPSeHmoKY\u003d","intermediateSigningKey":{"signedKey":"{\"keyValue\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ7AkkpyYWxKlyGbzB8EIh9jmq9Bc1Gqs1VaPNgp5swkR0f+Z5HTmudKnIhbS+TOrgIH1LXIeYZdcG5GOtbyFIw\\u003d\\u003d\",\"keyExpiration\":\"1791021962408\"}","signatures":["MEUCIFoLroD11R7ydWNxl1zcKbYQlOwg6A8jPBBsGC8sPU3OAiEAu1T/NQiK0wBzMW2t5CDKd/6AtqpfSmKNU9yQ0qSqJKQ\u003d"]},"protocolVersion":"ECv2","signedMessage":"{\"encryptedMessage\":\"8FItOTZ4BCX244dUuOqon2iy3hiGrD5fAG5DJhhfGKV9E5ct+/0BYdTe8QWy3L+EcC09kUelH9YF96dBdx9tCznClasXM9TOnwYXLWPX04jhP2rrZLyJ63IVwuE+Yd2llsjUHJuRj+EGSzvjXgVrGWet0Nz3cKK7Bh5qWtb1RpMGqjrhUYc8fwqGZ2v6RxUoBzZjntW4m2OJ+caITLyOBPvmdrzPY2PBbhPDx66u61arOEJS9MwwAJV+sbCuivlu41tRUydbGGp2khMVZTcww3Cz0Rcd1OCydNRfQa9tqncAlKoW9a6jWDpy3md+RoBtwm07Guc+fVY/Vy9UnYQ37q6g+rh2eKs325FLZihmF+W1vpCzXl9NaAc6OpYD+H/YCb5Z3u8mqS0aAxcLZD9DdQ9HQ5XQCqGO9FXDQ32DCp/4MUbhT4R+ypOpcQ1onndOF1QHw6u8tvJnWtT5XMYMK2dr420GvEAL/AWOgVhd/2T867HxsyPZD8Y1fzy4msXJdJSjg9bAI/sIy0DdzX2v1BRmXQtMQJeVmx3BSzQoA4KBM3klWZK+P8cWF/lADjq7kh6aTCc3ZW/X1tImOQ\\u003d\\u003d\",\"ephemeralPublicKey\":\"BE/78H8VW+RZoWsy+s4M/ev7BaI2JWsrckvogyINFbkTu84NgA8V2jgu/e75Xj3Bzq6tSRWmOQ0FXN2STPgZc8I\\u003d\",\"tag\":\"BNtkpR9LNzeR1X6SnJs4qleYr5SBCCiZg7zjVPbDZik\\u003d\"}"}',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'GBP',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'GOOGLEPAY',
+      		'paymentMode' : 'GPAY',
+      		'tokenType' : 'googlepayEncrypted',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'googlepayEncryptedpayload.encryptedToken' : '{"signature":"MEUCIDrJz4KQV1QmLm+5lWksMr8ZSpEVxE8aFOT6wIxUDA2oAiEA8am6CPusWWO8gVuSVQa8LmIcmc8TR/d6bNjPSeHmoKY\u003d","intermediateSigningKey":{"signedKey":"{\"keyValue\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ7AkkpyYWxKlyGbzB8EIh9jmq9Bc1Gqs1VaPNgp5swkR0f+Z5HTmudKnIhbS+TOrgIH1LXIeYZdcG5GOtbyFIw\\u003d\\u003d\",\"keyExpiration\":\"1791021962408\"}","signatures":["MEUCIFoLroD11R7ydWNxl1zcKbYQlOwg6A8jPBBsGC8sPU3OAiEAu1T/NQiK0wBzMW2t5CDKd/6AtqpfSmKNU9yQ0qSqJKQ\u003d"]},"protocolVersion":"ECv2","signedMessage":"{\"encryptedMessage\":\"8FItOTZ4BCX244dUuOqon2iy3hiGrD5fAG5DJhhfGKV9E5ct+/0BYdTe8QWy3L+EcC09kUelH9YF96dBdx9tCznClasXM9TOnwYXLWPX04jhP2rrZLyJ63IVwuE+Yd2llsjUHJuRj+EGSzvjXgVrGWet0Nz3cKK7Bh5qWtb1RpMGqjrhUYc8fwqGZ2v6RxUoBzZjntW4m2OJ+caITLyOBPvmdrzPY2PBbhPDx66u61arOEJS9MwwAJV+sbCuivlu41tRUydbGGp2khMVZTcww3Cz0Rcd1OCydNRfQa9tqncAlKoW9a6jWDpy3md+RoBtwm07Guc+fVY/Vy9UnYQ37q6g+rh2eKs325FLZihmF+W1vpCzXl9NaAc6OpYD+H/YCb5Z3u8mqS0aAxcLZD9DdQ9HQ5XQCqGO9FXDQ32DCp/4MUbhT4R+ypOpcQ1onndOF1QHw6u8tvJnWtT5XMYMK2dr420GvEAL/AWOgVhd/2T867HxsyPZD8Y1fzy4msXJdJSjg9bAI/sIy0DdzX2v1BRmXQtMQJeVmx3BSzQoA4KBM3klWZK+P8cWF/lADjq7kh6aTCc3ZW/X1tImOQ\\u003d\\u003d\",\"ephemeralPublicKey\":\"BE/78H8VW+RZoWsy+s4M/ev7BaI2JWsrckvogyINFbkTu84NgA8V2jgu/e75Xj3Bzq6tSRWmOQ0FXN2STPgZc8I\\u003d\",\"tag\":\"BNtkpR9LNzeR1X6SnJs4qleYr5SBCCiZg7zjVPbDZik\\u003d\"}"}',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'GBP',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '01234',
+      		'paymentBrand' => 'GOOGLEPAY',
+      		'paymentMode' => 'GPAY',
+      		'tokenType' => 'googlepayEncrypted',
+      		'paymentType' => 'DB',
+      		'amount' => '50.00',
+      		'currency' => 'GBP',
+      		'orderDescriptor' => 'Test Transaction',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'customer.telnocc' => '+44',
+      		'customer.phone' => '07730432996',
+      		'customer.email' => 'john.doe@xyz.com',
+      		'customer.givenName' => 'John',
+      		'customer.surname' => 'Doe',
+      		'customer.ip' => '192.168.0.1',
+      		'customer.birthDate' => '19890202',
+      		'googlepayEncryptedpayload.encryptedToken' => '{"signature":"MEUCIDrJz4KQV1QmLm+5lWksMr8ZSpEVxE8aFOT6wIxUDA2oAiEA8am6CPusWWO8gVuSVQa8LmIcmc8TR/d6bNjPSeHmoKY\u003d","intermediateSigningKey":{"signedKey":"{\"keyValue\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ7AkkpyYWxKlyGbzB8EIh9jmq9Bc1Gqs1VaPNgp5swkR0f+Z5HTmudKnIhbS+TOrgIH1LXIeYZdcG5GOtbyFIw\\u003d\\u003d\",\"keyExpiration\":\"1791021962408\"}","signatures":["MEUCIFoLroD11R7ydWNxl1zcKbYQlOwg6A8jPBBsGC8sPU3OAiEAu1T/NQiK0wBzMW2t5CDKd/6AtqpfSmKNU9yQ0qSqJKQ\u003d"]},"protocolVersion":"ECv2","signedMessage":"{\"encryptedMessage\":\"8FItOTZ4BCX244dUuOqon2iy3hiGrD5fAG5DJhhfGKV9E5ct+/0BYdTe8QWy3L+EcC09kUelH9YF96dBdx9tCznClasXM9TOnwYXLWPX04jhP2rrZLyJ63IVwuE+Yd2llsjUHJuRj+EGSzvjXgVrGWet0Nz3cKK7Bh5qWtb1RpMGqjrhUYc8fwqGZ2v6RxUoBzZjntW4m2OJ+caITLyOBPvmdrzPY2PBbhPDx66u61arOEJS9MwwAJV+sbCuivlu41tRUydbGGp2khMVZTcww3Cz0Rcd1OCydNRfQa9tqncAlKoW9a6jWDpy3md+RoBtwm07Guc+fVY/Vy9UnYQ37q6g+rh2eKs325FLZihmF+W1vpCzXl9NaAc6OpYD+H/YCb5Z3u8mqS0aAxcLZD9DdQ9HQ5XQCqGO9FXDQ32DCp/4MUbhT4R+ypOpcQ1onndOF1QHw6u8tvJnWtT5XMYMK2dr420GvEAL/AWOgVhd/2T867HxsyPZD8Y1fzy4msXJdJSjg9bAI/sIy0DdzX2v1BRmXQtMQJeVmx3BSzQoA4KBM3klWZK+P8cWF/lADjq7kh6aTCc3ZW/X1tImOQ\\u003d\\u003d\",\"ephemeralPublicKey\":\"BE/78H8VW+RZoWsy+s4M/ev7BaI2JWsrckvogyINFbkTu84NgA8V2jgu/e75Xj3Bzq6tSRWmOQ0FXN2STPgZc8I\\u003d\",\"tag\":\"BNtkpR9LNzeR1X6SnJs4qleYr5SBCCiZg7zjVPbDZik\\u003d\"}"}',
+      		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' => 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' => '50.00',
+      		'tmpl_currency' => 'GBP',
+      		'customer.customerId' => '12345',
+      		'merchant_website_url' => 'https://www.abc.com'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "efac101d0b30bc51771567f9957cec58",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "01234",
+        "paymentBrand": "GOOGLEPAY",
+        "paymentMode": "GPAY",
+        "tokenType": "googlepayEncrypted",
+        "paymentType": "DB",
+        "amount": "50.00",
+        "currency": "GBP",
+        "orderDescriptor": "Test Transaction",
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "customer": {
+          "telnocc": "+44",
+          "phone": "07730432996",
+          "email": "john.doe@xyz.com",
+          "givenName": "John",
+          "surname": "Doe",
+          "ip": "192.168.0.1",
+          "birthDate": "19890202",
+          "customerId": "12345"
+        },
+        "googlepayEncryptedpayload": {
+          "encryptedToken": {
+            "signature": "MEUCIDrJz4KQV1QmLm+5lWksMr8ZSpEVxE8aFOT6wIxUDA2oAiEA8am6CPusWWO8gVuSVQa8LmIcmc8TR/d6bNjPSeHmoKY=",
+            "intermediateSigningKey": {
+              "signedKey": "{\"keyValue\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ7AkkpyYWxKlyGbzB8EIh9jmq9Bc1Gqs1VaPNgp5swkR0f+Z5HTmudKnIhbS+TOrgIH1LXIeYZdcG5GOtbyFIw\\u003d\\u003d\",\"keyExpiration\":\"1791021962408\"}",
+              "signatures": [
+                "MEUCIFoLroD11R7ydWNxl1zcKbYQlOwg6A8jPBBsGC8sPU3OAiEAu1T/NQiK0wBzMW2t5CDKd/6AtqpfSmKNU9yQ0qSqJKQ="
+              ]
+            },
+            "protocolVersion": "ECv2",
+            "signedMessage": "{\"encryptedMessage\":\"8FItOTZ4BCX244dUuOqon2iy3hiGrD5fAG5DJhhfGKV9E5ct+/0BYdTe8QWy3L+EcC09kUelH9YF96dBdx9tCznClasXM9TOnwYXLWPX04jhP2rrZLyJ63IVwuE+Yd2llsjUHJuRj+EGSzvjXgVrGWet0Nz3cKK7Bh5qWtb1RpMGqjrhUYc8fwqGZ2v6RxUoBzZjntW4m2OJ+caITLyOBPvmdrzPY2PBbhPDx66u61arOEJS9MwwAJV+sbCuivlu41tRUydbGGp2khMVZTcww3Cz0Rcd1OCydNRfQa9tqncAlKoW9a6jWDpy3md+RoBtwm07Guc+fVY/Vy9UnYQ37q6g+rh2eKs325FLZihmF+W1vpCzXl9NaAc6OpYD+H/YCb5Z3u8mqS0aAxcLZD9DdQ9HQ5XQCqGO9FXDQ32DCp/4MUbhT4R+ypOpcQ1onndOF1QHw6u8tvJnWtT5XMYMK2dr420GvEAL/AWOgVhd/2T867HxsyPZD8Y1fzy4msXJdJSjg9bAI/sIy0DdzX2v1BRmXQtMQJeVmx3BSzQoA4KBM3klWZK+P8cWF/lADjq7kh6aTCc3ZW/X1tImOQ\\u003d\\u003d\",\"ephemeralPublicKey\":\"BE/78H8VW+RZoWsy+s4M/ev7BaI2JWsrckvogyINFbkTu84NgA8V2jgu/e75Xj3Bzq6tSRWmOQ0FXN2STPgZc8I\\u003d\",\"tag\":\"BNtkpR9LNzeR1X6SnJs4qleYr5SBCCiZg7zjVPbDZik\\u003d\"}"
+          }
+        },
+        "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+        "notificationUrl": "www.merchantNotificationUrl.com",
+        "tmpl_amount": "50.00",
+        "tmpl_currency": "GBP",
+        "merchant_website_url": "https://www.abc.com"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Googlepay Redirect">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=01234" \
+      	-d "paymentBrand=GOOGLEPAY" \
+      	-d "paymentMode=GPAY" \
+      	-d "tokenType=googlepayRedirect" \
+      	-d "paymentType=DB" \
+      	-d "amount=50.00" \
+      	-d "currency=GBP" \
+      	-d "orderDescriptor=Test Transaction" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.email=john.doe@xyz.com" \
+      	-d "customer.givenName=John" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "customer.birthDate=19890202" \
+      	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+      	-d "notificationUrl=www.merchantNotificationUrl.com" \
+      	-d "tmpl_amount=50.00" \
+      	-d "tmpl_currency=GBP" \
+      	-d "customer.customerId=12345" \
+      	-d "merchant_website_url=https://www.abc.com"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=01234" +
+          "&paymentBrand=GOOGLEPAY" +
+          "&paymentMode=GPAY" +
+          "&tokenType=googlepayRedirect" +
+          "&paymentType=DB" +
+          "&amount=50.00" +
+          "&currency=GBP" +
+          "&orderDescriptor=Test Transaction" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&customer.telnocc=+44" +
+          "&customer.phone=07730432996" +
+          "&customer.email=john.doe@xyz.com" +
+          "&customer.givenName=John" +
+          "&customer.surname=Doe" +
+          "&customer.ip=192.168.0.1" +
+          "&customer.birthDate=19890202" +
+          "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+          "&notificationUrl=www.merchantNotificationUrl.com" +
+          "&tmpl_amount=50.00" +
+          "&tmpl_currency=GBP" +
+          "&customer.customerId=12345" +
+          "&merchant_website_url=https://www.abc.com"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=01234"
+      		+ "&paymentBrand=GOOGLEPAY"
+      		+ "&paymentMode=GPAY"
+      		+ "&tokenType=googlepayRedirect"
+      		+ "&paymentType=DB"
+      		+ "&amount=50.00"
+      		+ "&currency=GBP"
+      		+ "&orderDescriptor=Test Transaction"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.email=john.doe@xyz.com"
+      		+ "&customer.givenName=John"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&customer.birthDate=19890202"
+      		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+      		+ "&notificationUrl=www.merchantNotificationUrl.com"
+      		+ "&tmpl_amount=50.00"
+      		+ "&tmpl_currency=GBP"
+      		+ "&customer.customerId=12345"
+      		+ "&merchant_website_url=https://www.abc.com";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'GOOGLEPAY',
+      		'paymentMode' : 'GPAY',
+      		'tokenType' : 'googlepayRedirect',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'GBP',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=01234" .
+      		"&paymentBrand=GOOGLEPAY" .
+      		"&paymentMode=GPAY" .
+      		"&tokenType=googlepayRedirect" .
+      		"&paymentType=DB" .
+      		"&amount=50.00" .
+      		"&currency=GBP" .
+      		"&orderDescriptor=Test Transaction" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&customer.telnocc=+44" .
+      		"&customer.phone=07730432996" .
+      		"&customer.email=john.doe@xyz.com" .
+      		"&customer.givenName=John" .
+      		"&customer.surname=Doe" .
+      		"&customer.ip=192.168.0.1" .
+      		"&customer.birthDate=19890202" .
+      		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+      		"&notificationUrl=www.merchantNotificationUrl.com" .
+      		"&tmpl_amount=50.00" .
+      		"&tmpl_currency=GBP" .
+      		"&customer.customerId=12345" .
+      		"&merchant_website_url=https://www.abc.com";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'GOOGLEPAY',
+      		'paymentMode' : 'GPAY',
+      		'tokenType' : 'googlepayRedirect',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'GBP',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'GOOGLEPAY',
+      		'paymentMode' : 'GPAY',
+      		'tokenType' : 'googlepayRedirect',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'GBP',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '01234',
+      		'paymentBrand' => 'GOOGLEPAY',
+      		'paymentMode' => 'GPAY',
+      		'tokenType' => 'googlepayRedirect',
+      		'paymentType' => 'DB',
+      		'amount' => '50.00',
+      		'currency' => 'GBP',
+      		'orderDescriptor' => 'Test Transaction',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'customer.telnocc' => '+44',
+      		'customer.phone' => '07730432996',
+      		'customer.email' => 'john.doe@xyz.com',
+      		'customer.givenName' => 'John',
+      		'customer.surname' => 'Doe',
+      		'customer.ip' => '192.168.0.1',
+      		'customer.birthDate' => '19890202',
+      		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' => 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' => '50.00',
+      		'tmpl_currency' => 'GBP',
+      		'customer.customerId' => '12345',
+      		'merchant_website_url' => 'https://www.abc.com'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "efac101d0b30bc51771567f9957cec58",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "01234",
+        "paymentBrand": "GOOGLEPAY",
+        "paymentMode": "GPAY",
+        "tokenType": "googlepayRedirect",
+        "paymentType": "DB",
+        "amount": "50.00",
+        "currency": "GBP",
+        "orderDescriptor": "Test Transaction",
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "customer": {
+          "telnocc": "+44",
+          "phone": "07730432996",
+          "email": "john.doe@xyz.com",
+          "givenName": "John",
+          "surname": "Doe",
+          "ip": "192.168.0.1",
+          "birthDate": "19890202",
+          "customerId": "12345"
+        },
+        "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+        "notificationUrl": "www.merchantNotificationUrl.com",
+        "tmpl_amount": "50.00",
+        "tmpl_currency": "GBP",
+        "merchant_website_url": "https://www.abc.com"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+## Sample Response
+
+<Tabs>
+  <Tab title="Non 3D">
+    ```json title="JSON"
+    {
+     "paymentId": "54288",
+     "paymentBrand": "GOOGLEPAY",
+     "paymentMode": "GPAY",
+     "paymentType": "DB",
+     "amount": "1.00",
+     "currency": "GBP",
+     "result": {
+      "code": "90026",
+      "description": "ThreeD Authentication Pending"
+     },
+     "card": {
+      "bin": "400000",
+      "last4Digits": "0002",
+      "holder": "John Doe",
+      "expiryMonth": "12",
+      "expiryYear": "2022"
+     },
+     "timestamp": "2018-04-02 13:57:24",
+     "transactionStatus": "3D",
+     "tmpl_currency": "GBP",
+     "tmpl_amount": "1.00",
+     "redirect": {
+      "url": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect",
+      "method": "POST",
+      "target": "blank",
+      "parameters": [
+       {
+        "name": "PaReq",
+        "value": "P.2d9582a044da8bed6368e5b80fbc7f286776c6d0d411d4e80134b15cb1d01645ccfca9b921eefb53bc91c10dd87056c4930f67799fe2c045e95aec40a3b633bac8db7f71911a89c702dfc709f2b9c5d4"
+       },
+       {
+        "name": "launch3D",
+        "value": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect"
+       },
+       {
+        "name": "TermUrl",
+        "value": "https://sandbox.transactworld.com/transaction/PVFrontEndServlet?referenceNo=54288-ETLbewAAAWKFd9ByABRBRVMvQ0JDL1BLQ1M1UGFkZGluZwEAABAAEDbfCLaGsUF0tIb9k5sSbGQAAAAQJQ8k50/iWnb38Ch8ZERu1AAUhc2tKQomHvfhLahnxMENub3xq4I="
+       },
+       {
+        "name": "MD",
+        "value": "8a829449603181160160359779187ff0"
+       },
+       {
+        "name": "creq",
+        "value": "eyJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwibWVzc2FnZVR5cGUiOiJDUmVxIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiJjOTZhODI5Ny04MGZmLTQ3NjItODA4Yi1jNTFmZTJmNTNlZTQiLCJhY3NUcmFuc0lEIjoiOGZjNDhhZWYtMTcyYS00MDg0LWIzYjUtOTQ0ZDAxZmYwMzBhIiwiY2hhbGxlbmdlV2luZG93U2l6ZSI6IjA0In0="
+       }
+      ]
+     }
+    }
+    ```
+  </Tab>
+
+  <Tab title="3D">
+    ```json title="JSON"
+    {
+     "paymentId": "54288",
+     "paymentBrand": "GOOGLEPAY",
+     "paymentMode": "GPAY",
+     "paymentType": "DB",
+     "amount": "1.00",
+     "currency": "GBP",
+     "result": {
+      "code": "90026",
+      "description": "ThreeD Authentication Pending"
+     },
+     "card": {
+      "bin": "400000",
+      "last4Digits": "0002",
+      "holder": "John Doe",
+      "expiryMonth": "12",
+      "expiryYear": "2022"
+     },
+     "timestamp": "2018-04-02 13:57:24",
+     "transactionStatus": "3D",
+     "tmpl_currency": "GBP",
+     "tmpl_amount": "1.00",
+     "redirect": {
+      "url": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect",
+      "method": "POST",
+      "target": "blank",
+      "parameters": [
+       {
+        "name": "PaReq",
+        "value": "P.2d9582a044da8bed6368e5b80fbc7f286776c6d0d411d4e80134b15cb1d01645ccfca9b921eefb53bc91c10dd87056c4930f67799fe2c045e95aec40a3b633bac8db7f71911a89c702dfc709f2b9c5d4"
+       },
+       {
+        "name": "launch3D",
+        "value": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect"
+       },
+       {
+        "name": "TermUrl",
+        "value": "https://sandbox.transactworld.com/transaction/PVFrontEndServlet?referenceNo=54288-ETLbewAAAWKFd9ByABRBRVMvQ0JDL1BLQ1M1UGFkZGluZwEAABAAEDbfCLaGsUF0tIb9k5sSbGQAAAAQJQ8k50/iWnb38Ch8ZERu1AAUhc2tKQomHvfhLahnxMENub3xq4I="
+       },
+       {
+        "name": "MD",
+        "value": "8a829449603181160160359779187ff0"
+       },
+       {
+        "name": "creq",
+        "value": "eyJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwibWVzc2FnZVR5cGUiOiJDUmVxIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiJjOTZhODI5Ny04MGZmLTQ3NjItODA4Yi1jNTFmZTJmNTNlZTQiLCJhY3NUcmFuc0lEIjoiOGZjNDhhZWYtMTcyYS00MDg0LWIzYjUtOTQ0ZDAxZmYwMzBhIiwiY2hhbGxlbmdlV2luZG93U2l6ZSI6IjA0In0="
+       }
+      ]
+     }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule
+
+**Transactworld** is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+<br />
+
+Below is the description of fields use for generating checksum.
+
+- memberId &lt;Merchant ID as shared by **Transactworld** >
+- secureKey &lt;Secure Key that can be generated through **Transactworld**'s dashboard>
+- merchantTransactionId &lt;Unique transaction ID prived by merchant>
+- amount &lt;Amount of transaction>
+
+<br />
+
+How to generate Checksum ?
+
+Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:<br />&lt;memberId>|&lt;secureKey>|&lt;merchantTransactionId>|&lt;amount>
+
+---
+
+Standard Notification/ Callback
+
+Checksum has to be calculated with following combination. <br />&lt;paymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;short status of transaction>|&lt;secret key>
+
+Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|RestTransaction01|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|secureKey|RestTransaction01|50.00";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|secureKey|RestTransaction01|50.00";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|secureKey|RestTransaction01|50.00";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---
+
+## Compatibility
+
+Card brands: Visa, MasterCard, American Express, Discover
+
+Browsers: Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Opera, or UCWeb UC
+
+<br />
+
+## Terms of Service
+
+By integrating Google Pay, you agree to [Google’s terms of service](https://payments.developers.google.com/terms/sellertos) and [Google Pay and Wallet API's Acceptable Use Policy](https://payments.developers.google.com/terms/aup).
+
+Web Merchants:
+
+[Google Pay Web Developer Documentation](https://developers.google.com/pay/api/web/)
+
+[Google Pay Web Integration Checklist](https://developers.google.com/pay/api/web/guides/test-and-deploy/integration-checklist)
+
+[Google Pay Web Brand Guidelines](https://developers.google.com/pay/api/web/guides/brand-guidelines)
+
+<br />
+
+Android Merchants:
+
+[Google Pay Android Developer Documentation](https://developers.google.com/pay/api/android/)
+
+[Google Pay Android Integration Checklist](https://developers.google.com/pay/api/android/guides/test-and-deploy/integration-checklist)
+
+[Google Pay Android Brand Guidelines](https://developers.google.com/pay/api/android/guides/brand-guidelines)

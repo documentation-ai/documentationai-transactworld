@@ -1,0 +1,276 @@
+---
+title: Invoice Status
+---
+
+<br />
+
+A merchant can perform following Invoice operations using our REST API.
+
+- [Status](#inquiry) of invoice
+
+Merchant can get the status of the customer's invoice.
+
+---
+
+<a id="capture"></a>
+
+## Status of the Invoice?
+
+The `merchantInvoiceId` will be referred and a POST request will be send over HTTPS to the `invoiceServices/REST/v1/inquiry` endpoint.
+
+In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+<br />
+
+To get invoice status merchant first needs to generate authentication token and set it in header. To generate auth token please refer [Auth token API](/invoice-api/auth-api).
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "merchantInvoiceId=Invoice01" \
+  	-d "invoiceId=1746" \
+  	-d "authentication.memberId=11344"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "merchantInvoiceId=Invoice01" +
+      "&invoiceId=1746" +
+      "&authentication.memberId=11344"
+    def url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "merchantInvoiceId=Invoice01"
+  		+ "&invoiceId=1746"
+  		+ "&authentication.memberId=11344";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/invoiceServices/REST/v1/inquiry';
+  	var data = querystring.stringify( {
+  		'merchantInvoiceId' : 'Invoice01',
+  		'invoiceId' : '1746',
+  		'authentication.memberId' : '11344'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry";
+  	$data = "merchantInvoiceId=Invoice01" .
+  		"&invoiceId=1746" .
+  		"&authentication.memberId=11344";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry"
+  	data = {
+  		'merchantInvoiceId' : 'Invoice01',
+  		'invoiceId' : '1746',
+  		'authentication.memberId' : '11344'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry"
+  	data = {
+  		'merchantInvoiceId' : 'Invoice01',
+  		'invoiceId' : '1746',
+  		'authentication.memberId' : '11344'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'merchantInvoiceId' => 'Invoice01',
+  		'invoiceId' => '1746',
+  		'authentication.memberId' => '11344'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "merchantInvoiceId": "Invoice01",
+    "invoiceId": "1746",
+    "authentication": {
+      "memberId": "11344"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "memberId": "11344",
+   "statusInvoiceResult": {
+    "code": "00014",
+    "description": "Invoice found successfully"
+   },
+   "invoiceDetails": {
+    "amount": "50.00",
+    "currency": "USD",
+    "merchantInvoiceId": "Invoice01",
+    "systemInvoiceId": "1746",
+    "invoiceStatus": "generated"
+   }
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<memberId>11344</memberId>	
+  	<statusInvoiceResult>	
+  		<code>00014</code>	
+  		<description>Invoice found successfully</description>	
+  	</statusInvoiceResult>
+  	<invoiceDetails>	
+  		<amount>50.00</amount>	
+  		<currency>USD</currency>	
+  		<merchantInvoiceId>Invoice01</merchantInvoiceId>	
+  		<systemInvoiceId>1746</systemInvoiceId>	
+  		<invoiceStatus>generated</invoiceStatus>	
+  	</invoiceDetails>
+  </response>
+  ```
+</CodeGroup>
+
+---

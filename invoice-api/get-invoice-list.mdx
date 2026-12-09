@@ -1,0 +1,344 @@
+---
+title: Get Invoice List
+---
+
+<br />
+
+A merchant can perform following Invoice operations using our REST API.
+
+- [Get Invoice List](#generate)
+
+Merchant can get List Of an invoices for the customer.
+
+---
+
+<a id="capture"></a>
+
+## How to Get Invoice List?
+
+Invoice generation request has to be sent to our REST endpoint i.e. `invoiceServices/REST/v1/getInvoice` using POST method.
+
+In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+<br />
+
+To get invoice list merchant first needs to generate authentication token and set it in header. To generate auth token please refer [Auth token API](/invoice-api/auth-api).
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/invoiceServices/REST/v1/getInvoice \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11344" \
+  	-d "pagination.pageno=1" \
+  	-d "pagination.records=2"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11344" +
+      "&pagination.pageno=1" +
+      "&pagination.records=2"
+    def url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/getInvoice".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/invoiceServices/REST/v1/getInvoice");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11344"
+  		+ "&pagination.pageno=1"
+  		+ "&pagination.records=2";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/invoiceServices/REST/v1/getInvoice';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11344',
+  		'pagination.pageno' : '1',
+  		'pagination.records' : '2'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/getInvoice";
+  	$data = "authentication.memberId=11344" .
+  		"&pagination.pageno=1" .
+  		"&pagination.records=2";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/getInvoice"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'pagination.pageno' : '1',
+  		'pagination.records' : '2'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/getInvoice"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'pagination.pageno' : '1',
+  		'pagination.records' : '2'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/invoiceServices/REST/v1/getInvoice')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11344',
+  		'pagination.pageno' => '1',
+  		'pagination.records' => '2'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "memberId": "11344"
+    },
+    "pagination": {
+      "pageno": "1",
+      "records": "2"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "memberId": "11344",
+   "invoiceList": {
+    "0 ": {
+     "amount": "50.00",
+     "currency": "USD",
+     "expirationPeriod": "10",
+     "createdDate": "2018-07-26 17:10:06.0",
+     "systemInvoiceId": "1746",
+     "transactionUrl": "https://sandbox.transactworld.com/transaction/PayInvoice?inv=2629&ct=m2HcD9mpgdnaCmwk",
+     "invoiceStatus": "processed",
+     "transactionStatus": "capturesuccess"
+    },
+    "customerDetails": {
+     "customername": "John",
+     "customeraddress": "Street-21, Bloomfield, New Jersey, 07003",
+     "customermobileno": "4987545789",
+     "customeremail": "John.Doe@abc.com"
+    },
+    "raiseby": "John",
+    "orderId": "Invoice01",
+    "orderDescription": "Invoice for Goods and Services",
+    "trackingid": "11027",
+    "dtstamp": "1357744230"
+   },
+   " 1": {
+    "amount": "50.00",
+    "currency": "USD",
+    "expirationPeriod": "48",
+    "createdDate": "2018-06-26 15:25:03.0",
+    "systemInvoiceId": "2628",
+    "transactionUrl": "https://sandbox.transactworld.com/transaction/PayInvoice?inv=2628&ct=qawl9ZLUbnopvcPe",
+    "invoiceStatus": "mailsent",
+    "transactionStatus": "capturesuccess"
+   },
+   "invoiceDetails ": {
+    "customername": "John",
+    "customeraddress": "Street-21, Bloomfield, New Jersey, 07003",
+    "customermobileno": "9167151706",
+    "customeremail": "John.Doe@abc.com"
+   },
+   "raiseby": "John",
+   "orderId": "Invoice02",
+   "orderDescription": "Invoice for Goods and Services",
+   "trackingid": "11028",
+   "dtstamp": "1857744230"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<memberId>11344</memberId>	
+  	<invoiceList>	
+  		<0 >	
+  			<amount>50.00</amount>	
+  			<currency>USD</currency>	
+  			<expirationPeriod>10</expirationPeriod>	
+  			<createdDate>2018-07-26 17:10:06.0</createdDate>	
+  			<systemInvoiceId>1746</systemInvoiceId>	
+  			<transactionUrl>https://sandbox.transactworld.com/transaction/PayInvoice?inv=2629&ct=m2HcD9mpgdnaCmwk</transactionUrl>	
+  			<invoiceStatus>processed</invoiceStatus>	
+  			<transactionStatus>capturesuccess</transactionStatus>	
+  		</0 >
+  		<customerDetails>	
+  			<customername>John</customername>	
+  			<customeraddress>Street-21, Bloomfield, New Jersey, 07003</customeraddress>	
+  			<customermobileno>4987545789</customermobileno>	
+  			<customeremail>John.Doe@abc.com</customeremail>	
+  		</customerDetails>
+  		<raiseby>John</raiseby>	
+  		<orderId>Invoice01</orderId>	
+  		<orderDescription>Invoice for Goods and Services</orderDescription>	
+  		<trackingid>11027</trackingid>	
+  		<dtstamp>1357744230</dtstamp>	
+  	</invoiceList>
+  	< 1>	
+  		<amount>50.00</amount>	
+  		<currency>USD</currency>	
+  		<expirationPeriod>48</expirationPeriod>	
+  		<createdDate>2018-06-26 15:25:03.0</createdDate>	
+  		<systemInvoiceId>2628</systemInvoiceId>	
+  		<transactionUrl>https://sandbox.transactworld.com/transaction/PayInvoice?inv=2628&ct=qawl9ZLUbnopvcPe</transactionUrl>	
+  		<invoiceStatus>mailsent</invoiceStatus>	
+  		<transactionStatus>capturesuccess</transactionStatus>	
+  	</ 1>
+  	<invoiceDetails >	
+  		<customername>John</customername>	
+  		<customeraddress>Street-21, Bloomfield, New Jersey, 07003</customeraddress>	
+  		<customermobileno>9167151706</customermobileno>	
+  		<customeremail>John.Doe@abc.com</customeremail>	
+  	</invoiceDetails >
+  	<raiseby>John</raiseby>	
+  	<orderId>Invoice02</orderId>	
+  	<orderDescription>Invoice for Goods and Services</orderDescription>	
+  	<trackingid>11028</trackingid>	
+  	<dtstamp>1857744230</dtstamp>	
+  </response>
+  ```
+</CodeGroup>
+
+---

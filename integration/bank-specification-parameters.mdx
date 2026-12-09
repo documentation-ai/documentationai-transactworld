@@ -1,0 +1,247 @@
+---
+title: Bank Specific Parameters
+---
+
+<br />
+
+### Introduction
+
+Here is the list of the bank and required request parameters specific to the bank. 
+
+---
+
+**Quick links**
+
+- [Skrill](#skrill)
+- [Neteller](#neteller)
+- [Voucher Money](#voucherMoney)
+- [PaySafeCard](#paySafeCard)
+- [JetOn](#jetOn)
+- [Trustly](#trustly)
+- [Epay](#epay)
+- [Safecharge](#safecharge)
+- [PayVision](#payVision)
+- [WireCard](#wireCard)
+- [Rave](#rave)
+- [EmexPay](#emexPay)
+- [EMS](#ems)
+- [LPB](#lpb)
+- [Aldrapay](#aldrapay)
+- [Purplepay](#purplepay)
+- [Cardinity](#cardinity)
+- [Transactium](#transactium)
+- [Payspace](#payspace)
+
+### Bank Specific Parameters
+
+<br />
+
+### Skrill
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| email | Email address of the customer | AN50 <br /> \[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+| currency | Currency of the transaction. | A3 <br /> \[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+
+<br />
+
+### Neteller
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| email  | Email address of the customer | AN50 <br /> \[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+| currency | Currency of the transaction. | A3 <br /> \[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+
+<br />
+
+<a id="voucherMoney"></a>
+
+### Voucher Money
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| customerId | Customer ID in bank's system. | AN100 <br /> \[a-zA-Z0-9]&#123;1,20&#125; | Yes |
+| currency | Currency of the transaction. | A3 <br /> \[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| TMPL\_AMOUNT | Customized amount of customer, template amount can be same as transaction amount, Accept only \[0-9] and ‘.’ (Single point) | N11 <br /> \[0-9]&#123;1,8&#125;\\.\[0-9]&#123;2&#125; | Yes |
+| TMPL\_CURRENCY | Currency of the customized amount to facilitate customer, template currency can be same as transaction currency, Accept only 3 character currency code in capital letters. | AN3 <br /> \[a-zA-Z0-9]&#123;3&#125; | Yes |
+
+<br />
+
+<a id="paySafeCard"></a>
+
+### PaySafeCard
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| dateOfBirth | Customer’s birth date. Birth date should be in YYYYmmDD format. | N8<br /> \[0-9] | Yes |
+| email | Email address of the customer | AN50 <br /> \[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+
+<br />
+
+<a id="jetOn"></a>
+
+### JetOn
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| currency | Currency of the transaction. | A3<br /> \[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+
+<br />
+
+### Trustly
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| email | Email address of the customer | AN50<br /> \[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+| currency | Currency of the transaction. | A3 <br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+
+<br />
+
+### Epay
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| customerId | Customer ID in bank's system. | AN100<br /> \[a-zA-Z0-9]&#123;1,20&#125; | Yes |
+| email | Email address of the customer | AN50 <br /> \[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+
+<br />
+
+### Safecharge
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| currency | Currency of the transaction. | A3 <br /> \[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| street | Building name, and/or street name of the customer's shipping address. | A100 <br /> \[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| city | City of the customer's shipping address. | A30<br /> \[a-zA-Z0-9\\\\\\\\#&\\\\p&#123;Space&#125;\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-;.,~\` ]&#123;0,30&#125; | Yes |
+| postcode | Postal code/ Zip code of the customer's shipping address | AN9 <br /> \[A-Za-z0-9]&#123;2,9&#125; | Yes |
+| country | Customer’s Country Code (ISO). | AN3<br />\[a-zA-Z0-9]&#123;2,3&#125; | Yes |
+| phone | Phone number of the customer. | N15 <br /> \[0-9\\+-. ]&#123;6,25&#125; | Yes |
+| email | Email address of the customer | AN50 <br />\[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+
+<br />
+
+<a id="payVision"></a>
+
+### PayVision
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| country | Customer’s Country Code (ISO). | AN3<br />\[a-zA-Z0-9]&#123;2,3&#125; | Yes |
+| currency | Currency of the transaction. | A3 <br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+
+<br />
+
+<a id="wireCard"></a>
+
+### WireCard
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| email | Email address of the customer | AN50<br />\[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+
+<br />
+
+### Rave
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| country | Customer’s Country Code (ISO). | AN3 <br />\[a-zA-Z0-9]&#123;2,3&#125; | Yes |
+| email | Email address of the customer | AN50 <br />\[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+| ip | Merchant’s IP Address | N46 <br />(?:(?:25\[0-5]\|2\[0-4]\[0-9]\|\[01]?\[0-9]\[0-9]?)\\\\.)&#123;3&#125;(?:25\[0-5]\|2\[0-4]\[0-9]\|\[01]?\[0-9]\[0-9]?) | Yes |
+| phone | Phone number of the customer. | N15 <br />\[0-9\\+-. ]&#123;6,25&#125; | Yes |
+| currency | Currency of the transaction. | A3<br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+
+<br />
+
+<a id="emexPay"></a>
+
+### EmexPay
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| email | Email address of the customer | AN50 <br />\[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+| currency | Currency of the transaction. | A3<br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| ip | Merchant’s IP Address | N46 <br /> (?:(?:25\[0-5]\|2\[0-4]\[0-9]\|\[01]?\[0-9]\[0-9]?)\\\\.)&#123;3&#125;(?:25\[0-5]\|2\[0-4]\[0-9]\|\[01]?\[0-9]\[0-9]?) | Yes |
+
+<br />
+
+### EMS
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| currency | Currency of the transaction. | A3<br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| email | Email address of the customer | AN50 <br /> \[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+
+<br />
+
+### LPB
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| currency | Currency of the transaction. | A3<br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| Description | Description of the Order. | AN255 <br /> \[a-zA-Z0-9] | Yes |
+| firstName | Customer’s first name. | AN255<br />\[a-zA-Z0-9] | Yes |
+| lastName | Customer’s last name | AN255 <br />\[a-zA-Z0-9] | Yes |
+| street | Building name, and/or street name of the customer's shipping address. | A100 <br />\[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+
+<br />
+
+### Aldrapay
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| street | Building name, and/or street name of the customer's shipping address. | A100<br />\[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| city | City of the customer's shipping address. | A30 <br /> \[a-zA-Z0-9\\\\\\\\#&\\\\p&#123;Space&#125;\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-;.,~\` ]&#123;0,30&#125; | Yes |
+| postcode | Postal code/ Zip code of the customer's shipping address | AN9<br />\[A-Za-z0-9]&#123;2,9&#125; | Yes |
+| state | State or region of the customer's shipping address. | A30 <br />\[\\\\ra-zA-Z0-9\\\\\\\\!@#$\*%^&&#123;&#125;\\\\\[\\\\]()\_+\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-=,.~'\` ]&#123;0,30&#125; | Yes |
+| country | Customer’s Country Code (ISO). | AN3<br />\[a-zA-Z0-9]&#123;2,3&#125; | Yes |
+| email | Email address of the customer | AN50 <br />\[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+| phone | Phone number of the customer. | N15 <br />\[0-9\\+-. ]&#123;6,25&#125; | Yes |
+
+<br />
+
+### Purplepay
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| street | Building name, and/or street name of the customer's shipping address. | A100<br />\[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| city | City of the customer's shipping address. | A30 <br />\[a-zA-Z0-9\\\\\\\\#&\\\\p&#123;Space&#125;\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-;.,~\` ]&#123;0,30&#125; | Yes |
+| postcode | Postal code/ Zip code of the customer's shipping address | AN9<br /> \[A-Za-z0-9]&#123;2,9&#125; | Yes |
+| state | State or region of the customer's shipping address. | A30 <br />\[\\\\ra-zA-Z0-9\\\\\\\\!@#$\*%^&&#123;&#125;\\\\\[\\\\]()\_+\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-=,.~'\` ]&#123;0,30&#125; | Yes |
+| dateOfBirth | Customer’s birth date. Birth date should be in YYYYmmDD format | N8<br />\[0-9] | Yes |
+| country | Customer’s Country Code (ISO). | AN3 <br /> \[a-zA-Z0-9]&#123;2,3&#125; | Yes |
+
+<br />
+
+### Cardinity
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| currency | Currency of the transaction. | A3<br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| country | Customer’s Country Code (ISO). | AN3 <br /> \[a-zA-Z0-9]&#123;2,3&#125; | Yes |
+
+<br />
+
+### Transactium
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| currency | Currency of the transaction. | A3<br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+
+<br />
+
+### Payspace
+
+| Parameters | Description | Format | Required |
+| --- | --- | --- | --- |
+| merchantTransactionId | This reference number is provided by the merchant, should be unique for the transactions and is visible on the end customer’s statement. | AN100<br />\[.\\\\p\[0-9a-zA-Z\\\\p&#123;Space&#125;\\\\-]&#123;0,100&#125; | Yes |
+| orderDescription | Description of the Order. | AN255 <br />\[a-zA-Z0-9] | Yes |
+| Currency | Currency of the transaction. | A3<br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| street | Building name, and/or street name of the customer's shipping address. | A100 <br />\[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| Country | Customer’s Country Code (ISO). | AN3<br />\[a-zA-Z0-9]&#123;2,3&#125; | Yes |
+| state | State or region of the customer's shipping address. | A30 <br />\[\\\\ra-zA-Z0-9\\\\\\\\!@#$\*%^&&#123;&#125;\\\\\[\\\\]()\_+\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-=,.~'\` ]&#123;0,30&#125; | Yes |
+| City | City of the customer's shipping address. | A30<br />\[a-zA-Z0-9\\\\\\\\#&\\\\p&#123;Space&#125;\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-;.,~\` ]&#123;0,30&#125; | Yes |
+| postcode | Postal code/ Zip code of the customer's shipping address | AN9 <br />\[A-Za-z0-9]&#123;2,9&#125; | Yes |
+| phone | Phone number of the customer. | N15<br />\[0-9\\+-. ]&#123;6,25&#125; | Yes |
+| email | Email address of the customer | AN50 <br />\[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125; | Yes |
+| ip | Merchant’s IP Address | N46<br />(?:(?:25\[0-5]\|2\[0-4]\[0-9]\|\[01]?\[0-9]\[0-9]?)\\\\.)&#123;3&#125;(?:25\[0-5]\|2\[0-4]\[0-9]\|\[01]?\[0-9]\[0-9]?) | Yes |

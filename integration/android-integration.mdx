@@ -1,0 +1,579 @@
+---
+title: Android Standard SDK
+---
+
+<br />
+
+In a mobile standard checkout merchant needs to post the intial request to Transactworld hosted checkout page where customer will provide card/account details. Once the payment is verified customer is redirected back to the `android application` along with the payment result. 
+
+<br />
+
+The initial request must contain all the required information:
+
+- \- authentication credentials
+- \- type and amount of transaction
+- \- merchantTransactionId
+
+The mobile standard checkout request has to be sent to our endpoint i.e. `/transaction/Checkout` using POST method.
+
+<br />
+
+In our [API Specifications](/integration/standard-checkout-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+---
+
+## Workflow
+
+<br />
+
+## [1\. Post an Initial Payment](#Step1)
+
+To start the process, merchant has to `POST` request to our endpoint i.e. `/transaction/Checkout`
+
+## [2\. Redirect to Transactworld hosted page](#Step2)
+
+Customer will provide his/her card/account details on Transactworld hosted checkout page.
+
+## [3\. Return to the android application](#Step3)
+
+After payment confirmation, the payment result will be returned as a Object to the android app.
+
+---
+
+<a id="Step1"></a>
+
+## **Configuration to add Library**
+
+Import Library to your project and follow the steps to config your gradle:
+
+- \- Download the library from [**here**](checkout-sdk/pz-checkout_sdk.zip).
+- \- Unzip the library.
+- \- Open your project and add the library into your Project's libs folder.
+- \- Open 'build.gradle' file (the one under 'app') and add dependency as shown below.
+- \- Open 'build.gradle' file (the one under 'app') and add sourceSets&#123;main&#123;jniLibs.srcDirs = \['libs']&#125;&#125; .
+- \- Sync and build the Project.
+
+---
+
+## Configuration of the `build.gradle` file
+
+You need to add the following code in your `build.gradle` file:
+
+```
+dependencies {   
+
+    implementation (files("libs/pz-checkout_sdk.aar"))
+
+}
+```
+
+---
+
+<a id="Step1"></a>
+
+## 1\. Post an Initial Payment
+
+To start the process, merchant has to `POST` request to our endpoint i.e. `/transaction/Checkout`
+
+---
+
+## Sample Request
+
+<Tabs>
+  <Tab title="VISA">
+    ```java title="java"
+    public class CheckoutActivity extends AppCompatActivity implements PZCheckout.WebCheckoutListener {
+    public TextInputLayout tildescription, tilamount;
+    public TextInputEditText etamount, etorderdescription;
+    public String mtransactionid;
+    public Float amount;
+    private Button pay;
+    public String customerIp;
+    final PayRequest requestParameters = new PayRequest();
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+      super.onCreate(savedInstanceState);
+      setContentView(R.layout.activity_checkoutinfo);
+      getSupportActionBar().setTitle('Checkout');
+      tildescription = findViewById(R.id.tildescription);
+      tilamount = findViewById(R.id.tilamount);
+      etorderdescription = findViewById(tietdescription);
+      etamount = findViewById(tietamount);
+      customerIp = getLocalIpAddress();
+      pay = findViewById(R.id.btn_payNow);
+      etorderdescription.addTextChangedListener(new MyTextWatcher(etorderdescription));
+      etamount.addTextChangedListener(new MyTextWatcher(etamount));
+
+      requestParameters.setMemberId = "14691"
+      requestParameters.setToType = "Transactworld"
+      requestParameters.setMemberKey = "KsidL3VNx4rNaxPG9eYBNXNVmxlbZXvn"
+      requestParameters.setOrderDescription = "Testing Transaction"
+      requestParameters.setCountry = "IN"
+      requestParameters.setCity = "Mumbai"
+      requestParameters.setState = "MH"
+      requestParameters.setPostCode = "400064"
+      requestParameters.setStreet = "Malad"
+      requestParameters.setTelnocc = "091"
+      requestParameters.setPhone = "9854785236"
+      requestParameters.setEmail = "john.doe@gmail.com"
+      requestParameters.PaymentBrand = PaymentBrand.VISA
+      requestParameters.PaymentMode = PaymentMode.CC
+      requestParameters.setCurrency = "GBP"
+      requestParameters.setTerminalId = ""
+      requestParameters.setHostUrl = "https://sandbox.transactworld.com/transaction/Checkout"
+
+    pay.setOnClickListener(v ->  {
+      if (!validateMemberId()) {
+        return;
+      } else {
+        mtransactionid = String.valueOf(etorderdescription.getText());
+        requestParameters.setMerchantTransactionId(mtransactionid);
+      }
+      if (!validateAmount()) {
+       return;
+      } else {
+        amount = Float.parseFloat(String.valueOf(etamount.getText()));
+        requestParameters.setAmount(String.format(Locale.US, '%.2f', amount));
+      }
+      submitForm();
+      });
+    }
+
+    public void submitForm() {
+      if (!validateMemberId()) {
+       return;
+      }
+      if (!validateAmount()) {
+       return;
+      }
+      PZCheckout.WebCheckoutListener webCheckoutListener = this;
+      PZCheckout pzCheckout = new PZCheckout();
+      pzCheckout.initPayment(CheckoutActivity.this, requestParameters,webCheckoutListener);
+    }
+
+    private boolean validateMemberId() {
+      if (etorderdescription.getText().toString().trim().isEmpty()) {
+        tildescription.setError(getString(R.string.error_msg_mail));
+        requestFocus(etorderdescription);
+        return false;
+      } else {
+        tildescription.setErrorEnabled(false);
+      }
+       return true;
+    }
+
+    private boolean validateAmount() {
+      if (etamount.getText().toString().trim().isEmpty()) {
+       tilamount.setError(getString(R.string.error_msg_amount));
+       requestFocus(etamount);
+       return false;
+      } else {
+       tilamount.setErrorEnabled(false);
+      }
+      return true;
+    }
+
+    private void requestFocus(View view) {
+      if (view.requestFocus()) {
+       getWindow().setSoftInputMode
+       (WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+      }
+    }
+
+    @Override
+    public void onTransactionSuccess(PayResult payResult) {
+      Intent intent = new Intent(getApplicationContext(), PaymentSuccessActivity.class);
+      intent.putExtra('result', payResult.toJsonString());
+      startActivity(intent);
+    }
+
+    @Override
+    public void onTransactionFail(PayResult payResult) {
+      Intent intent = new Intent(getApplicationContext(), PaymentSuccessActivity.class);
+      intent.putExtra('result', payResult.toJsonString());
+      startActivity(intent);
+    }
+
+    public String getLocalIpAddress() {
+      try {
+        for (Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces(); en.hasMoreElements();) {for (Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces(); en.hasMoreElements();) {
+        NetworkInterface intf = en.nextElement();
+        for (Enumeration<InetAddress> enumIpAddr = intf.getInetAddresses(); enumIpAddr.hasMoreElements();) {
+        InetAddress inetAddress = enumIpAddr.nextElement();
+        if (!inetAddress.isLoopbackAddress()) {
+        String ip = Formatter.formatIpAddress(inetAddress.hashCode());
+        Log.i(TAG, '***** IP='+ ip);
+        return ip;
+       }
+      }
+    }
+    } catch (SocketException ex) {
+    Log.e(TAG, ex.toString());
+    }
+    return null;
+    }
+
+    private static class MyTextWatcher implements TextWatcher {
+      private View view;
+      private MyTextWatcher(View view) {
+       this.view = view;
+      }
+    public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+    }
+    public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+    }
+    @SuppressLint('NonConstantResourceId')
+    public void afterTextChanged(Editable editable) {
+      }
+     }
+    }
+    ```
+  </Tab>
+
+  <Tab title="MC">
+    ```java title="java"
+    public class CheckoutActivity extends AppCompatActivity implements PZCheckout.WebCheckoutListener {
+    public TextInputLayout tildescription, tilamount;
+    public TextInputEditText etamount, etorderdescription;
+    public String mtransactionid;
+    public Float amount;
+    private Button pay;
+    public String customerIp;
+    final PayRequest requestParameters = new PayRequest();
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+      super.onCreate(savedInstanceState);
+      setContentView(R.layout.activity_checkoutinfo);
+      getSupportActionBar().setTitle('Checkout');
+      tildescription = findViewById(R.id.tildescription);
+      tilamount = findViewById(R.id.tilamount);
+      etorderdescription = findViewById(tietdescription);
+      etamount = findViewById(tietamount);
+      customerIp = getLocalIpAddress();
+      pay = findViewById(R.id.btn_payNow);
+      etorderdescription.addTextChangedListener(new MyTextWatcher(etorderdescription));
+      etamount.addTextChangedListener(new MyTextWatcher(etamount));
+
+      requestParameters.setMemberId = "14691"
+      requestParameters.setToType = "Transactworld"
+      requestParameters.setMemberKey = "KsidL3VNx4rNaxPG9eYBNXNVmxlbZXvn"
+      requestParameters.setOrderDescription = "Testing Transaction"
+      requestParameters.setCountry = "IN"
+      requestParameters.setCity = "Mumbai"
+      requestParameters.setState = "MH"
+      requestParameters.setPostCode = "400064"
+      requestParameters.setStreet = "Malad"
+      requestParameters.setTelnocc = "091"
+      requestParameters.setPhone = "9854785236"
+      requestParameters.setEmail = "john.doe@gmail.com"
+      requestParameters.PaymentBrand = PaymentBrand.MC
+      requestParameters.PaymentMode = PaymentMode.CC
+      requestParameters.setCurrency = "GBP"
+      requestParameters.setTerminalId = ""
+      requestParameters.setHostUrl = "https://sandbox.transactworld.com/transaction/Checkout"
+
+    pay.setOnClickListener(v ->  {
+      if (!validateMemberId()) {
+        return;
+      } else {
+        mtransactionid = String.valueOf(etorderdescription.getText());
+        requestParameters.setMerchantTransactionId(mtransactionid);
+      }
+      if (!validateAmount()) {
+       return;
+      } else {
+        amount = Float.parseFloat(String.valueOf(etamount.getText()));
+        requestParameters.setAmount(String.format(Locale.US, '%.2f', amount));
+      }
+      submitForm();
+      });
+    }
+
+    public void submitForm() {
+      if (!validateMemberId()) {
+       return;
+      }
+      if (!validateAmount()) {
+       return;
+      }
+      PZCheckout.WebCheckoutListener webCheckoutListener = this;
+      PZCheckout pzCheckout = new PZCheckout();
+      pzCheckout.initPayment(CheckoutActivity.this, requestParameters,webCheckoutListener);
+    }
+
+    private boolean validateMemberId() {
+      if (etorderdescription.getText().toString().trim().isEmpty()) {
+        tildescription.setError(getString(R.string.error_msg_mail));
+        requestFocus(etorderdescription);
+        return false;
+      } else {
+        tildescription.setErrorEnabled(false);
+      }
+       return true;
+    }
+
+    private boolean validateAmount() {
+      if (etamount.getText().toString().trim().isEmpty()) {
+       tilamount.setError(getString(R.string.error_msg_amount));
+       requestFocus(etamount);
+       return false;
+      } else {
+       tilamount.setErrorEnabled(false);
+      }
+      return true;
+    }
+
+    private void requestFocus(View view) {
+      if (view.requestFocus()) {
+       getWindow().setSoftInputMode
+       (WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+      }
+    }
+
+    @Override
+    public void onTransactionSuccess(PayResult payResult) {
+      Intent intent = new Intent(getApplicationContext(), PaymentSuccessActivity.class);
+      intent.putExtra('result', payResult.toJsonString());
+      startActivity(intent);
+    }
+
+    @Override
+    public void onTransactionFail(PayResult payResult) {
+      Intent intent = new Intent(getApplicationContext(), PaymentSuccessActivity.class);
+      intent.putExtra('result', payResult.toJsonString());
+      startActivity(intent);
+    }
+
+    public String getLocalIpAddress() {
+      try {
+        for (Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces(); en.hasMoreElements();) {for (Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces(); en.hasMoreElements();) {
+        NetworkInterface intf = en.nextElement();
+        for (Enumeration<InetAddress> enumIpAddr = intf.getInetAddresses(); enumIpAddr.hasMoreElements();) {
+        InetAddress inetAddress = enumIpAddr.nextElement();
+        if (!inetAddress.isLoopbackAddress()) {
+        String ip = Formatter.formatIpAddress(inetAddress.hashCode());
+        Log.i(TAG, '***** IP='+ ip);
+        return ip;
+       }
+      }
+    }
+    } catch (SocketException ex) {
+    Log.e(TAG, ex.toString());
+    }
+    return null;
+    }
+
+    private static class MyTextWatcher implements TextWatcher {
+      private View view;
+      private MyTextWatcher(View view) {
+       this.view = view;
+      }
+    public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+    }
+    public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+    }
+    @SuppressLint('NonConstantResourceId')
+    public void afterTextChanged(Editable editable) {
+      }
+     }
+    }
+    ```
+  </Tab>
+
+  <Tab title="AMEX">
+    ```java title="java"
+    public class CheckoutActivity extends AppCompatActivity implements PZCheckout.WebCheckoutListener {
+    public TextInputLayout tildescription, tilamount;
+    public TextInputEditText etamount, etorderdescription;
+    public String mtransactionid;
+    public Float amount;
+    private Button pay;
+    public String customerIp;
+    final PayRequest requestParameters = new PayRequest();
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+      super.onCreate(savedInstanceState);
+      setContentView(R.layout.activity_checkoutinfo);
+      getSupportActionBar().setTitle('Checkout');
+      tildescription = findViewById(R.id.tildescription);
+      tilamount = findViewById(R.id.tilamount);
+      etorderdescription = findViewById(tietdescription);
+      etamount = findViewById(tietamount);
+      customerIp = getLocalIpAddress();
+      pay = findViewById(R.id.btn_payNow);
+      etorderdescription.addTextChangedListener(new MyTextWatcher(etorderdescription));
+      etamount.addTextChangedListener(new MyTextWatcher(etamount));
+
+      requestParameters.setMemberId = "14691"
+      requestParameters.setToType = "Transactworld"
+      requestParameters.setMemberKey = "KsidL3VNx4rNaxPG9eYBNXNVmxlbZXvn"
+      requestParameters.setOrderDescription = "Testing Transaction"
+      requestParameters.setCountry = "IN"
+      requestParameters.setCity = "Mumbai"
+      requestParameters.setState = "MH"
+      requestParameters.setPostCode = "400064"
+      requestParameters.setStreet = "Malad"
+      requestParameters.setTelnocc = "091"
+      requestParameters.setPhone = "9854785236"
+      requestParameters.setEmail = "john.doe@gmail.com"
+      requestParameters.PaymentBrand = PaymentBrand.AMEX
+      requestParameters.PaymentMode = PaymentMode.CC
+      requestParameters.setCurrency = "GBP"
+      requestParameters.setTerminalId = ""
+      requestParameters.setHostUrl = "https://sandbox.transactworld.com/transaction/Checkout"
+
+    pay.setOnClickListener(v ->  {
+      if (!validateMemberId()) {
+        return;
+      } else {
+        mtransactionid = String.valueOf(etorderdescription.getText());
+        requestParameters.setMerchantTransactionId(mtransactionid);
+      }
+      if (!validateAmount()) {
+       return;
+      } else {
+        amount = Float.parseFloat(String.valueOf(etamount.getText()));
+        requestParameters.setAmount(String.format(Locale.US, '%.2f', amount));
+      }
+      submitForm();
+      });
+    }
+
+    public void submitForm() {
+      if (!validateMemberId()) {
+       return;
+      }
+      if (!validateAmount()) {
+       return;
+      }
+      PZCheckout.WebCheckoutListener webCheckoutListener = this;
+      PZCheckout pzCheckout = new PZCheckout();
+      pzCheckout.initPayment(CheckoutActivity.this, requestParameters,webCheckoutListener);
+    }
+
+    private boolean validateMemberId() {
+      if (etorderdescription.getText().toString().trim().isEmpty()) {
+        tildescription.setError(getString(R.string.error_msg_mail));
+        requestFocus(etorderdescription);
+        return false;
+      } else {
+        tildescription.setErrorEnabled(false);
+      }
+       return true;
+    }
+
+    private boolean validateAmount() {
+      if (etamount.getText().toString().trim().isEmpty()) {
+       tilamount.setError(getString(R.string.error_msg_amount));
+       requestFocus(etamount);
+       return false;
+      } else {
+       tilamount.setErrorEnabled(false);
+      }
+      return true;
+    }
+
+    private void requestFocus(View view) {
+      if (view.requestFocus()) {
+       getWindow().setSoftInputMode
+       (WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+      }
+    }
+
+    @Override
+    public void onTransactionSuccess(PayResult payResult) {
+      Intent intent = new Intent(getApplicationContext(), PaymentSuccessActivity.class);
+      intent.putExtra('result', payResult.toJsonString());
+      startActivity(intent);
+    }
+
+    @Override
+    public void onTransactionFail(PayResult payResult) {
+      Intent intent = new Intent(getApplicationContext(), PaymentSuccessActivity.class);
+      intent.putExtra('result', payResult.toJsonString());
+      startActivity(intent);
+    }
+
+    public String getLocalIpAddress() {
+      try {
+        for (Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces(); en.hasMoreElements();) {for (Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces(); en.hasMoreElements();) {
+        NetworkInterface intf = en.nextElement();
+        for (Enumeration<InetAddress> enumIpAddr = intf.getInetAddresses(); enumIpAddr.hasMoreElements();) {
+        InetAddress inetAddress = enumIpAddr.nextElement();
+        if (!inetAddress.isLoopbackAddress()) {
+        String ip = Formatter.formatIpAddress(inetAddress.hashCode());
+        Log.i(TAG, '***** IP='+ ip);
+        return ip;
+       }
+      }
+    }
+    } catch (SocketException ex) {
+    Log.e(TAG, ex.toString());
+    }
+    return null;
+    }
+
+    private static class MyTextWatcher implements TextWatcher {
+      private View view;
+      private MyTextWatcher(View view) {
+       this.view = view;
+      }
+    public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+    }
+    public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+    }
+    @SuppressLint('NonConstantResourceId')
+    public void afterTextChanged(Editable editable) {
+      }
+     }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+<a id="Step2"></a>
+
+## 2\. Redirect to Transactworld hosted page
+
+The account holder will be redirected to Transactworld hosted page, where the account holder can fill the card/account details.
+
+---
+
+<a id="Step3"></a>
+
+## 3\. Return to the android application
+
+Once the payment has been processed, the flow will be redirected to the `android application` along with the payment result parameters. These parameters will be accessible via the get methods from the TransactworldResult class. Please check the example below.
+
+You can also check the payment confirmation with our [Backoffice Inquiry](/integration/backoffice#inquiry) API.
+
+---
+
+## Sample code for reading the response
+
+```java title="java"
+public class CheckoutActivity extends AppCompatActivity implements PZCheckout.WebCheckoutListener {
+	@Override
+	protected void onCreate(Bundle savedInstanceState){
+		super.onCreate(savedInstanceState);
+	}
+	@Override
+	public void onTransactionSuccess(PayResult payResult){
+		Log.v(this.getLocalClassName(),'PayResult: '+payResult);
+	}
+	@Override
+	public void onTransactionFail(PayResult payResult){
+		Log.v(this.getLocalClassName(),'PayResult: '+payResult);
+	}
+}
+```
+
+---
+
+### Payment Modes and Brands
+
+Find below the list of payment modes and brands for standard checkout.
+
+<a id="showAllBrandsBtn"></a> Show all modes and brands

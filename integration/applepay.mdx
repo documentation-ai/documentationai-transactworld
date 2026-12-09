@@ -1,0 +1,1745 @@
+---
+title: Apple Pay ™
+---
+
+<br />
+
+# Apple Pay
+
+<br />
+
+### Hosts
+
+- Test:
+
+  https://sandbox.transactworld.com/
+- Live: Kindly contact to our support team
+
+---
+
+## [Kindly refer to the Apple Pay Integration Guide.](/integration/apple-pay-integration-guide)
+
+---
+
+## Different Integration Options
+
+1. **Host to Host Integration & decryption at Merchant Side**
+
+   For merchants who are integrating directly with Apple Pay, network tokens can be decrypted by the merchant before sending to **Transactworld** for processing. In this case **tokenType=applepayToken**
+2. **Host to Host Integration & decryption at **Transactworld** side**
+
+   For merchants who do not want to detokenize Apple Pay payment data, the encrypted blob can be sent to **Transactworld** for both decryption and processing. In this case **tokenType=applepayEncrypted**.
+3. **Apple Pay Button hosted on **Transactworld** side (Redirect Flow)**
+
+   For merchants who do not want to manage the Apple Pay payment data and need Apple Pay button hosted on **Transactworld** side. In this case **tokenType=applepayRedirect**.
+
+   In order to get it enabled, kindly contact our **Transactworld** Support Team.
+4. **Apple Pay Hosted Checkout**
+
+   In order to use Apple Pay hosted checkout option, you need to integrate with our [standard checkout](/integration/standard-checkout) option.
+
+   In order to get it enabled, kindly contact our **Transactworld Support Team**.
+
+---
+
+In a Apple pay workflow the payment data are directly sent to the server with initial payment request. That means that the transaction can be processed straight away.
+
+Your request has to include the following information:
+
+- \- Authentication Credentials
+- \- Type and amount of transactions
+
+For our Apple pay Workflow REST API you can use the following types of initial payments:
+
+- [Preauthorization (PA)](#preauth)
+- [Debit (DB)](#debit)
+
+---
+
+<a id="preauth"></a>
+
+## Preauthorization (PA):
+
+Request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
+
+The `paymentType` for this request will be `PA`.
+
+You can also place a capture transaction request against a successful PA using our [Backoffice](/integration/backoffice) APIs.
+
+<br />
+
+<a id="debit"></a>
+
+## Debit (DB):
+
+Debit request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
+
+With a DB request a successfully authorized transaction gets captured immediately.
+
+The `paymentType` for this request will be `DB`. 
+
+<br />
+
+In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+<br />
+
+Merchant needs to set Authentication token in header while posting request. To generate authentication token, please refer [Auth token API](/integration/transaction-AuthToken).
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<Tabs>
+  <Tab title="Applepay Token">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=01234" \
+      	-d "paymentBrand=APPLEPAY" \
+      	-d "paymentMode=APAY" \
+      	-d "tokenType=applepayToken" \
+      	-d "paymentType=DB" \
+      	-d "amount=50.00" \
+      	-d "currency=USD" \
+      	-d "orderDescriptor=Test Transaction" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.email=john.doe@xyz.com" \
+      	-d "customer.givenName=John" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "customer.birthDate=19890202" \
+      	-d "applepayTokenPayload.tokenPaymentData.applicationPrimaryAccountNumber=4111111111111111 " \
+      	-d "applepayTokenPayload.tokenPaymentData.applicationExpirationDate=2812" \
+      	-d "applepayTokenPayload.tokenPaymentData.currencyCode=USD" \
+      	-d "applepayTokenPayload.tokenPaymentData.transactionAmount=100.00" \
+      	-d "applepayTokenPayload.tokenPaymentData.deviceManufacturerIdentifier=000100010000" \
+      	-d "applepayTokenPayload.tokenPaymentData.paymentDataType.onlinePaymentCryptogram=MOLynj%2B8bwD66fFGi5AoABFIA%3D" \
+      	-d "applepayTokenPayload.tokenPaymentData.paymentDataType.eci=05" \
+      	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+      	-d "notificationUrl=www.merchantNotificationUrl.com" \
+      	-d "tmpl_amount=50.00" \
+      	-d "tmpl_currency=USD" \
+      	-d "customer.customerId=12345" \
+      	-d "merchant_website_url=https://www.abc.com"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=01234" +
+          "&paymentBrand=APPLEPAY" +
+          "&paymentMode=APAY" +
+          "&tokenType=applepayToken" +
+          "&paymentType=DB" +
+          "&amount=50.00" +
+          "&currency=USD" +
+          "&orderDescriptor=Test Transaction" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&customer.telnocc=+44" +
+          "&customer.phone=07730432996" +
+          "&customer.email=john.doe@xyz.com" +
+          "&customer.givenName=John" +
+          "&customer.surname=Doe" +
+          "&customer.ip=192.168.0.1" +
+          "&customer.birthDate=19890202" +
+          "&applepayTokenPayload.tokenPaymentData.applicationPrimaryAccountNumber=4111111111111111 " +
+          "&applepayTokenPayload.tokenPaymentData.applicationExpirationDate=2812" +
+          "&applepayTokenPayload.tokenPaymentData.currencyCode=USD" +
+          "&applepayTokenPayload.tokenPaymentData.transactionAmount=100.00" +
+          "&applepayTokenPayload.tokenPaymentData.deviceManufacturerIdentifier=000100010000" +
+          "&applepayTokenPayload.tokenPaymentData.paymentDataType.onlinePaymentCryptogram=MOLynj%2B8bwD66fFGi5AoABFIA%3D" +
+          "&applepayTokenPayload.tokenPaymentData.paymentDataType.eci=05" +
+          "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+          "&notificationUrl=www.merchantNotificationUrl.com" +
+          "&tmpl_amount=50.00" +
+          "&tmpl_currency=USD" +
+          "&customer.customerId=12345" +
+          "&merchant_website_url=https://www.abc.com"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=01234"
+      		+ "&paymentBrand=APPLEPAY"
+      		+ "&paymentMode=APAY"
+      		+ "&tokenType=applepayToken"
+      		+ "&paymentType=DB"
+      		+ "&amount=50.00"
+      		+ "&currency=USD"
+      		+ "&orderDescriptor=Test Transaction"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.email=john.doe@xyz.com"
+      		+ "&customer.givenName=John"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&customer.birthDate=19890202"
+      		+ "&applepayTokenPayload.tokenPaymentData.applicationPrimaryAccountNumber=4111111111111111 "
+      		+ "&applepayTokenPayload.tokenPaymentData.applicationExpirationDate=2812"
+      		+ "&applepayTokenPayload.tokenPaymentData.currencyCode=USD"
+      		+ "&applepayTokenPayload.tokenPaymentData.transactionAmount=100.00"
+      		+ "&applepayTokenPayload.tokenPaymentData.deviceManufacturerIdentifier=000100010000"
+      		+ "&applepayTokenPayload.tokenPaymentData.paymentDataType.onlinePaymentCryptogram=MOLynj%2B8bwD66fFGi5AoABFIA%3D"
+      		+ "&applepayTokenPayload.tokenPaymentData.paymentDataType.eci=05"
+      		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+      		+ "&notificationUrl=www.merchantNotificationUrl.com"
+      		+ "&tmpl_amount=50.00"
+      		+ "&tmpl_currency=USD"
+      		+ "&customer.customerId=12345"
+      		+ "&merchant_website_url=https://www.abc.com";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'APPLEPAY',
+      		'paymentMode' : 'APAY',
+      		'tokenType' : 'applepayToken',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'applepayTokenPayload.tokenPaymentData.applicationPrimaryAccountNumber' : '4111111111111111 ',
+      		'applepayTokenPayload.tokenPaymentData.applicationExpirationDate' : '2812',
+      		'applepayTokenPayload.tokenPaymentData.currencyCode' : 'USD',
+      		'applepayTokenPayload.tokenPaymentData.transactionAmount' : '100.00',
+      		'applepayTokenPayload.tokenPaymentData.deviceManufacturerIdentifier' : '000100010000',
+      		'applepayTokenPayload.tokenPaymentData.paymentDataType.onlinePaymentCryptogram' : 'MOLynj%2B8bwD66fFGi5AoABFIA%3D',
+      		'applepayTokenPayload.tokenPaymentData.paymentDataType.eci' : '05',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=01234" .
+      		"&paymentBrand=APPLEPAY" .
+      		"&paymentMode=APAY" .
+      		"&tokenType=applepayToken" .
+      		"&paymentType=DB" .
+      		"&amount=50.00" .
+      		"&currency=USD" .
+      		"&orderDescriptor=Test Transaction" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&customer.telnocc=+44" .
+      		"&customer.phone=07730432996" .
+      		"&customer.email=john.doe@xyz.com" .
+      		"&customer.givenName=John" .
+      		"&customer.surname=Doe" .
+      		"&customer.ip=192.168.0.1" .
+      		"&customer.birthDate=19890202" .
+      		"&applepayTokenPayload.tokenPaymentData.applicationPrimaryAccountNumber=4111111111111111 " .
+      		"&applepayTokenPayload.tokenPaymentData.applicationExpirationDate=2812" .
+      		"&applepayTokenPayload.tokenPaymentData.currencyCode=USD" .
+      		"&applepayTokenPayload.tokenPaymentData.transactionAmount=100.00" .
+      		"&applepayTokenPayload.tokenPaymentData.deviceManufacturerIdentifier=000100010000" .
+      		"&applepayTokenPayload.tokenPaymentData.paymentDataType.onlinePaymentCryptogram=MOLynj%2B8bwD66fFGi5AoABFIA%3D" .
+      		"&applepayTokenPayload.tokenPaymentData.paymentDataType.eci=05" .
+      		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+      		"&notificationUrl=www.merchantNotificationUrl.com" .
+      		"&tmpl_amount=50.00" .
+      		"&tmpl_currency=USD" .
+      		"&customer.customerId=12345" .
+      		"&merchant_website_url=https://www.abc.com";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'APPLEPAY',
+      		'paymentMode' : 'APAY',
+      		'tokenType' : 'applepayToken',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'applepayTokenPayload.tokenPaymentData.applicationPrimaryAccountNumber' : '4111111111111111 ',
+      		'applepayTokenPayload.tokenPaymentData.applicationExpirationDate' : '2812',
+      		'applepayTokenPayload.tokenPaymentData.currencyCode' : 'USD',
+      		'applepayTokenPayload.tokenPaymentData.transactionAmount' : '100.00',
+      		'applepayTokenPayload.tokenPaymentData.deviceManufacturerIdentifier' : '000100010000',
+      		'applepayTokenPayload.tokenPaymentData.paymentDataType.onlinePaymentCryptogram' : 'MOLynj%2B8bwD66fFGi5AoABFIA%3D',
+      		'applepayTokenPayload.tokenPaymentData.paymentDataType.eci' : '05',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'APPLEPAY',
+      		'paymentMode' : 'APAY',
+      		'tokenType' : 'applepayToken',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'applepayTokenPayload.tokenPaymentData.applicationPrimaryAccountNumber' : '4111111111111111 ',
+      		'applepayTokenPayload.tokenPaymentData.applicationExpirationDate' : '2812',
+      		'applepayTokenPayload.tokenPaymentData.currencyCode' : 'USD',
+      		'applepayTokenPayload.tokenPaymentData.transactionAmount' : '100.00',
+      		'applepayTokenPayload.tokenPaymentData.deviceManufacturerIdentifier' : '000100010000',
+      		'applepayTokenPayload.tokenPaymentData.paymentDataType.onlinePaymentCryptogram' : 'MOLynj%2B8bwD66fFGi5AoABFIA%3D',
+      		'applepayTokenPayload.tokenPaymentData.paymentDataType.eci' : '05',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '01234',
+      		'paymentBrand' => 'APPLEPAY',
+      		'paymentMode' => 'APAY',
+      		'tokenType' => 'applepayToken',
+      		'paymentType' => 'DB',
+      		'amount' => '50.00',
+      		'currency' => 'USD',
+      		'orderDescriptor' => 'Test Transaction',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'customer.telnocc' => '+44',
+      		'customer.phone' => '07730432996',
+      		'customer.email' => 'john.doe@xyz.com',
+      		'customer.givenName' => 'John',
+      		'customer.surname' => 'Doe',
+      		'customer.ip' => '192.168.0.1',
+      		'customer.birthDate' => '19890202',
+      		'applepayTokenPayload.tokenPaymentData.applicationPrimaryAccountNumber' => '4111111111111111 ',
+      		'applepayTokenPayload.tokenPaymentData.applicationExpirationDate' => '2812',
+      		'applepayTokenPayload.tokenPaymentData.currencyCode' => 'USD',
+      		'applepayTokenPayload.tokenPaymentData.transactionAmount' => '100.00',
+      		'applepayTokenPayload.tokenPaymentData.deviceManufacturerIdentifier' => '000100010000',
+      		'applepayTokenPayload.tokenPaymentData.paymentDataType.onlinePaymentCryptogram' => 'MOLynj%2B8bwD66fFGi5AoABFIA%3D',
+      		'applepayTokenPayload.tokenPaymentData.paymentDataType.eci' => '05',
+      		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' => 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' => '50.00',
+      		'tmpl_currency' => 'USD',
+      		'customer.customerId' => '12345',
+      		'merchant_website_url' => 'https://www.abc.com'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "efac101d0b30bc51771567f9957cec58",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "01234",
+        "paymentBrand": "APPLEPAY",
+        "paymentMode": "APAY",
+        "tokenType": "applepayToken",
+        "paymentType": "DB",
+        "amount": "50.00",
+        "currency": "USD",
+        "orderDescriptor": "Test Transaction",
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "customer": {
+          "telnocc": "+44",
+          "phone": "07730432996",
+          "email": "john.doe@xyz.com",
+          "givenName": "John",
+          "surname": "Doe",
+          "ip": "192.168.0.1",
+          "birthDate": "19890202",
+          "customerId": "12345"
+        },
+        "applepayTokenPayload": {
+          "tokenPaymentData": {
+            "applicationPrimaryAccountNumber": "4111111111111111 ",
+            "applicationExpirationDate": "2812",
+            "currencyCode": "USD",
+            "transactionAmount": "100.00",
+            "deviceManufacturerIdentifier": "000100010000",
+            "paymentDataType": {
+              "onlinePaymentCryptogram": "MOLynj+8bwD66fFGi5AoABFIA=",
+              "eci": "05"
+            }
+          }
+        },
+        "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+        "notificationUrl": "www.merchantNotificationUrl.com",
+        "tmpl_amount": "50.00",
+        "tmpl_currency": "USD",
+        "merchant_website_url": "https://www.abc.com"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Applepay Encrypted">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=01234" \
+      	-d "paymentBrand=APPLEPAY" \
+      	-d "paymentMode=APAY" \
+      	-d "tokenType=applepayEncrypted" \
+      	-d "paymentType=DB" \
+      	-d "amount=50.00" \
+      	-d "currency=USD" \
+      	-d "orderDescriptor=Test Transaction" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.email=john.doe@xyz.com" \
+      	-d "customer.givenName=John" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "customer.birthDate=19890202" \
+      	-d "card.number=5101082187256500" \
+      	-d "card.expiryMonth=12" \
+      	-d "card.expiryYear= 2018" \
+      	-d "card.cvv=123" \
+      	-d "applepayEncryptedpayload.encryptedToken={"token":{"paymentData":{"data":"WSu6ZyexdOvwLwm+TcgsnNa1tJmXA9I2nyVYq5vUpB7nDIR9RHBLoVXISfz9BAONSrhPFooN9aej32wvZSsy6PeMweWwavD20PpSZcp4hC9zqpaEnF0rLb1TEy5jB2+DqTUtYKHgByTAJcNLsCy+K76bajdAoHvBHtP636Csd6B8MCMPeKA3AMxBdifXNJ4N7fDTYSf+g9/JUyoNblwiN34nv9PRTD6kKPv8oc+Qnr0O2Xf7IQs3f3vXFAVMBHFad8aR1BYWHGsbriqE9wBRM7D1Z/wDZtH1xmuHIwnJsvMYKPXuAWE4y7k6ZhIMj07D3aEilRTe3Nat61kax6On5kuLMdDuUg73uKk7d+uCjndZI4+2v0UUyp9JkiQWMv/wzvhdfm9PFoD+m1XK2A==","signature":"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","header":{"publicKeyHash":"lMnacfWgaaeHmxaVndDlynbaQzg8I3ujXZq4060uJEs=","ephemeralPublicKey":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPTrkOI54678ilkjhgfdcvbnmrtyu0wYHVQkTJbBWs+4xEt5U5kVkbik0i5v2i0nxV1nkCg==","transactionId":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"},"version":"EC_v1"},"paymentMethod":{"displayName":"MasterCard 5223","network":"MasterCard","type":"credit"},"transactionIdentifier":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"}" \
+      	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+      	-d "notificationUrl=www.merchantNotificationUrl.com" \
+      	-d "tmpl_amount=50.00" \
+      	-d "tmpl_currency=USD" \
+      	-d "customer.customerId=123455" \
+      	-d "merchant_website_url=https://www.abc.com"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=01234" +
+          "&paymentBrand=APPLEPAY" +
+          "&paymentMode=APAY" +
+          "&tokenType=applepayEncrypted" +
+          "&paymentType=DB" +
+          "&amount=50.00" +
+          "&currency=USD" +
+          "&orderDescriptor=Test Transaction" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&customer.telnocc=+44" +
+          "&customer.phone=07730432996" +
+          "&customer.email=john.doe@xyz.com" +
+          "&customer.givenName=John" +
+          "&customer.surname=Doe" +
+          "&customer.ip=192.168.0.1" +
+          "&customer.birthDate=19890202" +
+          "&card.number=5101082187256500" +
+          "&card.expiryMonth=12" +
+          "&card.expiryYear= 2018" +
+          "&card.cvv=123" +
+          "&applepayEncryptedpayload.encryptedToken={"token":{"paymentData":{"data":"WSu6ZyexdOvwLwm+TcgsnNa1tJmXA9I2nyVYq5vUpB7nDIR9RHBLoVXISfz9BAONSrhPFooN9aej32wvZSsy6PeMweWwavD20PpSZcp4hC9zqpaEnF0rLb1TEy5jB2+DqTUtYKHgByTAJcNLsCy+K76bajdAoHvBHtP636Csd6B8MCMPeKA3AMxBdifXNJ4N7fDTYSf+g9/JUyoNblwiN34nv9PRTD6kKPv8oc+Qnr0O2Xf7IQs3f3vXFAVMBHFad8aR1BYWHGsbriqE9wBRM7D1Z/wDZtH1xmuHIwnJsvMYKPXuAWE4y7k6ZhIMj07D3aEilRTe3Nat61kax6On5kuLMdDuUg73uKk7d+uCjndZI4+2v0UUyp9JkiQWMv/wzvhdfm9PFoD+m1XK2A==","signature":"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","header":{"publicKeyHash":"lMnacfWgaaeHmxaVndDlynbaQzg8I3ujXZq4060uJEs=","ephemeralPublicKey":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPTrkOI54678ilkjhgfdcvbnmrtyu0wYHVQkTJbBWs+4xEt5U5kVkbik0i5v2i0nxV1nkCg==","transactionId":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"},"version":"EC_v1"},"paymentMethod":{"displayName":"MasterCard 5223","network":"MasterCard","type":"credit"},"transactionIdentifier":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"}" +
+          "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+          "&notificationUrl=www.merchantNotificationUrl.com" +
+          "&tmpl_amount=50.00" +
+          "&tmpl_currency=USD" +
+          "&customer.customerId=123455" +
+          "&merchant_website_url=https://www.abc.com"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=01234"
+      		+ "&paymentBrand=APPLEPAY"
+      		+ "&paymentMode=APAY"
+      		+ "&tokenType=applepayEncrypted"
+      		+ "&paymentType=DB"
+      		+ "&amount=50.00"
+      		+ "&currency=USD"
+      		+ "&orderDescriptor=Test Transaction"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.email=john.doe@xyz.com"
+      		+ "&customer.givenName=John"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&customer.birthDate=19890202"
+      		+ "&card.number=5101082187256500"
+      		+ "&card.expiryMonth=12"
+      		+ "&card.expiryYear= 2018"
+      		+ "&card.cvv=123"
+      		+ "&applepayEncryptedpayload.encryptedToken={"token":{"paymentData":{"data":"WSu6ZyexdOvwLwm+TcgsnNa1tJmXA9I2nyVYq5vUpB7nDIR9RHBLoVXISfz9BAONSrhPFooN9aej32wvZSsy6PeMweWwavD20PpSZcp4hC9zqpaEnF0rLb1TEy5jB2+DqTUtYKHgByTAJcNLsCy+K76bajdAoHvBHtP636Csd6B8MCMPeKA3AMxBdifXNJ4N7fDTYSf+g9/JUyoNblwiN34nv9PRTD6kKPv8oc+Qnr0O2Xf7IQs3f3vXFAVMBHFad8aR1BYWHGsbriqE9wBRM7D1Z/wDZtH1xmuHIwnJsvMYKPXuAWE4y7k6ZhIMj07D3aEilRTe3Nat61kax6On5kuLMdDuUg73uKk7d+uCjndZI4+2v0UUyp9JkiQWMv/wzvhdfm9PFoD+m1XK2A==","signature":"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","header":{"publicKeyHash":"lMnacfWgaaeHmxaVndDlynbaQzg8I3ujXZq4060uJEs=","ephemeralPublicKey":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPTrkOI54678ilkjhgfdcvbnmrtyu0wYHVQkTJbBWs+4xEt5U5kVkbik0i5v2i0nxV1nkCg==","transactionId":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"},"version":"EC_v1"},"paymentMethod":{"displayName":"MasterCard 5223","network":"MasterCard","type":"credit"},"transactionIdentifier":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"}"
+      		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+      		+ "&notificationUrl=www.merchantNotificationUrl.com"
+      		+ "&tmpl_amount=50.00"
+      		+ "&tmpl_currency=USD"
+      		+ "&customer.customerId=123455"
+      		+ "&merchant_website_url=https://www.abc.com";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'APPLEPAY',
+      		'paymentMode' : 'APAY',
+      		'tokenType' : 'applepayEncrypted',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '5101082187256500',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : ' 2018',
+      		'card.cvv' : '123',
+      		'applepayEncryptedpayload.encryptedToken' : '{"token":{"paymentData":{"data":"WSu6ZyexdOvwLwm+TcgsnNa1tJmXA9I2nyVYq5vUpB7nDIR9RHBLoVXISfz9BAONSrhPFooN9aej32wvZSsy6PeMweWwavD20PpSZcp4hC9zqpaEnF0rLb1TEy5jB2+DqTUtYKHgByTAJcNLsCy+K76bajdAoHvBHtP636Csd6B8MCMPeKA3AMxBdifXNJ4N7fDTYSf+g9/JUyoNblwiN34nv9PRTD6kKPv8oc+Qnr0O2Xf7IQs3f3vXFAVMBHFad8aR1BYWHGsbriqE9wBRM7D1Z/wDZtH1xmuHIwnJsvMYKPXuAWE4y7k6ZhIMj07D3aEilRTe3Nat61kax6On5kuLMdDuUg73uKk7d+uCjndZI4+2v0UUyp9JkiQWMv/wzvhdfm9PFoD+m1XK2A==","signature":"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","header":{"publicKeyHash":"lMnacfWgaaeHmxaVndDlynbaQzg8I3ujXZq4060uJEs=","ephemeralPublicKey":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPTrkOI54678ilkjhgfdcvbnmrtyu0wYHVQkTJbBWs+4xEt5U5kVkbik0i5v2i0nxV1nkCg==","transactionId":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"},"version":"EC_v1"},"paymentMethod":{"displayName":"MasterCard 5223","network":"MasterCard","type":"credit"},"transactionIdentifier":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"}',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '123455',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=01234" .
+      		"&paymentBrand=APPLEPAY" .
+      		"&paymentMode=APAY" .
+      		"&tokenType=applepayEncrypted" .
+      		"&paymentType=DB" .
+      		"&amount=50.00" .
+      		"&currency=USD" .
+      		"&orderDescriptor=Test Transaction" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&customer.telnocc=+44" .
+      		"&customer.phone=07730432996" .
+      		"&customer.email=john.doe@xyz.com" .
+      		"&customer.givenName=John" .
+      		"&customer.surname=Doe" .
+      		"&customer.ip=192.168.0.1" .
+      		"&customer.birthDate=19890202" .
+      		"&card.number=5101082187256500" .
+      		"&card.expiryMonth=12" .
+      		"&card.expiryYear= 2018" .
+      		"&card.cvv=123" .
+      		"&applepayEncryptedpayload.encryptedToken={"token":{"paymentData":{"data":"WSu6ZyexdOvwLwm+TcgsnNa1tJmXA9I2nyVYq5vUpB7nDIR9RHBLoVXISfz9BAONSrhPFooN9aej32wvZSsy6PeMweWwavD20PpSZcp4hC9zqpaEnF0rLb1TEy5jB2+DqTUtYKHgByTAJcNLsCy+K76bajdAoHvBHtP636Csd6B8MCMPeKA3AMxBdifXNJ4N7fDTYSf+g9/JUyoNblwiN34nv9PRTD6kKPv8oc+Qnr0O2Xf7IQs3f3vXFAVMBHFad8aR1BYWHGsbriqE9wBRM7D1Z/wDZtH1xmuHIwnJsvMYKPXuAWE4y7k6ZhIMj07D3aEilRTe3Nat61kax6On5kuLMdDuUg73uKk7d+uCjndZI4+2v0UUyp9JkiQWMv/wzvhdfm9PFoD+m1XK2A==","signature":"MIAGCSqkjhgfghjNVBAsMC2lPUyBTeXN0ZW1zMRMwEQYDVQQKDApBcHBsZSBJbmMuMQswCQYDVQQGEwJVUzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABMIVd+3r1seyIY9o3XCQoSGNx7C9bywoPYRgldlK9KVBG4NCDtgR80B+gzMfHFTD9+syINa61dTv9JKJiT58DxOjggIRMIICDTAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFCPyScRPk+TvJ+bE9ihsP6K7/S5LMEUGCCsGAQUFBwEBBDkwNzA1BggrBgEFBQcwAYYpaHR0cDovL29jc3AuYXBwbGUuY29tL29jc3AwNC1hcHBsZWFpY2EzMDIwggEdBgNVHSAEggEiuytrtyuiolkjhGlzIGNlcnRpZmljYXRlIGJ5IGFueSBwYXJ0eSBhc3N1bWVzIGFjY2VwdGFuY2Ugb2YgdGhlIHRoZkjhgfghjkljhBvZiB1c2UsIGNlcnRpZmljYXRlIHBvbGljeSBhbmQgY2VydGlmaWNhdGlvbiBwcmFjdGljZSBzdGF0ZW1lbnRzLjA2BggrBgEFBQcCARYqaHR0cDovL3d3dy5hcHBsZS5jb20vY2VydGlmaWNhdGVhdXRob3JpdHkvMDQGA1UdHwQtMCswKaAnoCWGI2h0dHA6Ly9jcmwuYXBwbGUuY29tL2FwcGxlYWljYTMuY3JsMB0GA1UdDgQWBBSUV9tv1XSBhomJdi9+V4UH55tYJDAOBgNVHQ8BAf8EBAMCB4AwDwYJKoZIhvdjZAYdBAIFADAKBggqhkjOPQQDAgNJADBGAiEAxvAjyyYUuzA4iKFimD4ak/EFb1D6eM25ukyiQcwU4l4CIQC+PNDf0WJH9klEdTgOnUTCKKEIkKOh3HJLi0y4iJgYvDCCAu4wggJ1oAMCAQICCEltL786mNqXMAoGCCqGSM49BAMCMGcxGzAZBgNVBAMMEkFwcGxlIFJvb3QgQ0EgLSBHMzEmMCQGA1UECwwdQXBwbGUgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxEzARBgNVBAoMCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTMB4XDTE0MDUwNjIzNDYzMFoXDTI5MDUwNjIzNDYzMFowejEuMCwGA1UEAwwlQXBwbGUgQXBwbGljYXRpb24gSW50ZWdyYXRpb24gQ0EgLSBHMzEmMCQGA1UECwwdQXBwbGUgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxEzARBgNVBAoMCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8BcRhBnXZIXVGl4lgQd26ICi7957rk3gjfxLk+EzVtVmWzWuItCXdg0iTnu6CP12F86Iy3a7ZnC+yOgphP9URaOB9zCB9DBGBggrBgEFBQcBAQQ6MDgwNgYIKwYBBQUHMAGGKmh0dHA6Ly9vY3NwLmFwcGxlLmNvbS9vY3NwMDQtYXBwbGVyb290Y2FnMzAdBgNVHQ4EFgQUI/JJxE+T5O8n5sT2KGw/orv9LkswDwYDVR0TAQH/BAUwAwEB/zAfBgNVHSMEGDAWgBS7sN6hWDOImqSKmd6+veuv2sskqzA3BgNVHR8EMDAuMCygKqAohiZodHRwOi8vY3JsLmFwcGxlLmNvbS9hcHBsZXJvb3RjYWczLmNybDAOBgNVHQ8BAf8EBAMCAQYwEAYKKoZIhvdjZAYCDgQCBQAwCgYIKoZIzj0EAwIDZwAwZAIwOs9yg1EWmbGG+zXDVspiv/QX7dkPdU2ijr7xnIFeQreJ+Jj3m1mfmNVBDY+d6cL+AjAyLdVEIbCjBXdsXfM4O5Bn/Rd8LCFtlk/GcmmCEm9U+Hp9G5nLmwmJIWEGmQ8Jkh0AADGCAYgwggGEAgEBMIGGMHoxLjAsBgNVBAMMJUFwcGxlIEFwcGxpY2F0aW9uIEludGVncmF0aW9uIENBIC0gRzMxJjAkBgNVBAsMHUFwcGxlIENlcnRpZmljYXRpb24gQXV0aG9yaXR5MRMwEQYDVQQKDApBcHBsZSBJbmMuMQswCQYDVQQGEwJVUwIIFmNMiw4wVxcwCwYJYIZIAWUDBAIBoIGTMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTI2MDYyMzE1MjEzNVowKAYJKoZIhvcNAQk0MRswGTALBglghkgBZQMEAgGhCgYIKoZIzj0EAwIwLwYJKoZIhvcNAQkEMSIEID+fx9BWgHFlU1rb3Z0KOhsqfxiOTPDD3ystRHi8gj54MAoGCCqGSM49BAMCBEcwRQIhAOluyFKEi4GKQpQ6hNDVkGbuZIdfDhLjn/0PqpjGGe9fAiBmqGHRLA9R3C0smsZLYQRKp4mV343+MBjzq7Z98URBSgAAAAAAAA==","header":{"publicKeyHash":"lMnacfWgaaeHmxaVndDlynbaQzg8I3ujXZq4060uJEs=","ephemeralPublicKey":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPTrkOI54678ilkjhgfdcvbnmrtyu0wYHVQkTJbBWs+4xEt5U5kVkbik0i5v2i0nxV1nkCg==","transactionId":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"},"version":"EC_v1"},"paymentMethod":{"displayName":"MasterCard 5223","network":"MasterCard","type":"credit"},"transactionIdentifier":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"}" .
+      		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+      		"&notificationUrl=www.merchantNotificationUrl.com" .
+      		"&tmpl_amount=50.00" .
+      		"&tmpl_currency=USD" .
+      		"&customer.customerId=123455" .
+      		"&merchant_website_url=https://www.abc.com";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'APPLEPAY',
+      		'paymentMode' : 'APAY',
+      		'tokenType' : 'applepayEncrypted',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '5101082187256500',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : ' 2018',
+      		'card.cvv' : '123',
+      		'applepayEncryptedpayload.encryptedToken' : '{"token":{"paymentData":{"data":"WSu6ZyexdOvwLwm+TcgsnNa1tJmXA9I2nyVYq5vUpB7nDIR9RHBLoVXISfz9BAONSrhPFooN9aej32wvZSsy6PeMweWwavD20PpSZcp4hC9zqpaEnF0rLb1TEy5jB2+DqTUtYKHgByTAJcNLsCy+K76bajdAoHvBHtP636Csd6B8MCMPeKA3AMxBdifXNJ4N7fDTYSf+g9/JUyoNblwiN34nv9PRTD6kKPv8oc+Qnr0O2Xf7IQs3f3vXFAVMBHFad8aR1BYWHGsbriqE9wBRM7D1Z/wDZtH1xmuHIwnJsvMYKPXuAWE4y7k6ZhIMj07D3aEilRTe3Nat61kax6On5kuLMdDuUg73uKk7d+uCjndZI4+2v0UUyp9JkiQWMv/wzvhdfm9PFoD+m1XK2A==","signature":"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","header":{"publicKeyHash":"lMnacfWgaaeHmxaVndDlynbaQzg8I3ujXZq4060uJEs=","ephemeralPublicKey":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPTrkOI54678ilkjhgfdcvbnmrtyu0wYHVQkTJbBWs+4xEt5U5kVkbik0i5v2i0nxV1nkCg==","transactionId":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"},"version":"EC_v1"},"paymentMethod":{"displayName":"MasterCard 5223","network":"MasterCard","type":"credit"},"transactionIdentifier":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"}',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '123455',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'APPLEPAY',
+      		'paymentMode' : 'APAY',
+      		'tokenType' : 'applepayEncrypted',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '5101082187256500',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : ' 2018',
+      		'card.cvv' : '123',
+      		'applepayEncryptedpayload.encryptedToken' : '{"token":{"paymentData":{"data":"WSu6ZyexdOvwLwm+TcgsnNa1tJmXA9I2nyVYq5vUpB7nDIR9RHBLoVXISfz9BAONSrhPFooN9aej32wvZSsy6PeMweWwavD20PpSZcp4hC9zqpaEnF0rLb1TEy5jB2+DqTUtYKHgByTAJcNLsCy+K76bajdAoHvBHtP636Csd6B8MCMPeKA3AMxBdifXNJ4N7fDTYSf+g9/JUyoNblwiN34nv9PRTD6kKPv8oc+Qnr0O2Xf7IQs3f3vXFAVMBHFad8aR1BYWHGsbriqE9wBRM7D1Z/wDZtH1xmuHIwnJsvMYKPXuAWE4y7k6ZhIMj07D3aEilRTe3Nat61kax6On5kuLMdDuUg73uKk7d+uCjndZI4+2v0UUyp9JkiQWMv/wzvhdfm9PFoD+m1XK2A==","signature":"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","header":{"publicKeyHash":"lMnacfWgaaeHmxaVndDlynbaQzg8I3ujXZq4060uJEs=","ephemeralPublicKey":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPTrkOI54678ilkjhgfdcvbnmrtyu0wYHVQkTJbBWs+4xEt5U5kVkbik0i5v2i0nxV1nkCg==","transactionId":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"},"version":"EC_v1"},"paymentMethod":{"displayName":"MasterCard 5223","network":"MasterCard","type":"credit"},"transactionIdentifier":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"}',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '123455',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '01234',
+      		'paymentBrand' => 'APPLEPAY',
+      		'paymentMode' => 'APAY',
+      		'tokenType' => 'applepayEncrypted',
+      		'paymentType' => 'DB',
+      		'amount' => '50.00',
+      		'currency' => 'USD',
+      		'orderDescriptor' => 'Test Transaction',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'customer.telnocc' => '+44',
+      		'customer.phone' => '07730432996',
+      		'customer.email' => 'john.doe@xyz.com',
+      		'customer.givenName' => 'John',
+      		'customer.surname' => 'Doe',
+      		'customer.ip' => '192.168.0.1',
+      		'customer.birthDate' => '19890202',
+      		'card.number' => '5101082187256500',
+      		'card.expiryMonth' => '12',
+      		'card.expiryYear' => ' 2018',
+      		'card.cvv' => '123',
+      		'applepayEncryptedpayload.encryptedToken' => '{"token":{"paymentData":{"data":"WSu6ZyexdOvwLwm+TcgsnNa1tJmXA9I2nyVYq5vUpB7nDIR9RHBLoVXISfz9BAONSrhPFooN9aej32wvZSsy6PeMweWwavD20PpSZcp4hC9zqpaEnF0rLb1TEy5jB2+DqTUtYKHgByTAJcNLsCy+K76bajdAoHvBHtP636Csd6B8MCMPeKA3AMxBdifXNJ4N7fDTYSf+g9/JUyoNblwiN34nv9PRTD6kKPv8oc+Qnr0O2Xf7IQs3f3vXFAVMBHFad8aR1BYWHGsbriqE9wBRM7D1Z/wDZtH1xmuHIwnJsvMYKPXuAWE4y7k6ZhIMj07D3aEilRTe3Nat61kax6On5kuLMdDuUg73uKk7d+uCjndZI4+2v0UUyp9JkiQWMv/wzvhdfm9PFoD+m1XK2A==","signature":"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","header":{"publicKeyHash":"lMnacfWgaaeHmxaVndDlynbaQzg8I3ujXZq4060uJEs=","ephemeralPublicKey":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPTrkOI54678ilkjhgfdcvbnmrtyu0wYHVQkTJbBWs+4xEt5U5kVkbik0i5v2i0nxV1nkCg==","transactionId":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"},"version":"EC_v1"},"paymentMethod":{"displayName":"MasterCard 5223","network":"MasterCard","type":"credit"},"transactionIdentifier":"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667"}',
+      		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' => 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' => '50.00',
+      		'tmpl_currency' => 'USD',
+      		'customer.customerId' => '123455',
+      		'merchant_website_url' => 'https://www.abc.com'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "efac101d0b30bc51771567f9957cec58",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "01234",
+        "paymentBrand": "APPLEPAY",
+        "paymentMode": "APAY",
+        "tokenType": "applepayEncrypted",
+        "paymentType": "DB",
+        "amount": "50.00",
+        "currency": "USD",
+        "orderDescriptor": "Test Transaction",
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "customer": {
+          "telnocc": "+44",
+          "phone": "07730432996",
+          "email": "john.doe@xyz.com",
+          "givenName": "John",
+          "surname": "Doe",
+          "ip": "192.168.0.1",
+          "birthDate": "19890202",
+          "customerId": "123455"
+        },
+        "card": {
+          "number": "5101082187256500",
+          "expiryMonth": "12",
+          "expiryYear": " 2018",
+          "cvv": "123"
+        },
+        "applepayEncryptedpayload": {
+          "encryptedToken": "{\"token\":{\"paymentData\":{\"data\":\"WSu6ZyexdOvwLwm+TcgsnNa1tJmXA9I2nyVYq5vUpB7nDIR9RHBLoVXISfz9BAONSrhPFooN9aej32wvZSsy6PeMweWwavD20PpSZcp4hC9zqpaEnF0rLb1TEy5jB2+DqTUtYKHgByTAJcNLsCy+K76bajdAoHvBHtP636Csd6B8MCMPeKA3AMxBdifXNJ4N7fDTYSf+g9/JUyoNblwiN34nv9PRTD6kKPv8oc+Qnr0O2Xf7IQs3f3vXFAVMBHFad8aR1BYWHGsbriqE9wBRM7D1Z/wDZtH1xmuHIwnJsvMYKPXuAWE4y7k6ZhIMj07D3aEilRTe3Nat61kax6On5kuLMdDuUg73uKk7d+uCjndZI4+2v0UUyp9JkiQWMv/wzvhdfm9PFoD+m1XK2A==\",\"signature\":\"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\",\"header\":{\"publicKeyHash\":\"lMnacfWgaaeHmxaVndDlynbaQzg8I3ujXZq4060uJEs=\",\"ephemeralPublicKey\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPTrkOI54678ilkjhgfdcvbnmrtyu0wYHVQkTJbBWs+4xEt5U5kVkbik0i5v2i0nxV1nkCg==\",\"transactionId\":\"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667\"},\"version\":\"EC_v1\"},\"paymentMethod\":{\"displayName\":\"MasterCard 5223\",\"network\":\"MasterCard\",\"type\":\"credit\"},\"transactionIdentifier\":\"977868e4949181a8f61aa231ba9da3a4dd6de9c8dd9096b26a381d520b1ab667\"}"
+        },
+        "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+        "notificationUrl": "www.merchantNotificationUrl.com",
+        "tmpl_amount": "50.00",
+        "tmpl_currency": "USD",
+        "merchant_website_url": "https://www.abc.com"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Applepay Redirect">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=01234" \
+      	-d "paymentBrand=APPLEPAY" \
+      	-d "paymentMode=APAY" \
+      	-d "tokenType=applepayRedirect" \
+      	-d "paymentType=DB" \
+      	-d "amount=50.00" \
+      	-d "currency=USD" \
+      	-d "orderDescriptor=Test Transaction" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.email=john.doe@xyz.com" \
+      	-d "customer.givenName=John" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "customer.birthDate=19890202" \
+      	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+      	-d "notificationUrl=www.merchantNotificationUrl.com" \
+      	-d "tmpl_amount=50.00" \
+      	-d "tmpl_currency=USD" \
+      	-d "customer.customerId=12345" \
+      	-d "merchant_website_url=https://www.abc.com"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=01234" +
+          "&paymentBrand=APPLEPAY" +
+          "&paymentMode=APAY" +
+          "&tokenType=applepayRedirect" +
+          "&paymentType=DB" +
+          "&amount=50.00" +
+          "&currency=USD" +
+          "&orderDescriptor=Test Transaction" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&customer.telnocc=+44" +
+          "&customer.phone=07730432996" +
+          "&customer.email=john.doe@xyz.com" +
+          "&customer.givenName=John" +
+          "&customer.surname=Doe" +
+          "&customer.ip=192.168.0.1" +
+          "&customer.birthDate=19890202" +
+          "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+          "&notificationUrl=www.merchantNotificationUrl.com" +
+          "&tmpl_amount=50.00" +
+          "&tmpl_currency=USD" +
+          "&customer.customerId=12345" +
+          "&merchant_website_url=https://www.abc.com"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=01234"
+      		+ "&paymentBrand=APPLEPAY"
+      		+ "&paymentMode=APAY"
+      		+ "&tokenType=applepayRedirect"
+      		+ "&paymentType=DB"
+      		+ "&amount=50.00"
+      		+ "&currency=USD"
+      		+ "&orderDescriptor=Test Transaction"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.email=john.doe@xyz.com"
+      		+ "&customer.givenName=John"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&customer.birthDate=19890202"
+      		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+      		+ "&notificationUrl=www.merchantNotificationUrl.com"
+      		+ "&tmpl_amount=50.00"
+      		+ "&tmpl_currency=USD"
+      		+ "&customer.customerId=12345"
+      		+ "&merchant_website_url=https://www.abc.com";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'APPLEPAY',
+      		'paymentMode' : 'APAY',
+      		'tokenType' : 'applepayRedirect',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=01234" .
+      		"&paymentBrand=APPLEPAY" .
+      		"&paymentMode=APAY" .
+      		"&tokenType=applepayRedirect" .
+      		"&paymentType=DB" .
+      		"&amount=50.00" .
+      		"&currency=USD" .
+      		"&orderDescriptor=Test Transaction" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&customer.telnocc=+44" .
+      		"&customer.phone=07730432996" .
+      		"&customer.email=john.doe@xyz.com" .
+      		"&customer.givenName=John" .
+      		"&customer.surname=Doe" .
+      		"&customer.ip=192.168.0.1" .
+      		"&customer.birthDate=19890202" .
+      		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+      		"&notificationUrl=www.merchantNotificationUrl.com" .
+      		"&tmpl_amount=50.00" .
+      		"&tmpl_currency=USD" .
+      		"&customer.customerId=12345" .
+      		"&merchant_website_url=https://www.abc.com";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'APPLEPAY',
+      		'paymentMode' : 'APAY',
+      		'tokenType' : 'applepayRedirect',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'paymentBrand' : 'APPLEPAY',
+      		'paymentMode' : 'APAY',
+      		'tokenType' : 'applepayRedirect',
+      		'paymentType' : 'DB',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '12345',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '01234',
+      		'paymentBrand' => 'APPLEPAY',
+      		'paymentMode' => 'APAY',
+      		'tokenType' => 'applepayRedirect',
+      		'paymentType' => 'DB',
+      		'amount' => '50.00',
+      		'currency' => 'USD',
+      		'orderDescriptor' => 'Test Transaction',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'customer.telnocc' => '+44',
+      		'customer.phone' => '07730432996',
+      		'customer.email' => 'john.doe@xyz.com',
+      		'customer.givenName' => 'John',
+      		'customer.surname' => 'Doe',
+      		'customer.ip' => '192.168.0.1',
+      		'customer.birthDate' => '19890202',
+      		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' => 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' => '50.00',
+      		'tmpl_currency' => 'USD',
+      		'customer.customerId' => '12345',
+      		'merchant_website_url' => 'https://www.abc.com'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "efac101d0b30bc51771567f9957cec58",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "01234",
+        "paymentBrand": "APPLEPAY",
+        "paymentMode": "APAY",
+        "tokenType": "applepayRedirect",
+        "paymentType": "DB",
+        "amount": "50.00",
+        "currency": "USD",
+        "orderDescriptor": "Test Transaction",
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "customer": {
+          "telnocc": "+44",
+          "phone": "07730432996",
+          "email": "john.doe@xyz.com",
+          "givenName": "John",
+          "surname": "Doe",
+          "ip": "192.168.0.1",
+          "birthDate": "19890202",
+          "customerId": "12345"
+        },
+        "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+        "notificationUrl": "www.merchantNotificationUrl.com",
+        "tmpl_amount": "50.00",
+        "tmpl_currency": "USD",
+        "merchant_website_url": "https://www.abc.com"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+## Sample Response
+
+<Tabs>
+  <Tab title="Non 3D">
+    ```json title="JSON"
+    {
+     "paymentId": "54288",
+     "paymentBrand": "APPLEPAY",
+     "paymentMode": "APAY",
+     "paymentType": "DB",
+     "amount": "1.00",
+     "currency": "USD",
+     "result": {
+      "code": "90026",
+      "description": "ThreeD Authentication Pending"
+     },
+     "card": {
+      "bin": "400000",
+      "last4Digits": "0002",
+      "holder": "John Doe",
+      "expiryMonth": "12",
+      "expiryYear": "2022"
+     },
+     "timestamp": "2018-04-02 13:57:24",
+     "transactionStatus": "3D",
+     "tmpl_currency": "USD",
+     "tmpl_amount": "1.00",
+     "redirect": {
+      "url": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect",
+      "method": "POST",
+      "target": "blank",
+      "parameters": [
+       {
+        "name": "PaReq",
+        "value": "P.2d9582a044da8bed6368e5b80fbc7f286776c6d0d411d4e80134b15cb1d01645ccfca9b921eefb53bc91c10dd87056c4930f67799fe2c045e95aec40a3b633bac8db7f71911a89c702dfc709f2b9c5d4"
+       },
+       {
+        "name": "launch3D",
+        "value": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect"
+       },
+       {
+        "name": "TermUrl",
+        "value": "https://sandbox.transactworld.com/transaction/PVFrontEndServlet?referenceNo=54288-ETLbewAAAWKFd9ByABRBRVMvQ0JDL1BLQ1M1UGFkZGluZwEAABAAEDbfCLaGsUF0tIb9k5sSbGQAAAAQJQ8k50/iWnb38Ch8ZERu1AAUhc2tKQomHvfhLahnxMENub3xq4I="
+       },
+       {
+        "name": "MD",
+        "value": "8a829449603181160160359779187ff0"
+       },
+       {
+        "name": "creq",
+        "value": "eyJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwibWVzc2FnZVR5cGUiOiJDUmVxIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiJjOTZhODI5Ny04MGZmLTQ3NjItODA4Yi1jNTFmZTJmNTNlZTQiLCJhY3NUcmFuc0lEIjoiOGZjNDhhZWYtMTcyYS00MDg0LWIzYjUtOTQ0ZDAxZmYwMzBhIiwiY2hhbGxlbmdlV2luZG93U2l6ZSI6IjA0In0="
+       }
+      ]
+     }
+    }
+    ```
+  </Tab>
+
+  <Tab title="3D">
+    ```json title="JSON"
+    {
+     "paymentId": "54288",
+     "paymentBrand": "APPLEPAY",
+     "paymentMode": "APAY",
+     "paymentType": "DB",
+     "amount": "1.00",
+     "currency": "USD",
+     "result": {
+      "code": "90026",
+      "description": "ThreeD Authentication Pending"
+     },
+     "card": {
+      "bin": "400000",
+      "last4Digits": "0002",
+      "holder": "John Doe",
+      "expiryMonth": "12",
+      "expiryYear": "2022"
+     },
+     "timestamp": "2018-04-02 13:57:24",
+     "transactionStatus": "3D",
+     "tmpl_currency": "USD",
+     "tmpl_amount": "1.00",
+     "redirect": {
+      "url": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect",
+      "method": "POST",
+      "target": "blank",
+      "parameters": [
+       {
+        "name": "PaReq",
+        "value": "P.2d9582a044da8bed6368e5b80fbc7f286776c6d0d411d4e80134b15cb1d01645ccfca9b921eefb53bc91c10dd87056c4930f67799fe2c045e95aec40a3b633bac8db7f71911a89c702dfc709f2b9c5d4"
+       },
+       {
+        "name": "launch3D",
+        "value": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect"
+       },
+       {
+        "name": "TermUrl",
+        "value": "https://sandbox.transactworld.com/transaction/PVFrontEndServlet?referenceNo=54288-ETLbewAAAWKFd9ByABRBRVMvQ0JDL1BLQ1M1UGFkZGluZwEAABAAEDbfCLaGsUF0tIb9k5sSbGQAAAAQJQ8k50/iWnb38Ch8ZERu1AAUhc2tKQomHvfhLahnxMENub3xq4I="
+       },
+       {
+        "name": "MD",
+        "value": "8a829449603181160160359779187ff0"
+       },
+       {
+        "name": "creq",
+        "value": "eyJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwibWVzc2FnZVR5cGUiOiJDUmVxIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiJjOTZhODI5Ny04MGZmLTQ3NjItODA4Yi1jNTFmZTJmNTNlZTQiLCJhY3NUcmFuc0lEIjoiOGZjNDhhZWYtMTcyYS00MDg0LWIzYjUtOTQ0ZDAxZmYwMzBhIiwiY2hhbGxlbmdlV2luZG93U2l6ZSI6IjA0In0="
+       }
+      ]
+     }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule
+
+**Transactworld** is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+<br />
+
+Below is the description of fields use for generating checksum.
+
+- memberId &lt;Merchant ID as shared by **Transactworld** >
+- secureKey &lt;Secure Key that can be generated through **Transactworld**'s dashboard>
+- merchantTransactionId &lt;Unique transaction ID prived by merchant>
+- amount &lt;Amount of transaction>
+
+<br />
+
+How to generate Checksum ?
+
+Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:<br />&lt;memberId>|&lt;secureKey>|&lt;merchantTransactionId>|&lt;amount>
+
+---
+
+Standard Notification/ Callback
+
+Checksum has to be calculated with following combination. <br />&lt;paymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;short status of transaction>|&lt;secret key>
+
+Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|RestTransaction01|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|secureKey|RestTransaction01|50.00";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|secureKey|RestTransaction01|50.00";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|secureKey|RestTransaction01|50.00";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---

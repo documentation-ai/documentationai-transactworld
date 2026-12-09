@@ -1,0 +1,379 @@
+---
+title: Dynamic QR Checkout API
+---
+
+<br />
+
+In Dynamic QR checkout API the payment data are directly sent to the server .That means that the transaction can be processed straight away. In response merchant will get the dynamic QR details. 
+
+<br />
+
+The initial request must contain all the required information:
+
+- \- authentication credentials
+- \- mode, brand , currency and amount of transaction
+- \- merchantTransactionId
+- \- notificationUrl
+
+Dynamic QR checkout API Request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/QRCheckout/` using POST method.
+
+<br />
+
+In our [QR Checkout API Specifications](/integration/qr-checkout-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+---
+
+## Workflow
+
+<br />
+
+## [1\. Send an Initial Order Request](#Step1)
+
+Merchant needs to sent the initial request to the QR Checkout API.
+
+## [2\. Verify the Details](#Step2)
+
+Customer wallet will provide payment details to the Verification API. 
+
+## [3\. Confirm the transaction status ](#Step3)
+
+After verification, customer wallet will have to confirm the status using Confirm Status API .
+
+---
+
+<a id="Step1"></a>
+
+## 1\. Send an Initial Order Request
+
+Merchant needs to sent the initial request with the below parameters to the QR Checkout API which will return the dynamic QR details .
+
+---
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/QRCheckout \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11344" \
+  	-d "paymentMode=EW" \
+  	-d "paymentBrand=QR" \
+  	-d "merchantTransactionId=orderNo1" \
+  	-d "orderDescriptor=Buying Cell Phone" \
+  	-d "customer.email=john.doe@test.com" \
+  	-d "customer.customerId=12345" \
+  	-d "notificationUrl=https://www.merchantNotificationUrl.com" \
+  	-d "amount=0.05" \
+  	-d "currency=BTC" \
+  	-d "tmpl_amount=0.05" \
+  	-d "tmpl_currency=BTC"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11344" +
+      "&paymentMode=EW" +
+      "&paymentBrand=QR" +
+      "&merchantTransactionId=orderNo1" +
+      "&orderDescriptor=Buying Cell Phone" +
+      "&customer.email=john.doe@test.com" +
+      "&customer.customerId=12345" +
+      "&notificationUrl=https://www.merchantNotificationUrl.com" +
+      "&amount=0.05" +
+      "&currency=BTC" +
+      "&tmpl_amount=0.05" +
+      "&tmpl_currency=BTC"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRCheckout".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/QRCheckout");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11344"
+  		+ "&paymentMode=EW"
+  		+ "&paymentBrand=QR"
+  		+ "&merchantTransactionId=orderNo1"
+  		+ "&orderDescriptor=Buying Cell Phone"
+  		+ "&customer.email=john.doe@test.com"
+  		+ "&customer.customerId=12345"
+  		+ "&notificationUrl=https://www.merchantNotificationUrl.com"
+  		+ "&amount=0.05"
+  		+ "&currency=BTC"
+  		+ "&tmpl_amount=0.05"
+  		+ "&tmpl_currency=BTC";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/QRCheckout';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11344',
+  		'paymentMode' : 'EW',
+  		'paymentBrand' : 'QR',
+  		'merchantTransactionId' : 'orderNo1',
+  		'orderDescriptor' : 'Buying Cell Phone',
+  		'customer.email' : 'john.doe@test.com',
+  		'customer.customerId' : '12345',
+  		'notificationUrl' : 'https://www.merchantNotificationUrl.com',
+  		'amount' : '0.05',
+  		'currency' : 'BTC',
+  		'tmpl_amount' : '0.05',
+  		'tmpl_currency' : 'BTC'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRCheckout";
+  	$data = "authentication.memberId=11344" .
+  		"&paymentMode=EW" .
+  		"&paymentBrand=QR" .
+  		"&merchantTransactionId=orderNo1" .
+  		"&orderDescriptor=Buying Cell Phone" .
+  		"&customer.email=john.doe@test.com" .
+  		"&customer.customerId=12345" .
+  		"&notificationUrl=https://www.merchantNotificationUrl.com" .
+  		"&amount=0.05" .
+  		"&currency=BTC" .
+  		"&tmpl_amount=0.05" .
+  		"&tmpl_currency=BTC";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRCheckout"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'paymentMode' : 'EW',
+  		'paymentBrand' : 'QR',
+  		'merchantTransactionId' : 'orderNo1',
+  		'orderDescriptor' : 'Buying Cell Phone',
+  		'customer.email' : 'john.doe@test.com',
+  		'customer.customerId' : '12345',
+  		'notificationUrl' : 'https://www.merchantNotificationUrl.com',
+  		'amount' : '0.05',
+  		'currency' : 'BTC',
+  		'tmpl_amount' : '0.05',
+  		'tmpl_currency' : 'BTC'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRCheckout"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'paymentMode' : 'EW',
+  		'paymentBrand' : 'QR',
+  		'merchantTransactionId' : 'orderNo1',
+  		'orderDescriptor' : 'Buying Cell Phone',
+  		'customer.email' : 'john.doe@test.com',
+  		'customer.customerId' : '12345',
+  		'notificationUrl' : 'https://www.merchantNotificationUrl.com',
+  		'amount' : '0.05',
+  		'currency' : 'BTC',
+  		'tmpl_amount' : '0.05',
+  		'tmpl_currency' : 'BTC'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/QRCheckout')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11344',
+  		'paymentMode' => 'EW',
+  		'paymentBrand' => 'QR',
+  		'merchantTransactionId' => 'orderNo1',
+  		'orderDescriptor' => 'Buying Cell Phone',
+  		'customer.email' => 'john.doe@test.com',
+  		'customer.customerId' => '12345',
+  		'notificationUrl' => 'https://www.merchantNotificationUrl.com',
+  		'amount' => '0.05',
+  		'currency' => 'BTC',
+  		'tmpl_amount' => '0.05',
+  		'tmpl_currency' => 'BTC'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+</CodeGroup>
+
+---
+
+<a id="Step2"></a>
+
+## 2\. Verify the Details
+
+The wallet owner has to send the order details to the Verify API which will validate and return merchantWalletId .
+
+---
+
+<a id="Step3"></a>
+
+## 3\. Confirm the transaction status
+
+Once the the details are verified and the payment has been processed, the customer wallet will have to call the API to Confirm the Status and will be redirected to the Confirmation page .
+
+---
+
+## Sample code for reading the response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "result": {
+    "code": "00008",
+    "description": "Your request processed successfully"
+   },
+   "paymentId": "12345",
+   "status": "Y",
+   "paymentBrand": "QR",
+   "paymentMode": "EW",
+   "amount": "1.00",
+   "currency": "ETH",
+   "timestamp": "2019-05-09 12:48:28",
+   "merchantTransactionId": "test 18",
+   "tmpl_amount": "1.00",
+   "tmpl_currency": "USD",
+   "orderDescription": "Buying Cell Phone "
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<result>	
+  		<code>00008</code>	
+  		<description>Your request processed successfully</description>	
+  	</result>
+  	<paymentId>12345</paymentId>	
+  	<status>Y</status>	
+  	<paymentBrand>QR</paymentBrand>	
+  	<paymentMode>EW</paymentMode>	
+  	<amount>1.00</amount>	
+  	<currency>ETH</currency>	
+  	<timestamp>2019-05-09 12:48:28</timestamp>	
+  	<merchantTransactionId>test 18</merchantTransactionId>	
+  	<tmpl_amount>1.00</tmpl_amount>	
+  	<tmpl_currency>USD</tmpl_currency>	
+  	<orderDescription>Buying Cell Phone </orderDescription>	
+  </response>
+  ```
+</CodeGroup>
