@@ -1,0 +1,628 @@
+---
+title: Verify Details
+---
+
+In a QR workflow the payment data are directly sent to the server. That means that the transaction can be processed straight away. The wallet owner has to send the order details to the Verify API which will validate and return merchantWalletId . 
+
+For our QR Workflow REST API you can use the following types of payments:
+
+- [Static (DB)](#preauth)
+- [Dynamic (PA)](#debit)
+
+Partner needs to set Authentication token .ie partner's AuthToken in header while posting request. To generate authentication token,please refer [Auth token API](/integration/transaction-AuthToken#partnerauthtoken).
+
+<a id="preauth"></a>
+
+## STATIC (DB):
+
+STATIC request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/QRPayments` using POST method.
+
+The `paymentType` for this request will be `DB`.
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11344" \
+  	-d "paymentMode=EW" \
+  	-d "paymentBrand=QR" \
+  	-d "merchantTransactionId=orderNo1" \
+  	-d "paymentType=PA" \
+  	-d "customer.givenname=John" \
+  	-d "customer.surname=Doe" \
+  	-d "customer.email=john.doe@test.com" \
+  	-d "customer.walletId=98798654132adasdafsdfsd" \
+  	-d "customer.walletAmount=0.05" \
+  	-d "customer.walletCurrency=BTC"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11344" +
+      "&paymentMode=EW" +
+      "&paymentBrand=QR" +
+      "&merchantTransactionId=orderNo1" +
+      "&paymentType=PA" +
+      "&customer.givenname=John" +
+      "&customer.surname=Doe" +
+      "&customer.email=john.doe@test.com" +
+      "&customer.walletId=98798654132adasdafsdfsd" +
+      "&customer.walletAmount=0.05" +
+      "&customer.walletCurrency=BTC"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11344"
+  		+ "&paymentMode=EW"
+  		+ "&paymentBrand=QR"
+  		+ "&merchantTransactionId=orderNo1"
+  		+ "&paymentType=PA"
+  		+ "&customer.givenname=John"
+  		+ "&customer.surname=Doe"
+  		+ "&customer.email=john.doe@test.com"
+  		+ "&customer.walletId=98798654132adasdafsdfsd"
+  		+ "&customer.walletAmount=0.05"
+  		+ "&customer.walletCurrency=BTC";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/QRPayments';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11344',
+  		'paymentMode' : 'EW',
+  		'paymentBrand' : 'QR',
+  		'merchantTransactionId' : 'orderNo1',
+  		'paymentType' : 'PA',
+  		'customer.givenname' : 'John',
+  		'customer.surname' : 'Doe',
+  		'customer.email' : 'john.doe@test.com',
+  		'customer.walletId' : '98798654132adasdafsdfsd',
+  		'customer.walletAmount' : '0.05',
+  		'customer.walletCurrency' : 'BTC'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments";
+  	$data = "authentication.memberId=11344" .
+  		"&paymentMode=EW" .
+  		"&paymentBrand=QR" .
+  		"&merchantTransactionId=orderNo1" .
+  		"&paymentType=PA" .
+  		"&customer.givenname=John" .
+  		"&customer.surname=Doe" .
+  		"&customer.email=john.doe@test.com" .
+  		"&customer.walletId=98798654132adasdafsdfsd" .
+  		"&customer.walletAmount=0.05" .
+  		"&customer.walletCurrency=BTC";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'paymentMode' : 'EW',
+  		'paymentBrand' : 'QR',
+  		'merchantTransactionId' : 'orderNo1',
+  		'paymentType' : 'PA',
+  		'customer.givenname' : 'John',
+  		'customer.surname' : 'Doe',
+  		'customer.email' : 'john.doe@test.com',
+  		'customer.walletId' : '98798654132adasdafsdfsd',
+  		'customer.walletAmount' : '0.05',
+  		'customer.walletCurrency' : 'BTC'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'paymentMode' : 'EW',
+  		'paymentBrand' : 'QR',
+  		'merchantTransactionId' : 'orderNo1',
+  		'paymentType' : 'PA',
+  		'customer.givenname' : 'John',
+  		'customer.surname' : 'Doe',
+  		'customer.email' : 'john.doe@test.com',
+  		'customer.walletId' : '98798654132adasdafsdfsd',
+  		'customer.walletAmount' : '0.05',
+  		'customer.walletCurrency' : 'BTC'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11344',
+  		'paymentMode' => 'EW',
+  		'paymentBrand' => 'QR',
+  		'merchantTransactionId' => 'orderNo1',
+  		'paymentType' => 'PA',
+  		'customer.givenname' => 'John',
+  		'customer.surname' => 'Doe',
+  		'customer.email' => 'john.doe@test.com',
+  		'customer.walletId' => '98798654132adasdafsdfsd',
+  		'customer.walletAmount' => '0.05',
+  		'customer.walletCurrency' => 'BTC'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "result": {
+    "code": "00008",
+    "description": "Your request processed successfully"
+   },
+   "paymentId": "12345",
+   "merchantWalletId": "1FfmbHfnpaZjKFvyi1okTjJJusN455paPH"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<result>	
+  		<code>00008</code>	
+  		<description>Your request processed successfully</description>	
+  	</result>
+  	<paymentId>12345</paymentId>	
+  	<merchantWalletId>1FfmbHfnpaZjKFvyi1okTjJJusN455paPH</merchantWalletId>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="debit"></a>
+
+## DYNAMIC (PA):
+
+DYNAMIC request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/QRPayments` using POST method.
+
+The `paymentType` for this request will be `PA`. 
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "paymentId=12345" \
+  	-d "amount=1.00" \
+  	-d "currency=USD" \
+  	-d "paymentMode=EW" \
+  	-d "paymentBrand=QR" \
+  	-d "merchantTransactionId=orderNo1" \
+  	-d "paymentType=PA" \
+  	-d "customer.givenname=John" \
+  	-d "customer.surname=Doe" \
+  	-d "customer.email=john.doe@test.com" \
+  	-d "customer.walletId=98798654132adasdafsdfsd" \
+  	-d "customer.walletAmount=0.05" \
+  	-d "customer.walletCurrency=BTC"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "paymentId=12345" +
+      "&amount=1.00" +
+      "&currency=USD" +
+      "&paymentMode=EW" +
+      "&paymentBrand=QR" +
+      "&merchantTransactionId=orderNo1" +
+      "&paymentType=PA" +
+      "&customer.givenname=John" +
+      "&customer.surname=Doe" +
+      "&customer.email=john.doe@test.com" +
+      "&customer.walletId=98798654132adasdafsdfsd" +
+      "&customer.walletAmount=0.05" +
+      "&customer.walletCurrency=BTC"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "paymentId=12345"
+  		+ "&amount=1.00"
+  		+ "&currency=USD"
+  		+ "&paymentMode=EW"
+  		+ "&paymentBrand=QR"
+  		+ "&merchantTransactionId=orderNo1"
+  		+ "&paymentType=PA"
+  		+ "&customer.givenname=John"
+  		+ "&customer.surname=Doe"
+  		+ "&customer.email=john.doe@test.com"
+  		+ "&customer.walletId=98798654132adasdafsdfsd"
+  		+ "&customer.walletAmount=0.05"
+  		+ "&customer.walletCurrency=BTC";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/QRPayments';
+  	var data = querystring.stringify( {
+  		'paymentId' : '12345',
+  		'amount' : '1.00',
+  		'currency' : 'USD',
+  		'paymentMode' : 'EW',
+  		'paymentBrand' : 'QR',
+  		'merchantTransactionId' : 'orderNo1',
+  		'paymentType' : 'PA',
+  		'customer.givenname' : 'John',
+  		'customer.surname' : 'Doe',
+  		'customer.email' : 'john.doe@test.com',
+  		'customer.walletId' : '98798654132adasdafsdfsd',
+  		'customer.walletAmount' : '0.05',
+  		'customer.walletCurrency' : 'BTC'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments";
+  	$data = "paymentId=12345" .
+  		"&amount=1.00" .
+  		"&currency=USD" .
+  		"&paymentMode=EW" .
+  		"&paymentBrand=QR" .
+  		"&merchantTransactionId=orderNo1" .
+  		"&paymentType=PA" .
+  		"&customer.givenname=John" .
+  		"&customer.surname=Doe" .
+  		"&customer.email=john.doe@test.com" .
+  		"&customer.walletId=98798654132adasdafsdfsd" .
+  		"&customer.walletAmount=0.05" .
+  		"&customer.walletCurrency=BTC";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments"
+  	data = {
+  		'paymentId' : '12345',
+  		'amount' : '1.00',
+  		'currency' : 'USD',
+  		'paymentMode' : 'EW',
+  		'paymentBrand' : 'QR',
+  		'merchantTransactionId' : 'orderNo1',
+  		'paymentType' : 'PA',
+  		'customer.givenname' : 'John',
+  		'customer.surname' : 'Doe',
+  		'customer.email' : 'john.doe@test.com',
+  		'customer.walletId' : '98798654132adasdafsdfsd',
+  		'customer.walletAmount' : '0.05',
+  		'customer.walletCurrency' : 'BTC'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments"
+  	data = {
+  		'paymentId' : '12345',
+  		'amount' : '1.00',
+  		'currency' : 'USD',
+  		'paymentMode' : 'EW',
+  		'paymentBrand' : 'QR',
+  		'merchantTransactionId' : 'orderNo1',
+  		'paymentType' : 'PA',
+  		'customer.givenname' : 'John',
+  		'customer.surname' : 'Doe',
+  		'customer.email' : 'john.doe@test.com',
+  		'customer.walletId' : '98798654132adasdafsdfsd',
+  		'customer.walletAmount' : '0.05',
+  		'customer.walletCurrency' : 'BTC'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/QRPayments')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'paymentId' => '12345',
+  		'amount' => '1.00',
+  		'currency' => 'USD',
+  		'paymentMode' => 'EW',
+  		'paymentBrand' => 'QR',
+  		'merchantTransactionId' => 'orderNo1',
+  		'paymentType' => 'PA',
+  		'customer.givenname' => 'John',
+  		'customer.surname' => 'Doe',
+  		'customer.email' => 'john.doe@test.com',
+  		'customer.walletId' => '98798654132adasdafsdfsd',
+  		'customer.walletAmount' => '0.05',
+  		'customer.walletCurrency' => 'BTC'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "result": {
+    "code": "00008",
+    "description": "Your request processed successfully"
+   },
+   "paymentId": "12345",
+   "merchantWalletId": "1FfmbHfnpaZjKFvyi1okTjJJusN455paPH"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<result>	
+  		<code>00008</code>	
+  		<description>Your request processed successfully</description>	
+  	</result>
+  	<paymentId>12345</paymentId>	
+  	<merchantWalletId>1FfmbHfnpaZjKFvyi1okTjJJusN455paPH</merchantWalletId>	
+  </response>
+  ```
+</CodeGroup>
