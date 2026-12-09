@@ -1,0 +1,240 @@
+---
+title: iOS Standard SDK
+---
+
+<br />
+
+ In a iOS Standard SDK merchant needs to post the intial request to Transactworld hosted checkout page where customer will provide card/account details. Once the payment is verified customer is redirected back to the `iOS application` along with the payment result. 
+
+<br />
+
+The initial request must contain all the required information:
+
+- \- authentication credentials
+- \- type and amount of transaction
+- \- merchantTransactionId
+
+The mobile standard checkout request has to be sent to our endpoint i.e. `/transaction/Checkout` using POST method.
+
+<br />
+
+In our [API Specifications](/integration/standard-checkout-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+---
+
+## Workflow
+
+<br />
+
+## [1\. Post an Initial Payment](#Step1)
+
+Merchant needs to post the intial request to Transactworld hosted checkout page.
+
+## [2\. Redirect to Transactworld hosted page](#Step2)
+
+Customer will provide his/her card/account details on Transactworld hosted checkout page. 
+
+## [3\. Return to the iOS application](#Step3)
+
+After payment confirmation, the payment result will be returned as a Object to the iOS app.
+
+---
+
+<a id="Step1"></a>
+
+## Configuration of the **StandardCheckoutKit.framework** file
+
+<br />
+
+Import Library to your project and follow the steps to config the framework:
+
+- \- Download the library from [**here**](kit/StandardCheckoutKit.xcframework.zip).
+- \- Unzip the library.
+- \- Open your project in Xcode and Drag the **"StandardCheckoutKit.framework"** file from unzipped folder to your project.
+- \- In target of your project under **"Frameworks, Libraries and Embeded Content"** click on **(+)** to add this framework.
+- \- After adding framework, Change "**Do not Embed**" to "**Embed & Sign**".
+- \- Clean and build the Project.
+- \- For test environment use hostname as: **https://sandbox.transactworld.com/**
+- \- For live environment use hostname as: **https://secure.transactworld.com/**
+
+---
+
+<a id="Step1"></a>
+
+## 1\. Post an Initial Payment
+
+To start the process, merchant has to `POST` request to our endpoint i.e. `/transaction/Checkout`
+
+---
+
+## Sample Request
+
+<Tabs>
+  <Tab title="VISA">
+    ```swift title="swift"
+    import StandardCheckoutKit
+    class ViewController: UIViewController, StandardCheckoutDelegate {
+
+    	 override func viewDidLoad() {
+    	 super.viewDidLoad()
+    	 }
+    	 @IBAction func pay(_ sender: UIButton) {
+    	 	 let secureKey = 'KsidL3VNx4rNaxPG9eYBNXNVmxlbZXvn'
+    	 	 let requestParameters = RequestParameters()
+
+    	 	 requestParameters.MemberId = "14691"
+    	 	 requestParameters.ToType = "TWPayz"
+    	 	 requestParameters.MemberKey = "KsidL3VNx4rNaxPG9eYBNXNVmxlbZXvn"
+    	 	 requestParameters.OrderDescription = "Test"
+    	 	 requestParameters.merchantTransactionId = "merchantId"
+    	 	 requestParameters.Country = "IN"
+    	 	 requestParameters.City = "Mumbai"
+    	 	 requestParameters.State = "MH"
+    	 	 requestParameters.PostCode = "400064"
+    	 	 requestParameters.Street = "Malad"
+    	 	 requestParameters.Telnocc = "091"
+    	 	 requestParameters.Phone = "9854785236"
+    	 	 requestParameters.Email = "john.doe@gmail.com"
+    	 	 requestParameters.PaymentBrand = PaymentBrand.VISA
+    	 	 requestParameters.PaymentMode = PaymentMode.CC
+    	 	 requestParameters.Currency = "GBP"
+    	 	 requestParameters.TerminalId = ""
+    	 	 requestParameters.setHostUrl = "https://sandbox.transactworld.com/transaction/Checkout"
+
+    	 	 let standardCheckout = StandardCheckout(viewController: self)
+    	 	 standardCheckout.initPayment(requestParameters: requestParameters, checkoutDelegate: self, secureKey: secureKey)
+    	 }
+    }
+    ```
+  </Tab>
+
+  <Tab title="MC">
+    ```swift title="swift"
+    import StandardCheckoutKit
+    class ViewController: UIViewController, StandardCheckoutDelegate {
+
+    	 override func viewDidLoad() {
+    	 super.viewDidLoad()
+    	 }
+    	 @IBAction func pay(_ sender: UIButton) {
+    	 	 let secureKey = 'KsidL3VNx4rNaxPG9eYBNXNVmxlbZXvn'
+    	 	 let requestParameters = RequestParameters()
+
+    	 	 requestParameters.MemberId = "14691"
+    	 	 requestParameters.ToType = "TWPayz"
+    	 	 requestParameters.MemberKey = "KsidL3VNx4rNaxPG9eYBNXNVmxlbZXvn"
+    	 	 requestParameters.OrderDescription = "Test"
+    	 	 requestParameters.merchantTransactionId = "merchantId"
+    	 	 requestParameters.Country = "IN"
+    	 	 requestParameters.City = "Mumbai"
+    	 	 requestParameters.State = "MH"
+    	 	 requestParameters.PostCode = "400064"
+    	 	 requestParameters.Street = "Malad"
+    	 	 requestParameters.Telnocc = "091"
+    	 	 requestParameters.Phone = "9854785236"
+    	 	 requestParameters.Email = "john.doe@gmail.com"
+    	 	 requestParameters.PaymentBrand = PaymentBrand.MC
+    	 	 requestParameters.PaymentMode = PaymentMode.CC
+    	 	 requestParameters.Currency = "GBP"
+    	 	 requestParameters.TerminalId = ""
+    	 	 requestParameters.setHostUrl = "https://sandbox.transactworld.com/transaction/Checkout"
+
+    	 	 let standardCheckout = StandardCheckout(viewController: self)
+    	 	 standardCheckout.initPayment(requestParameters: requestParameters, checkoutDelegate: self, secureKey: secureKey)
+    	 }
+    }
+    ```
+  </Tab>
+
+  <Tab title="AMEX">
+    ```swift title="swift"
+    import StandardCheckoutKit
+    class ViewController: UIViewController, StandardCheckoutDelegate {
+
+    	 override func viewDidLoad() {
+    	 super.viewDidLoad()
+    	 }
+    	 @IBAction func pay(_ sender: UIButton) {
+    	 	 let secureKey = 'KsidL3VNx4rNaxPG9eYBNXNVmxlbZXvn'
+    	 	 let requestParameters = RequestParameters()
+
+    	 	 requestParameters.MemberId = "14691"
+    	 	 requestParameters.ToType = "TWPayz"
+    	 	 requestParameters.MemberKey = "KsidL3VNx4rNaxPG9eYBNXNVmxlbZXvn"
+    	 	 requestParameters.OrderDescription = "Test"
+    	 	 requestParameters.merchantTransactionId = "merchantId"
+    	 	 requestParameters.Country = "IN"
+    	 	 requestParameters.City = "Mumbai"
+    	 	 requestParameters.State = "MH"
+    	 	 requestParameters.PostCode = "400064"
+    	 	 requestParameters.Street = "Malad"
+    	 	 requestParameters.Telnocc = "091"
+    	 	 requestParameters.Phone = "9854785236"
+    	 	 requestParameters.Email = "john.doe@gmail.com"
+    	 	 requestParameters.PaymentBrand = PaymentBrand.AMEX
+    	 	 requestParameters.PaymentMode = PaymentMode.CC
+    	 	 requestParameters.Currency = "GBP"
+    	 	 requestParameters.TerminalId = ""
+    	 	 requestParameters.setHostUrl = "https://sandbox.transactworld.com/transaction/Checkout"
+
+    	 	 let standardCheckout = StandardCheckout(viewController: self)
+    	 	 standardCheckout.initPayment(requestParameters: requestParameters, checkoutDelegate: self, secureKey: secureKey)
+    	 }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+<a id="Step2"></a>
+
+## 2\. Redirect to Transactworld hosted page
+
+The account holder will be redirected to Transactworld hosted page, where the account holder can fill the card/account details.
+
+---
+
+<a id="Step3"></a>
+
+## 3\. Return to the iOS application
+
+Once the payment has been processed, the flow will be redirected to the `iOS application` along with the payment result parameters. These parameters will be accessible via the get methods from the TransactworldResult class. Please check the example below.
+
+You can also check the payment confirmation with our [Backoffice Inquiry](/integration/backoffice#inquiry) API.
+
+---
+
+## Sample code for reading the response
+
+```swift title="swift"
+// Delegate methods is where you will receive the payment result
+func onSuccess(standardCheckoutResult: StandardCheckoutResult) {
+	 print('standardCheckoutResult: (standardCheckoutResult.json)')
+	 let resultCode = Int(standardCheckoutResult.json['resultCode'] as? String ?? '0')
+	 let message = standardCheckoutResult.json['resultDescription'] as? String
+	 if resultCode == 00001{
+	   let alert = UIAlertController(title: 'Success', message: message, preferredStyle: UIAlertController.Style.alert)
+	   alert.addAction(UIAlertAction(title: 'OK', style: UIAlertAction.Style.default){_ in
+	     print('SUCESS DONE')
+	     self.navigationController?.popViewController(animated: true)
+	   })
+	 self.present(alert, animated: true, completion: nil)
+	 }
+	 else{
+	   let alert = UIAlertController(title: 'Failed', message: message, preferredStyle: UIAlertController.Style.alert)
+	     alert.addAction(UIAlertAction(title: 'OK', style: UIAlertAction.Style.default){_ in
+	     self.navigationController?.popViewController(animated: true)
+	   })
+	 self.present(alert, animated: true, completion: nil)
+	 }
+}
+```
+
+---
+
+### Payment Modes and Brands
+
+Find below the list of payment modes and brands for standard checkout.
+
+<a id="showAllBrandsBtn"></a> Show all modes and brands

@@ -1,0 +1,459 @@
+---
+title: REST API Specifications
+---
+
+<br />
+
+### Introduction
+
+We created a complete and detailed description of the Transactworld Platform API. Here you can find all parameter descriptions.
+
+---
+
+### Index
+
+1. [Test Card Details](#testCardDetails)
+2. [Test 3D Card Details](#test3Dcard)
+3. [Test Bank Accounts (SEPA)](#testBankAccount)
+4. [Test Bank Accounts (ACH/CHK)](#testBankAccountchk)
+5. [Basic Payment](#basicPayment)
+6. [Authentication](#authentication1)
+7. [Googlepay Token - Pan Only](#panonly)
+8. [Googlepay Token - Cryptogram 3DS](#cryptogram3d)
+9. [Googlepay Encrypted Payload](#encrypted_payload)
+10. [Applepay Token](#applepay_token)
+11. [Applepay Encrypted](#applepay_encrypted_payload)
+12. [Card Account](#cardAccountSection)
+13. [Bank Account](#bankAccountSection)
+14. [Customer](#customerSection)
+15. [Customer Billing Address](#customerBillingAddress)
+16. [3D Secure Device Parameters](#3DSecureDeviceParameters)
+17. [Shipping Address](#shippingAddressSection)
+18. [Merchant](#merchantSection)
+19. [Partner](#partnerSection)
+20. [Inquiry](#inquirySection)
+21. [Payout](#payoutSection)
+22. [Tokenization](#tokenizationSection)
+23. [Recurring](#recurringSection)
+24. [Asynchronous Payments](#asynchronousPaymentsSection)
+25. [Response Parameters for Asynchronous Payment](#responseParametersforAsynchronous)
+26. [Response Parameters](#responseParameters)
+27. [ECI values For VISA CARD](#ECIvalues1)
+28. [ECI values For MASTER CARD](#ECIvalues2)
+
+---
+
+### Hosts
+
+- Test:
+
+  https://sandbox.transactworld.com/
+- Live: Kindly contact to our support team
+
+---
+
+### Security / Authentication
+
+All requests must be sent over SSL (Secure Socket Layer).
+
+You need to generate an Authentication token to authenticate your request. Authentication parameters needs to be send in the header with each request. To generate authentication token please refer [Auth token API](/integration/transaction-AuthToken).
+
+<br />
+
+`Member ID` and `checksum` can also be required in some cases. Please refer specific APIs for more details.
+
+<br />
+
+Authentication parameters need to be pass as `POST` parameters. You can find more details about these parameters in [Authentication parameters.](#authentication) 
+
+---
+
+### Testing
+
+For testing purpose you can use below card/account details:
+
+### Test Card Details
+
+| Brand | Number | CVV | Expiry Date |
+| --- | --- | --- | --- |
+| VISA | 4000000000000051  | 745 | any future date |
+| MC | 5101082187256503 <br />5101080000000009 | 123 | any future date |
+| AMEX |  375510513169537<br />378282246310005 | 123 | any future date |
+
+### Test 3D Card Details
+
+| Brand | Number | CVV | Expiry Date |
+| --- | --- | --- | --- |
+| VISA | 4000000000000002  | 237 | any future date |
+
+### Test Bank Accounts (SEPA)
+
+| Country | IBAN | BIC |
+| --- | --- | --- |
+| Germany (DE) | DE09100100101234567893 | PBNKDEFFXXX |
+
+### Test Bank Accounts (ACH/CHK)
+
+| Country | Account Number | Routing Number | Account Type |
+| --- | --- | --- | --- |
+| United States (US) | 9876543210 | 011000028 | PC/ PS/ CC |
+
+### Basic Payment
+
+This reference lists all the standard flow parameters to be send in request.
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| amount | Amount of the transaction. The dot needs to add to separate the decimal. | N13 <br />[0-9]&#123;1,10&#125;\\.[0-9]&#123;2&#125; | Yes |
+| tmpl\_amount | Customized amount of customer, template amount can be same as transaction amount, Accept only [0-9] and ‘.’ (Single point) | N11 <br />[0-9]&#123;1,8&#125;\\.[0-9]&#123;2&#125; | No |
+| currency | Currency of he transaction. | A3 <br />[a-zA-Z]&#123;3&#125; | Yes |
+| tmpl\_currency | Currency of the customized amount to facilitate customer, template currency can be same as transaction currency, Accept only 3 character currency code in capital letters.  | AN3 <br />[a-zA-Z0-9]&#123;3&#125; | No |
+| paymentBrand | Type of Card while placing the transaction.<br /> For ex: VISA, MC | AN32 <br />[a-zA-Z0-9] &#123;1,32&#125; | Yes |
+| paymentMode | Payment method for paying amount.<br /> For ex: CC for Credit Cards | AN32 <br />[a-zA-Z0-9] &#123;1,32&#125; | Yes |
+| paymentType | The payment type for the request. You can send a transaction requests with one of the following types: <br />  **PA**, Preauthorization: A request made by the merchant to the gateway to authorize the availability of a required amount of funds for a specific credit card. An authorization verifies that a card is valid and has sufficient funds to complete this transaction. If approved, the authorized amount is held until it is completed, or an expiry time is reached. **DB**, Debit: A transaction combining both, the Auth and Capture transactions. It instructs the gateway to perform both actions one after the other, query the bank for authorization and – upon approval – immediately capture the relevant transaction. **CP**, Capture: Request to capture a previously-authorized transaction hence transferring the funds from customer’s bank account to merchant’s bank account. This transaction is always preceded by an auth transaction. **RV**, Reversal/Cancel: Requests to cancel previously authorized transaction. It returns the specified amount to the cardholder’s account. The amount being requested for reverse is less than or equal to the original authorized amount. **RF**, Refund: Request to refund a previously settled transaction. However it is not possible to refund the same transaction more than once. It returns the specified amount (posts a credit) to the cardholder’s account. The amount being requested for refund is less than or equal to the original captured amount. **IN**, Inquiry: Request to inquire the detail information of the previously placed transaction. **DL**, Delete: To delete the registered registration ID.   | A2<br />((PA\|CP\|DB\|RF\|RV\|IN\|DL)) | Yes |
+| orderDescriptor | Description of the order. | AN255 | No |
+| merchantTransactionId | This reference number is provided by the merchant, should be unique for the transactions and is visible on the end customer’s statement.  | AN100 <br />[.\\\\p[0-9a-zA-Z\\\\p&#123;Space&#125;\\\\-]&#123;0,100&#125; | Yes |
+| merchantRedirectUrl | Redirect url where the customer to be redirected after processing. Redirect URL provided in request will redirect customer on merchant's website. | AN2048 <br />([htpfs]&#123;3,5&#125;\\\\:?\\\\/\\\\/[\\\\w\\\\.\\\\:\\\\/]\*\\\\??[a-zA-Z0-9]\*) | Yes <br /> <br />  |
+| notificationUrl | This URL will receive the asynchronous notification where applicable. <br /> This URL must be sent URL encoded. | AN2048 <br />([htpfs]&#123;3,5&#125;\\\\:?\\\\/\\\\/[\\\\w\\\\.\\\\:\\\\/]\*\\\\??[a-zA-Z0-9]\*) | No <br /> <br />  |
+| attemptThreeD  | On 3D secure merchant account, you can process Direct, 3D or Only3D type of transactions.<br /> Direct - Synchronous transaction<br /> 3D - In this type if your card isn't 3D authenticated then it will be a synchronous transaction.<br /> Only3D - Only 3D secure cards will get processed. | AN10 <br />[Direct\|3D\|Only3D] | No <br /> <br />  |
+| paymentProvider  | Bank name in the Bank-list provided by payment provider for Netbanking/Wallets.  | A50 <br />[a-z][A-Z] | Conditional <br /> <br />  |
+| vpa\_address  | Virtual Private Address for UPI. | A50[a-z][A-Z][0-9] [.@]  | Conditional <br /> <br />  |
+
+### Authentication
+
+Authentication data is required in all requests. You can find a set of valid credentials in the tutorials. But if you want to set up another credential for your terminal please contact us. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| authentication.memberId | Merchant’s unique ID assigned by Transactworld to authenticate a transaction request. | N10 <br />[0-9] | Yes |
+| authentication.partnerId | Partner’s unique ID assigned by Transactworld to authenticate a transaction request. | N10 <br />[0-9] | Yes |
+| authentication.checksum | Cryptographic hash generated by MD5 as follows. <br />All the processes has different combination of <br />parameters to generate hash (all values <br />separated by pipe). Kindly refer sample <br />given in tutorial for each case.  | AN255 <br />[a-zA-Z0-9] | Yes |
+| authentication.terminalId | Merchant’s terminal ID provided by Transactworld.  | N6 <br />[0-9] | No |
+| authentication.sKey | Merchant/Partner secure key which he uses to authenticate the transaction.  | AN32 <br />[A-Za-z0-9] | No |
+| authentication.accountId | Merchant’s account ID provided by Payment | N10 <br />[0-9] | No |
+
+<a id="authentication"></a>
+
+### Googlepay Token
+
+<a id="authentication"></a>
+
+### 1.Pan Only
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| googlepayTokenpayload.paymentMethod | The type of the payment credential. Currently, only CARD receives support.<br />  | String | Yes |
+| googlepayTokenpayload.paymentMethodDetails.authMethod | The authentication method of the card transaction.  PAN\_ONLY   | String | Yes |
+| googlepayTokenpayload.paymentMethodDetails.pan | The personal account number that receives a charge. This string contains only digits. | String | Yes |
+| googlepayTokenpayload.paymentMethodDetails.expirationMonth | The expiration month of the card, where 1 represents January, 2 represents February, and so on. | Number | Yes |
+| googlepayTokenpayload.paymentMethodDetails.expirationYear | The four-digit expiration year of the card, such as 2025. | Number | Yes |
+| googlepayTokenpayload.paymentMethodDetails.cardFundingSource | Card funding source for the selected payment method.  UNKNOWN CREDIT DEBIT PREPAID  <br /> Important: cardFundingSource is only returned in TEST environment. Please reach out to your Google contact or support team to opt-in for using this parameter in PRODUCTION.  | String | Yes |
+| googlepayTokenpayload.assuranceDetails.accountVerified | If true, indicates that Cardholder possession validation performs on the returned payment credential. | boolean | Yes |
+| googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated | If true, indicates that identification and verifications (ID&V) performs on the returned payment credential. | boolean | Yes |
+| googlepayTokenpayload.gatewayMerchantId | A unique merchant identifier that the processor understands and uses to verify that the message was for the merchant that made the request. The processor creates it, and the merchant passes it to Google by a merchant in PaymentMethodTokenization Specification on Android <br /> <br /> (/pay/api/android/reference/request-objects#PaymentMethodTokenizationSpecification) or on Web (/pay/api/web/reference/request-objects#PaymentMethodTokenizationSpecification). <br /> <br /> Caution: gatewayMerchantId doesn’t populate for direct, per-merchant encryption.  | string | Yes |
+| googlepayTokenpayload.messageId | A unique ID that identifies the message in case it needs to be revoked or located at a later time. | string | Yes |
+| googlepayTokenpayload.messageExpiration | Date and time at which the message expires as UTC milliseconds since epoch. Integrators need to reject any message that's past expiration. | string | Yes |
+
+<br />
+
+<a id="authentication"></a>
+
+### 2.Cryptogram 3DS
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| googlepayTokenpayload.paymentMethodDetails.authMethod | The authentication method of the card transaction  CRYPTOGRAM\_3DS   | String | Yes |
+| googlepayTokenpayload.paymentMethodDetails.pan | The personal account number that receives a charge. This string contains only digits | String | Yes |
+| googlepayTokenpayload.paymentMethodDetails.expirationMonth | The expiration month of the card, where 1 represents January, 2 represents February, and so on. | Number | Yes |
+| googlepayTokenpayload.paymentMethodDetails.expirationYear | The four-digit expiration year of the card, such as 2025. | Number | Yes |
+| googlepayTokenpayload.paymentMethodDetails.cryptogram | A 3-D Secure cryptogram | String | Yes |
+| googlepayTokenpayload.paymentMethodDetails.eciIndicator | The card network might provide the eciIndicator for authenticated device tokens transactions (CRYPTOGRAM\_3DS). <br /> You must pass the eciIndicator value on the authorization transaction without it being altered or hardcoded; otherwise, the transaction might fail. Merchants not setting the totalPrice correctly or setting it to 0, might influence the eciIndicator value. The following table details the values of the eciIndicator.  | String | Yes |
+| googlepayTokenpayload.paymentMethodDetails.cardFundingSource | Card funding source for the selected paymentmethod.  UNKNOWN CREDIT DEBIT PREPAID   | String | Yes |
+| googlepayTokenpayload.assuranceDetails.accountVerified | If true, indicates that Cardholder possession validation performs on the returned payment credential. | boolean | Yes |
+| googlepayTokenpayload.assuranceDetails.cardHolderAuthenticated | If true, indicates that Cardholder possession validation performs on the returnedpayment credential. | boolean | Yes |
+| googlepayTokenpayload.gatewayMerchantId | A unique merchant identifier that the processor understands and uses to verify that the message was for the merchant that made the request. The processor creates it, and the merchant passes it to Google by a merchant in PaymentMethodTokenization Specification on Android <br /> <br /> (/pay/api/android/reference/request-objects#PaymentMethodTokenizationSpecification) or on Web (/pay/api/web/reference/request-objects#PaymentMethodTokenizationSpecification). <br /> <br /> Caution: gatewayMerchantId doesn’t populate for direct, per-merchant encryption  | string | Yes |
+| googlepayTokenpayload.messageId | A unique ID that identifies the message in case it needs to be revoked or located at a later time. | string | Yes |
+| googlepayTokenpayload.messageExpiration | Date and time at which the message expires as UTC milliseconds since epoch. Integrators need to reject any message that's past expiration. | string | Yes |
+
+<br />
+
+<a id="authentication"></a>
+
+### Googlepay Encrypted Payload
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| googlepayEncryptedpayload.protocolVersion | Identifies the encryption or signing scheme of the message creation. It allows the protocol to evolve over time, if necessary | String | Yes |
+| googlepayEncryptedpayload.signature | Verifies that the message came from Google. It's base64-encoded, and put together with Elliptic Curve Digital Signature Algorithm (ECDSA) by the intermediate signing key. | String | Yes |
+| googlepayEncryptedpayload.intermediateSigningKey.signedKey | A JSON object that contains the intermediate signing key from Google. It contains the signedKey with keyValue, keyExpiration, and signatures. It serializes to simplify the intermediate signing key signature verification process. | Object | Yes |
+| googlepayEncryptedpayload.intermediateSigningKey.signatures | Verifies that the message came from Google. It's base64-encoded, and put together with Elliptic Curve Digital Signature Algorithm (ECDSA) by the intermediate signing key. | String | Yes |
+| googlepayEncryptedpayload.intermediateSigningKey.signedMessage | A JSON object serializes as an HTML-safe string that contains the encrypted Message, ephemeralPublicKey, and tag. Its serialization simplifies the signature verification process. | Object | Yes |
+
+<a id="authentication"></a>
+
+### Applepay Token
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| applepayTokenPayload.tokenPaymentData.applicationPrimaryAccountNumber |  | Number | Yes |
+| applepayTokenPayload.tokenPaymentData.applicationExpirationDate |  | Number | Yes |
+| applepayTokenPayload.tokenPaymentData.currencyCode |  | String | Yes |
+| applepayTokenPayload.tokenPaymentData.transactionAmount |  | Number | Yes |
+| applepayTokenPayload.tokenPaymentData.deviceManufacturerIdentifier |  | Number | Yes |
+| applepayTokenPayload.tokenPaymentData.paymentDataType.onlinePaymentCryptogram |  | String | Yes |
+| applepayTokenPayload.tokenPaymentData.paymentDataType.eci |  | Number | Yes |
+
+<br />
+
+<a id="authentication"></a>
+
+### Applepay Encrypted
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| applepayEncryptedpayload.encryptedToken |  | String | Yes |
+
+<br /> <br />
+
+### Card Account
+
+All the information about a credit or debit card account are hold by the card object 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| card.number | Customer’s card number. | N19 <br />((4[0-9]&#123;12&#125;([0-9]&#123;3&#125;))\|(5[1-5][0-9]&#123;14&#125;)) | Yes |
+| card.expiryMonth | Expiry month of the card. | N2 <br />([0-9])\|(0[0-9])\|(1[0-2]) | Yes |
+| card.expiryYear | Expiry year of the card. | N4 <br />((200[0-9])\|(201[0-9])\|(202[0-9])) | Yes |
+| card.cvv | 3 or 4 digits number on card to verify card details.  | N4 <br />[0-9]&#123;3,4&#125; | Yes |
+
+### Bank Account
+
+All important information about a bank account are hold by the bank account object and it is used for bank account based payments, e.g. bank transfers or direct debits. If you want to collect money from the customer’s bank account, you are in need of his approval. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| bankAccount.iban | IBAN (International Bank Account Number) associated with the bank account. | AN31 <br />[a-zA-Z]&#123;2&#125;[0-9]&#123;2&#125;[a-zA-Z0-9]&#123;11,27&#125; | Yes |
+| bankAccount.bic | BIC (Bank Identifier Code (SWIFT)) number of the bank account holder. | AN11 <br />[a-zA-Z0-9]&#123;8&#125;\|[a-zA-Z0-9]&#123;11&#125; | Yes |
+| bankAccount.country | Country code of the bank account holder.  | AN2 <br />[a-zA-Z0-9]&#123;2,1000&#125; | No |
+| bankAccount.mandate.id | Unique ID of the mandate for bank account.  | AN256 <br />[a-zA-Z]&#123;0,256&#125; | Conditional |
+| bankAccount.accountNumber | The merchant's bank account number. Maximum length is 17 characters. | AN17 <br />[0-9]&#123;0,17&#125; | Conditional |
+| bankAccount.accountType | The merchant's Bank Account Type.<br /> (‘PC’- Personal Checking, ‘PS’- Personal Savings, ‘CC’ – Commercial Checking, savings - Savings, checking - Checking). | A2 <br />[a-zA-Z]&#123;0,2&#125; | Conditional |
+| bankAccount.routingNumber | Merchant's 9 digit bank routing number.  | N9 <br />[0-9]&#123;9&#125; | Conditional |
+| bankAccount.checkNumber  | Merchant's 12 digit bank routing number.  | N12 <br />[0-9]&#123;12&#125; | Conditional |
+
+### Customer
+
+All the information about the customer like his name, contact details and identification documents are hold by the customer object. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| customer.givenName | First name of the customer. | AN<br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,.:'"-=+)(&#123;&#125;[]]+  | No |
+| customer.surname | Last name or surname of the customer. | AN <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,.:'"-=+)(&#123;&#125;[]]+ | No |
+| customer.birthDate | Birth date of the customer in the format YYYYMMDD. | AN10 <br />&#123;19\|20)([0-9]&#123;2&#125;)(0[1-9]\|1[0-2])(0[1-9]\|1[0-9]\|2[0-9]\|3[0-1]&#125; | No |
+| customer.phone | Phone number of the customer. | N24<br />[0-9\\+-. ]&#123;6,24&#125; | No |
+| customer.telnocc | Country code of the customer. | N4<br />[0-9]&#123;1,4&#125; | No |
+| customer.ip | IP address of the customer. |  AN255<br />(?:(?:25[0-5]\|2[0-4][0-9]\|[01]?[0-9][0-9]?)\\\\.)&#123;3&#125;(?:25[0-5]\|2[0-4][0-9]\|[01]?[0-9][0-9]?)  | No   |
+| customer.email | Email address of the customer. |  AN100<br />[A-Za-z0-9.\_%'-]+@[A-Za-z0-9.-]+\\\\.[a-zA-Z]&#123;2,100&#125;  | Conditional   |
+| customer.bankId | Customer ID in bank's system. | AN20<br />[a-zA-Z0-9]&#123;1,20&#125;  | Conditional   |
+| customer.customerId | Customer ID in merchant’s system. | AN100<br />[a-zA-Z0-9]&#123;1,100&#125;  | No   |
+| customer.walletId | Customer’s wallet ID. |  AN255<br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+  | No   |
+| customer.walletCurrency | Currency of the wallet. | A3<br />[a-zA-Z]&#123;3&#125;  | No   |
+| customer.walletAmount | Amount of the transaction .  | N<br />[0-9]&#123;1,10&#125;\\.[0-9]&#123;10&#125;  | No   |
+
+### Customer Billing Address
+
+The details about the recipient and location of an order are held by the Customer billing address object.
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| customer.street1 | Building name, and/ or street name of the customer's billing address. | AN1000 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Conditional |
+| customer.city | City of the customer's billing address. | AN50 <br />[a-zA-Z0-9\\\\\\\\#&\\\\p&#123;Space&#125;\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-;.,~\`/%$#@ ]&#123;0,50&#125; | Conditional |
+| customer.state | State or region of the customer's billing address.  | AN50 <br />[\\\\ra-zA-Z0-9\\\\\\\\!@#$\*%^&&#123;&#125;\\\\[\\\\]()\_+\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-=,.~'\` ]&#123;0,50&#125;  | Conditional |
+| customer.postcode | Postal code/ Zip code of the customer's billing address. | AN9 <br />[A-Za-z0-9]&#123;2,9&#125; | Conditional |
+| customer.country | Country of the shipping billing address. | AN3 <br />[a-zA-Z0-9]&#123;2,3&#125; | Conditional |
+
+<a id="3DSecureDeviceParameters"></a>
+
+### 3D Secure Parameters
+
+3D secure object is used for authenticating data generated by the 3D secure MPI. Object can be used for authentication when external MPI is being used.
+
+For this to work, the Aquirer has to support external 3d MPI. Kindly check with the Support team.
+
+If 3D secure object is used, payment gateway just pass the details to acquirer.
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| threeDSecure.eci | The Electronic Commerce Indicator (ECI) value indicating the security level of the transaction (e.g., "02"). | N2 <br /> [0-9]&#123;2&#125; | No |
+| threeDSecure.verificationId | threeD Secure **CAVV/AVV** in Base64 encoded.  | AN50 <br />[a-zA-Z]&#123;50&#125; | No |
+| threeDSecure.xid | threeD Secure xid in Base64 encoded. | AN100 <br />[a-zA-Z]&#123;100&#125; | No |
+| threeDSecure.threeDsVersion | The protocol version of 3D Secure utilized for the authentication. | ANS8 <br />&#123;1-8&#125; | No |
+| threeDSecure.threeDsAuthStatus | The transaction status from your external authentication response (e.g., **"Y"** for Fully Authenticated or **"A"** for Authentication Attempt). | AN1 <br />[YA]&#123;1&#125; | No |
+| deviceDetails.browserAcceptHeader | Content of HTTP Accept header. | AN <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,.:'"\*-=+)(&#123;&#125;[]]+ | Conditional |
+| deviceDetails.user\_Agent | Content of HTTP user-agent header. | AN <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,.;:'"\*-=+)(&#123;&#125;[]]+ | Conditional |
+| deviceDetails.browserLanguage | Language of Cardholder Browser. For e.g en-US = English. Returned from navigator.language property. | A <br />[a-zA-Z\_-] | Conditional |
+| deviceDetails.browserTimezoneOffset | Time difference between UTC time and the Cardholder browser local time, in minutes. | N <br />[-+?][0-9] | Conditional |
+| deviceDetails.browserColorDepth | Value representing the bit depth of the colour palette for displaying images, in bits per pixel. Obtained from Cardholder browser using the screen.colorDepth property | N <br />[0-9] | Conditional |
+| deviceDetails.browserScreenHeight | Total height of the Cardholder’s screen in pixels. Value is returned from the screen.height property. | N <br />[0-9] | Conditional |
+| deviceDetails.browserScreenWidth | Total height of the Cardholder’s screen in pixels. Value is returned from the screen.width property. | N <br />[0-9] | Conditional |
+| deviceDetails.browserJavaEnabled | Boolean that represents the ability of the cardholder browser to execute Java. Value is returned from the navigator.javaEnabled property | A5 <br />true/false | Conditional |
+
+### Shipping Address
+
+The details about the recipient and location of an order are held by the shipping address object.
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| shipping.street1 | Building name, and/ or street name of the customer's shipping address. | AN1000 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Conditional |
+| shipping.city | City of the customer's shipping address. | AN50 <br />[a-zA-Z0-9\\\\\\\\#&\\\\p&#123;Space&#125;\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-;.,~\`/%$#@ ]&#123;0,50&#125; | Conditional |
+| shipping.state | State or region of the customer's shipping address.  | AN50 <br />[\\\\ra-zA-Z0-9\\\\\\\\!@#$\*%^&&#123;&#125;\\\\[\\\\]()\_+\\\\p&#123;L&#125;\\\\p&#123;M&#125;\\\\-=,.~'\` ]&#123;0,50&#125;  | Conditional |
+| shipping.postcode | Postal code/ Zip code of the customer's shipping address. | AN9 <br />[A-Za-z0-9]&#123;2,9&#125; | Conditional |
+| shipping.country | Country of the shipping address. | AN3 <br />[a-zA-Z0-9]&#123;2,3&#125; | Conditional |
+
+<a id="authentication"></a>
+
+### Merchant
+
+Merchant data is required in some requests. You can find a set of valid credentials in the tutorials. But if you want to set up another credential for your terminal please contact us. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| merchant.password | Merchant's password which he uses to login in backoffice.<br /> (Deprecated) Please use `authentication.sKey` instead of password  | AN100 <br />[A-Za-z0-9!@#$%^&\*()] | No |
+| merchant.username | Merchant's userName which he uses to login in backoffice.<br />  | AN100 <br />[A-Za-z] | No |
+
+<a id="authentication"></a>
+
+### Partner
+
+Partner data is required in some requests. You can find a set of valid credentials in the tutorials. But if you want to set up another credential for your terminal please contact us. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| partner.userName | Partner's userName which he uses to login in backoffice.<br />  | AN100 <br />[A-Za-z] | No |
+
+### Inquiry
+
+There are two ways to find transaction details on the system. You need to provide idType to inquire the transaction. Please see the [BackOffice](/integration/backoffice) for further information. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| merchantTransactionId | The merchantTransactionId which merchant has use while processing transaction | AN3 <br />MID | conditional |
+| paymentId | The paymentId you have receive in transaction response | N <br />PID | conditional |
+
+### Payout
+
+To place the payout transaction you need to provide either paymentId. Please see the [Payout](/integration/payout) for further information. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| authentication.memberId | Merchant’s unique ID assigned by Transactworld to authenticate a transaction request. | N10 <br />[0-9] | Yes |
+| authentication.checksum | Cryptographic hash generated by MD5 as follows. <br />All the processes has different combination of <br />parameters to generate hash (all values <br />separated by pipe). Kindly refer sample <br />given in tutorial for each case .  | AN255 <br />[a-zA-Z0-9] | Yes |
+| merchantTransactionId | Unique ID sent at the time of transaction. | AN100 <br />[.\\\\p[0-9a-zA-Z\\\\p&#123;Space&#125;\\\\-]&#123;0,100&#125; | Yes |
+| amount | Amount of the transaction. | N13 <br />[0-9]&#123;1,10&#125;\\.[0-9]&#123;2&#125; | Yes |
+| paymentId | Transaction ID of previously placed successful transaction.  | N10 <br />[0-9] | Yes |
+| authentication.terminalId | Merchant’s terminal ID provided by Transactworld .  | N6 <br />[0-9] | Yes |
+| merchant.email | Email address of the customer. | AN100 <br />[A-Za-z0-9.\_%'-]+@[A-Za-z0-9.-]+\\\\.[a-zA-Z]&#123;2,100&#125; | Yes |
+| bankAccount.bankAccountName | Full Name of Beneficiary. | AN50 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,.:'"=+)(&#123;&#125;[]]+ | Conditional |
+| bankAccount.transferType | Transfer Type of Payout NEFT/RTGS/IMPS. | A5 <br />[a-z][A-Z] | Conditional |
+| bankAccount.bankIfsc | IFSC of Beneficiary Bank. | AN11 <br />[A-Za-z]&#123;4&#125;[a-zA-Z0-9]&#123;6&#125;$ | Conditional |
+| bankAccount.bankAccountNumber | Bank Account Number of Beneficiary. | AN35 <br />&#123;0-9&#125; | Conditional |
+| bankAccount.bankCode | BankCode of BankTransfer | A3 [a-z][A\_Z] | Conditional |
+
+### Tokenization
+
+There are two ways to store customer’s data on the system. Please see the [Tokenization Guide](/integration/tokenization) for further information. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| createRegistration | For the createRegistration when value is TRUE, system will generate unique registration ID which has stored card details. | A4 <br />true | No |
+
+### Recurring
+
+As described in the [Recurring Guide](/integration/recurring-payment), all you have to do for sending recurring transactions is to flag the transaction with the following parameter:
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| recurringType | **It is used to indicate the recurring type of the transaction.**  **INITIAL**: This is the initial(first) Pre-Auth or Debit transaction with the value recurringType = INITIAL. **REPEATED**: The transaction is a subsequent transaction. From initial recurring transaction card details are fetched for repeated recurring transaction.   | A10 <br />INITIAL\|REPEATED | No |
+| paymentId | The payment ID of the previous successful transaction for which the customer wants to place a repeated recurring transaction. | N10 | Conditional |
+| registrationId | This ID is used to fetch card details of the customer.  | AN32 | Conditional |
+| recurringDetails.isNotificationSend | The validation flag indicates if the e-mandate is validated. Available values: **0 or 1**. If the value is **1**, the e-mandate is validated (pre-debit notification was sent); otherwise, the value is **0** (pre-debit notification was not sent). | N1[0,1] | Conditional |
+| recurringDetails.maxRecurringAmount | The maximum amount agreed to by the cardholder. If not provided, the same amount as original transaction\_amount will be used. | N13[0-9]&#123;1,10&#125;\\.[0-9]&#123;2&#125;  | Conditional |
+| recurringDetails.numberOfPayments | The number of recurring payment debits. Values range from **1 to 99**. Value **99** means that number of recurring payments is not defined and recurring debits are authorized until cancelled. | N2[1-99] | Conditional |
+| recurringDetails.frequency | The frequency of recurring payments.  DAILY TWICE\_WEEKLY WEEKLY TEN\_DAYS FORTNIGHTLY MONTHLY EVERY\_TWO\_MONTHS TRIMESTER QUARTERLY TWICE\_YEARLY ANNUALLY AD\_HOC UNSCHEDULED   | A20  | Conditional |
+| recurringDetails.recurringConsents | Specifies the consent status for recurring payments. Available values: **0 or 1**. If the value is **1**, the customer has provided consent for recurring payments(I agree to recurring payments); otherwise, the value is **0**, indicating that consent has not been provided. | N1[0,1] | Conditional |
+| recurringDetails.is\_mit | If is\_mit is set to **1** and **mit\_parent\_tx\_id** is not sent together, it indicates the Initial MIT Transaction (CIT). If both parameters are provided, a Subsequent **MIT Transaction** is created. | N1[0,1] | Conditional |
+
+### Asynchronous Payments
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| notificationUrl | This URL will receive the asynchronous notification where applicable. <br /> This URL must be sent URL encoded. | AN2048 <br />([htpfs]&#123;3,5&#125;\\\\:?\\\\/\\\\/[\\\\w\\\\.\\\\:\\\\/]\*\\\\??[a-zA-Z0-9]\*) | No <br /> <br />  |
+
+### Response Parameters for Asynchronous Payment
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| redirect.url | With this URL shopper gets redirected for the further transaction. | AN2048 <br />([htpfs]&#123;3,5&#125;\\\\:?\\\\/\\\\/[\\\\w\\\\.\\\\:\\\\/]\*\\\\??[a-zA-Z0-9]\*) | Conditional |
+| redirect.method  | Redirect method can be GET/POST. By default the method is POST.  |  A10 <br /> [a-zA-Z]  | Conditional |
+| redirect.target | The target can be blank/\_self. `blank` opens the linked document in a new window or tab whereas, `_self` opens the linked document in the same frame as it was clicked.<br /> By default the target is `blank`.  |  A10 <br /> [a-zA-Z]  | Conditional |
+| redirect.parameters[n].name | List of parameter names for the redirect.url. The corresponding parameter value is the same parameter number ending with .value like described in the line below. The actual return format is JSON as shown in the example snippet below. | AN255 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Conditional |
+| redirect.parameters[n].value | The parameter values corresponding to the names as described above. | AN255 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Conditional |
+
+### Response Parameters
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| paymentId | Unique transactionId sent by Transactworld.  | N10 <br />[0-9] | Yes |
+| id (/registrations) | Identifier of the transaction request that can be used to reference the registration later. You get this either as the field `id` of a registration's response or as the field `registrationId` of a payment's response (if the request contained[ createRegistration=TRUE](/integration/tokenization)). | AN32 <br />[a-zA-Z0-9]&#123;32&#125; | Yes |
+| paymentBrand | Type of Card while placing the transaction.<br /> For ex: VISA, MC | A50 <br />[A-Za-z] | Conditional |
+| paymentType | The payment type for the request. | A2 <br />[A-Za-z] | Conditional |
+| paymentMode | Payment method for paying amount.<br /> For ex: CC for Credit Cards | A50 <br />[A-Za-z] | Conditional |
+| amount | Amount of the transaction. | N13 <br />[0-9]&#123;1,10&#125;\\.[0-9]&#123;2&#125; | Conditional |
+| currency | Currency of the transaction. | A3 <br />[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Conditional |
+| descriptor | Display name of the merchant. | AN127 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Conditional |
+| transactionStatus | Status of the transaction processed. Possible values are,<br /> ‘Y’ – Successfully processed<br /> ‘N’ – Failed<br /> ‘P’ – Pending <br /> ‘3D’ – Pending for 3D authentication <br /> ‘C’ – Cancelled  | AN2 <br />[Y\|N\|P\|3D\|C] | Yes |
+| remark | Transaction remark from respective gateway. | AN255 <br />[a-zA-Z0-9] | Yes |
+| status | Status of the transaction. You can refer [status descriptions](/integration/status) for more detailed information. | AN255 <br />[a-zA-Z0-9] | Yes |
+| result.code | The unique response code for successful or failed transaction. See the [Response codes](/integration/response-codes) for more detailed information. | AN11 <br />[0-9\\.]&#123;2,11&#125; | Yes |
+| result.description | Response description of the response code. | AN255 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| result.bankCode | The unique bank code for successful or failed transaction. | AN255 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | No |
+| result.bankDescription | Bank description of the bank code. | AN255 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | No |
+| card.bin | First six digits of the card number. | N6 <br />[0-9]&#123;6&#125; | No |
+| card.last4Digits | Last four digits of the card number. | N4 <br />[0-9]&#123;4&#125; | No |
+| card.holder | Name of the customer on card. | AN255 <br />[a-zA-Z0-9] | No |
+| card.expiryMonth | Expiry month on card. | N2 <br />[0-9] | No |
+| card.expiryYear | Expiry year on card. | N4 <br />[0-9] | No |
+| merchant.bankAccount.holder | Full name of the user. | AN128 <br />[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+&#123;4,128&#125; | Yes |
+| merchant.bankAccount.number | Account number of the bank account. | AN64 <br />[a-zA-Z0-9]&#123;3,64&#125; | Conditional |
+| merchant.bankAccount.bic | The BIC (Bank Identifier Code) of the merchant's bank account.  | AN11 <br />[a-zA-Z0-9]&#123;8&#125;\|[a-zA-Z0-9]&#123;11&#125; | Conditional |
+| merchant.bankAccount.country | The country code of the merchant's bank account. | AN2 <br />[a-zA-Z0-9]&#123;2,1000&#125; | Conditional |
+| merchantTransactionId | Unique ID sent at the time of transaction. | AN100 <br />[.\\\\p[0-9a-zA-Z\\\\p&#123;Space&#125;\\\\-]&#123;0,100&#125; | Conditional |
+| timestamp | Shows at what time the transaction has been placed.  | date <br />yyyy-MM-dd hh:mm:ss | Yes |
+| customer.email | Email address of the customer. | AN100 <br />[A-Za-z0-9.\_%'-]+@[A-Za-z0-9.-]+\\\\.[a-zA-Z]&#123;2,100&#125; | Conditional |
+| customer.bankId | Customer ID in bank's system. | AN20 <br />[A-Za-z0-9] | Conditional |
+| customer.id | Customer ID in merchant’s system. | AN20 <br />[A-Za-z0-9] | Conditional |
+| eci | eci is the two or three digit code that is returned by the credit card processing networks and issuing banks.For VISA eci code is (05,06,07)and for MasterCard eci code is(01,02).  | N3 <br />[0-9] | Optional |
+| firstName | First name of the cardholder.  | AN50 <br />[A-Za-z0-9] | Optional |
+| lastName | Last name of the cardholder. | AN50 <br />[A-Za-z0-9] | Optional |
+| tmpl\_amount | Customized amount of customer, template amount can be same as transaction amount. | N13 <br />[0-9]&#123;1,9&#125;\\.[0-9]&#123;2&#125; | No |
+| tmpl\_currency | Currency of the customized amount to facilitate customer, template currency can be same as transaction currency, Accept only 3 character currency code in capital letters. | A3 <br />[a-zA-Z]&#123;3&#125; | No |
+| Other | The response can also contain each of the resources listed above, such as `customer` and `shipping address.` | n/a | Conditional |
+| orderDescription |  Description of the order sent by merchant  | AN255 <br />[\\p&#123;L&#125;\\P&#123;M&#125;\\p&#123;M&#125;\\n\\ra-zA-Z0-9:\\\\!@#$%^&&#123;&#125;\\[\\]()\_+\\-=,\*.~'\` ] | Conditional |
+| companyName |  Name of the merchant company  | AN255 <br /> [A-Za-z0-9] | Conditional |
+| merchantContact |  Name of the Merchant's main contact person  | AN255 <br /> [A-Za-z0-9] | Conditional |
+
+### ECI values(Electronic Commerce Indicator) For VISA CARD
+
+| ECI value | Description |
+| --- | --- |
+| 05 | Both cardholder and card issuing bank are 3D enabled. 3D card authentication is successful |
+| 06 | Either cardholder or card issuing bank is not 3D enrolled. 3D card authentication is unsuccessful,<br /> in sample situations as:<br /> 1\. 3D cardholder not enrolled<br /> 2\. Card issuing bank is not 3D Secure ready |
+| 07 | Authentication is unsuccessful or not attempted. The credit card is either a non-3D card or card issuing bank does not handle it as a 3D transaction  |
+
+### ECI values(Electronic Commerce Indicator) For MASTER CARD
+
+| ECI value | Description |
+| --- | --- |
+| 00 |  Authentication is unsuccessful or not attempted. The credit card is either a non-3D card or card issuing bank does not handle it as a 3D transaction  |
+| 01 | Either cardholder or card issuing bank is not 3D enrolled. 3D card authentication is unsuccessful, <br />in sample situations as:<br /> 1\. 3D Cardholder not enrolled<br /> 2\. Card issuing bank is not 3D Secure ready |
+| 02 | Both cardholder and card issuing bank are 3D enabled. 3D card authentication is successful |

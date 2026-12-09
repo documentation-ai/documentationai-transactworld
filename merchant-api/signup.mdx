@@ -1,0 +1,417 @@
+---
+title: Merchant Sign Up
+---
+
+<br />
+
+Partner can register a Merchant with Transactworld using this API.
+
+Merchant sign up request is send over HTTPS to the `/merchantServices/api/v1/merchantSignup` resource using POST method.
+
+In our [API Specifications](/merchant-api/api-specifications) you can find a full list of parameters that can be sent in the request. Also number of parameters varies you can see in our [Sample Request](#merchantSampleRequest) given below. 
+
+---
+
+<a id="merchantSampleRequest"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.partnerId=489" \
+  	-d "authentication.checksum=52f9033dbbb6f207556eb718497b1ccc" \
+  	-d "merchant.username=docspartnerm116" \
+  	-d "merchant.password=test@1234" \
+  	-d "merchant.conPassword=test@1234" \
+  	-d "merchant.email=john@domain.com" \
+  	-d "merchant.contactName=John" \
+  	-d "merchant.country=UK" \
+  	-d "merchant.telcc=091" \
+  	-d "merchant.phone=7418529638" \
+  	-d "merchant.companyName=CompanyName" \
+  	-d "merchant.website=http://www.abc.com"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.partnerId=489" +
+      "&authentication.checksum=52f9033dbbb6f207556eb718497b1ccc" +
+      "&merchant.username=docspartnerm116" +
+      "&merchant.password=test@1234" +
+      "&merchant.conPassword=test@1234" +
+      "&merchant.email=john@domain.com" +
+      "&merchant.contactName=John" +
+      "&merchant.country=UK" +
+      "&merchant.telcc=091" +
+      "&merchant.phone=7418529638" +
+      "&merchant.companyName=CompanyName" +
+      "&merchant.website=http://www.abc.com"
+    def url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.partnerId=489"
+  		+ "&authentication.checksum=52f9033dbbb6f207556eb718497b1ccc"
+  		+ "&merchant.username=docspartnerm116"
+  		+ "&merchant.password=test@1234"
+  		+ "&merchant.conPassword=test@1234"
+  		+ "&merchant.email=john@domain.com"
+  		+ "&merchant.contactName=John"
+  		+ "&merchant.country=UK"
+  		+ "&merchant.telcc=091"
+  		+ "&merchant.phone=7418529638"
+  		+ "&merchant.companyName=CompanyName"
+  		+ "&merchant.website=http://www.abc.com";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/merchantServices/api/v1/merchantSignup';
+  	var data = querystring.stringify( {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' : 'docspartnerm116',
+  		'merchant.password' : 'test@1234',
+  		'merchant.conPassword' : 'test@1234',
+  		'merchant.email' : 'john@domain.com',
+  		'merchant.contactName' : 'John',
+  		'merchant.country' : 'UK',
+  		'merchant.telcc' : '091',
+  		'merchant.phone' : '7418529638',
+  		'merchant.companyName' : 'CompanyName',
+  		'merchant.website' : 'http://www.abc.com'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup";
+  	$data = "authentication.partnerId=489" .
+  		"&authentication.checksum=52f9033dbbb6f207556eb718497b1ccc" .
+  		"&merchant.username=docspartnerm116" .
+  		"&merchant.password=test@1234" .
+  		"&merchant.conPassword=test@1234" .
+  		"&merchant.email=john@domain.com" .
+  		"&merchant.contactName=John" .
+  		"&merchant.country=UK" .
+  		"&merchant.telcc=091" .
+  		"&merchant.phone=7418529638" .
+  		"&merchant.companyName=CompanyName" .
+  		"&merchant.website=http://www.abc.com";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' : 'docspartnerm116',
+  		'merchant.password' : 'test@1234',
+  		'merchant.conPassword' : 'test@1234',
+  		'merchant.email' : 'john@domain.com',
+  		'merchant.contactName' : 'John',
+  		'merchant.country' : 'UK',
+  		'merchant.telcc' : '091',
+  		'merchant.phone' : '7418529638',
+  		'merchant.companyName' : 'CompanyName',
+  		'merchant.website' : 'http://www.abc.com'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' : 'docspartnerm116',
+  		'merchant.password' : 'test@1234',
+  		'merchant.conPassword' : 'test@1234',
+  		'merchant.email' : 'john@domain.com',
+  		'merchant.contactName' : 'John',
+  		'merchant.country' : 'UK',
+  		'merchant.telcc' : '091',
+  		'merchant.phone' : '7418529638',
+  		'merchant.companyName' : 'CompanyName',
+  		'merchant.website' : 'http://www.abc.com'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.partnerId' => '489',
+  		'authentication.checksum' => '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' => 'docspartnerm116',
+  		'merchant.password' => 'test@1234',
+  		'merchant.conPassword' => 'test@1234',
+  		'merchant.email' => 'john@domain.com',
+  		'merchant.contactName' => 'John',
+  		'merchant.country' => 'UK',
+  		'merchant.telcc' => '091',
+  		'merchant.phone' => '7418529638',
+  		'merchant.companyName' => 'CompanyName',
+  		'merchant.website' => 'http://www.abc.com'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "partnerId": "489",
+      "checksum": "52f9033dbbb6f207556eb718497b1ccc"
+    },
+    "merchant": {
+      "username": "docspartnerm116",
+      "password": "test@1234",
+      "conPassword": "test@1234",
+      "email": "john@domain.com",
+      "contactName": "John",
+      "country": "UK",
+      "telcc": "091",
+      "phone": "7418529638",
+      "companyName": "CompanyName",
+      "website": "http://www.abc.com"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "partnerId": "489",
+   "memberId": "13249",
+   "result": {
+    "code": "00009",
+    "description": "Merchant successfully created"
+   },
+   "timestamp": "2019-08-12 04:38:53",
+   "secureKey": "RWlwO6ZSpG3TJnwIEdzs2Qf33qYgbCjq"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<partnerId>489</partnerId>	
+  	<memberId>13249</memberId>	
+  	<result>	
+  		<code>00009</code>	
+  		<description>Merchant successfully created</description>	
+  	</result>
+  	<timestamp>2019-08-12 04:38:53</timestamp>	
+  	<secureKey>RWlwO6ZSpG3TJnwIEdzs2Qf33qYgbCjq</secureKey>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+<br /> The Merchant sign up API requires below details to be passed along with the request for authentication and authorization:
+
+- login &lt;Login name of a Merchant>
+- partner's secureKey &lt;Partner secure key that can be generated through Transactworld's dashboard >
+- Merchant's password &lt;Merchant's password >
+- partnerId &lt;ID of a Partner who is going to send a request>
+
+<br />
+
+How to generate Checksum?
+
+A checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:<br /> 
+
+Merchant sign up by Partner:<br /> &lt;username>|&lt;partner's secureKey>|&lt;password>|&lt;partnerId>
+
+---
+
+## Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "testMerchant|secureKey|test@1234|195";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "testMerchant|secureKey|test@1234|195";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "testMerchant|secureKey|test@1234|195";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "testMerchant|secureKey|test@1234|195";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "testMerchant|secureKey|test@1234|195";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "testMerchant|secureKey|test@1234|195";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "testMerchant|secureKey|test@1234|195";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---

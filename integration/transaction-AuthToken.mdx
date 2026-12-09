@@ -1,0 +1,764 @@
+---
+title: Get Transaction AuthToken
+---
+
+<br />
+
+There are following Transaction operations using our REST API : 
+
+- [Merchant AuthToken](#authtoken)
+- [Partner AuthToken](#partnerauthtoken)
+- [Payout AuthToken](#payoutauthtoken)
+
+ Merchant/Partner will get unique AuthToken.Using that AuthToken, merchant/partner is able to perform transactions.This Authentication token will be valid for 1 hour.
+
+---
+
+<a id="authtoken"></a>
+
+## Get Merchant AuthToken ?
+
+ The POST request will be send over HTTPS to the `transactionServices/REST/v1/authToken` endpoint. 
+
+ In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+  In authentication.sKey, you need to pass Merchant's Secret Key, which can be found in the Merchant Back Office.
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/authToken \
+  	-d "authentication.partnerId=489" \
+  	-d "merchant.username=testdoc" \
+  	-d "authentication.sKey=secureKey"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.partnerId=489" +
+      "&merchant.username=testdoc" +
+      "&authentication.sKey=secureKey"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/authToken".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/authToken");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+
+  	String data = ""
+  		+ "authentication.partnerId=489"
+  		+ "&merchant.username=testdoc"
+  		+ "&authentication.sKey=secureKey";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/authToken';
+  	var data = querystring.stringify( {
+  		'authentication.partnerId' : '489',
+  		'merchant.username' : 'testdoc',
+  		'authentication.sKey' : 'secureKey'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/authToken";
+  	$data = "authentication.partnerId=489" .
+  		"&merchant.username=testdoc" .
+  		"&authentication.sKey=secureKey";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/authToken"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'merchant.username' : 'testdoc',
+  		'authentication.sKey' : 'secureKey'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/authToken"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'merchant.username' : 'testdoc',
+  		'authentication.sKey' : 'secureKey'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print(responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/authToken')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.set_form_data({
+  		'authentication.partnerId' => '489',
+  		'merchant.username' => 'testdoc',
+  		'authentication.sKey' => 'secureKey'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "partnerId": "489",
+      "sKey": "secureKey"
+    },
+    "merchant": {
+      "username": "testdoc"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "partnerId": "489",
+   "memberId": "11344",
+   "result": {
+    "code": "200",
+    "description": "Token generated successfully"
+   },
+   "timestamp": "2018-06-09 12:47:43",
+   "LoginName": "testdoc",
+   "AuthToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<partnerId>489</partnerId>	
+  	<memberId>11344</memberId>	
+  	<result>	
+  		<code>200</code>	
+  		<description>Token generated successfully</description>	
+  	</result>
+  	<timestamp>2018-06-09 12:47:43</timestamp>	
+  	<LoginName>testdoc</LoginName>	
+  	<AuthToken>eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA</AuthToken>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="partnerauthtoken"></a>
+
+## Get Partner AuthToken ?
+
+ The POST request will be send over HTTPS to the `transactionServices/REST/v1/partnerAuthToken` endpoint. 
+
+ In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+  In authentication.sKey, you need to pass Partner's Secret Key, which can be found in the Partner Back Office.
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken \
+  	-d "authentication.partnerId=489" \
+  	-d "partner.userName=testdoc" \
+  	-d "authentication.sKey=secureKey"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.partnerId=489" +
+      "&partner.userName=testdoc" +
+      "&authentication.sKey=secureKey"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+
+  	String data = ""
+  		+ "authentication.partnerId=489"
+  		+ "&partner.userName=testdoc"
+  		+ "&authentication.sKey=secureKey";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/partnerAuthToken';
+  	var data = querystring.stringify( {
+  		'authentication.partnerId' : '489',
+  		'partner.userName' : 'testdoc',
+  		'authentication.sKey' : 'secureKey'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken";
+  	$data = "authentication.partnerId=489" .
+  		"&partner.userName=testdoc" .
+  		"&authentication.sKey=secureKey";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'partner.userName' : 'testdoc',
+  		'authentication.sKey' : 'secureKey'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'partner.userName' : 'testdoc',
+  		'authentication.sKey' : 'secureKey'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print(responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.set_form_data({
+  		'authentication.partnerId' => '489',
+  		'partner.userName' => 'testdoc',
+  		'authentication.sKey' => 'secureKey'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "partnerId": "489",
+      "sKey": "secureKey"
+    },
+    "partner": {
+      "userName": "testdoc"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "partnerId": "489",
+   "result": {
+    "code": "200",
+    "description": "Token generated successfully"
+   },
+   "timestamp": "2019-05-16 17:53:26",
+   "LoginName": "testdoc",
+   "AuthToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQTE1QIiwicm9sZSI6InBhcnRuZXIiLCJpc3MiOiJQWiIsImV4cCI6MTU1ODAxMzAwNn0.eMe3bRjI2bTRoAa9aGLlE-mENoy3O0wLXos9DULYFqM"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<partnerId>489</partnerId>	
+  	<result>	
+  		<code>200</code>	
+  		<description>Token generated successfully</description>	
+  	</result>
+  	<timestamp>2019-05-16 17:53:26</timestamp>	
+  	<LoginName>testdoc</LoginName>	
+  	<AuthToken>eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQTE1QIiwicm9sZSI6InBhcnRuZXIiLCJpc3MiOiJQWiIsImV4cCI6MTU1ODAxMzAwNn0.eMe3bRjI2bTRoAa9aGLlE-mENoy3O0wLXos9DULYFqM</AuthToken>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="payoutauthtoken"></a>
+
+## Get Payout AuthToken ?
+
+ The POST request will be send over HTTPS to the `transactionServices/REST/v1/payoutAuthToken` endpoint. 
+
+ In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+- **Enabled (Yes):** The GenerateKey option will be available in Admin.
+- Generate the Payout Key in the Merchant Module. Once generated, the key will be available in the View Payout Key section of the Merchant Module.
+
+  In payout Key, you need to pass Payout's Secret Key, which can be found in the Merchant Back Office.
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken \
+  	-d "authentication.partnerId=1" \
+  	-d "partner.userName=testdoc" \
+  	-d "authentication.sKey=Payoutkey"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.partnerId=1" +
+      "&partner.userName=testdoc" +
+      "&authentication.sKey=Payoutkey"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+
+  	String data = ""
+  		+ "authentication.partnerId=1"
+  		+ "&partner.userName=testdoc"
+  		+ "&authentication.sKey=Payoutkey";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/payoutAuthToken';
+  	var data = querystring.stringify( {
+  		'authentication.partnerId' : '1',
+  		'partner.userName' : 'testdoc',
+  		'authentication.sKey' : 'Payoutkey'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken";
+  	$data = "authentication.partnerId=1" .
+  		"&partner.userName=testdoc" .
+  		"&authentication.sKey=Payoutkey";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken"
+  	data = {
+  		'authentication.partnerId' : '1',
+  		'partner.userName' : 'testdoc',
+  		'authentication.sKey' : 'Payoutkey'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken"
+  	data = {
+  		'authentication.partnerId' : '1',
+  		'partner.userName' : 'testdoc',
+  		'authentication.sKey' : 'Payoutkey'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print(responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.set_form_data({
+  		'authentication.partnerId' => '1',
+  		'partner.userName' => 'testdoc',
+  		'authentication.sKey' => 'Payoutkey'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "partnerId": "1",
+      "sKey": "Payoutkey"
+    },
+    "partner": {
+      "userName": "testdoc"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "partnerId": "11",
+   "memberId": "14824",
+   "result": {
+    "code": "200",
+    "description": "Token generated successfully"
+   },
+   "timestamp": "2026-05-16 17:53:26",
+   "LoginName": "testdoc",
+   "AuthToken": "eyJ0eXAiOiJKV1QikCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJNZXJjaGFudFMxMCIsInJvbGUiOiJwYXlvdXQiLCJtZXJjaGFudGlkIjoiMTQ4MjIiLCJpc3MiOiJQWiIsInBhcnRuZXJpZCI6IjEiLCJleHAiOjE3OTYyMTcwNTV9.cPOGRLj-vLo_5NMlM3NI4G3td8TPEpe6DIC_KmGz1er"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<partnerId>11</partnerId>	
+  	<memberId>14824</memberId>	
+  	<result>	
+  		<code>200</code>	
+  		<description>Token generated successfully</description>	
+  	</result>
+  	<timestamp>2026-05-16 17:53:26</timestamp>	
+  	<LoginName>testdoc</LoginName>	
+  	<AuthToken>eyJ0eXAiOiJKV1QikCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJNZXJjaGFudFMxMCIsInJvbGUiOiJwYXlvdXQiLCJtZXJjaGFudGlkIjoiMTQ4MjIiLCJpc3MiOiJQWiIsInBhcnRuZXJpZCI6IjEiLCJleHAiOjE3OTYyMTcwNTV9.cPOGRLj-vLo_5NMlM3NI4G3td8TPEpe6DIC_KmGz1er</AuthToken>	
+  </response>
+  ```
+</CodeGroup>
