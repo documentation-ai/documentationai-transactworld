@@ -1,0 +1,387 @@
+---
+title: Regenerate Invoice
+---
+
+A merchant can perform following Invoice operations using our REST API.
+
+- [Regenerate](#regenerate) an invoice
+
+Merchant can generate new invoice created from current invoice.
+
+---
+
+<a id="capture"></a>
+
+## How to Regenerate Invoice?
+
+The `merchantInvoiceId` will be referred and a POST request will be send over HTTPS to the `invoiceServices/REST/v1/regenerate` endpoint.
+
+In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+To regenerate invoice merchant first needs to generate authentication token and set it in header. To generate auth token please refer [Auth token API](/invoice-api/auth-api).
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/invoiceServices/REST/v1/regenerate \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "invoiceId=1746" \
+  	-d "authentication.memberId=11344" \
+  	-d "authentication.checksum=ca500ed0627866d384e0f786feba0653" \
+  	-d "merchantRedirectUrl=www.merchantRedirectUrl.com" \
+  	-d "merchantInvoiceId=Invoice01" \
+  	-d "invoiceExpirationPeriod=10"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "invoiceId=1746" +
+      "&authentication.memberId=11344" +
+      "&authentication.checksum=ca500ed0627866d384e0f786feba0653" +
+      "&merchantRedirectUrl=www.merchantRedirectUrl.com" +
+      "&merchantInvoiceId=Invoice01" +
+      "&invoiceExpirationPeriod=10"
+    def url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/regenerate".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/invoiceServices/REST/v1/regenerate");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "invoiceId=1746"
+  		+ "&authentication.memberId=11344"
+  		+ "&authentication.checksum=ca500ed0627866d384e0f786feba0653"
+  		+ "&merchantRedirectUrl=www.merchantRedirectUrl.com"
+  		+ "&merchantInvoiceId=Invoice01"
+  		+ "&invoiceExpirationPeriod=10";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/invoiceServices/REST/v1/regenerate';
+  	var data = querystring.stringify( {
+  		'invoiceId' : '1746',
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'ca500ed0627866d384e0f786feba0653',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'merchantInvoiceId' : 'Invoice01',
+  		'invoiceExpirationPeriod' : '10'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/regenerate";
+  	$data = "invoiceId=1746" .
+  		"&authentication.memberId=11344" .
+  		"&authentication.checksum=ca500ed0627866d384e0f786feba0653" .
+  		"&merchantRedirectUrl=www.merchantRedirectUrl.com" .
+  		"&merchantInvoiceId=Invoice01" .
+  		"&invoiceExpirationPeriod=10";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/regenerate"
+  	data = {
+  		'invoiceId' : '1746',
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'ca500ed0627866d384e0f786feba0653',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'merchantInvoiceId' : 'Invoice01',
+  		'invoiceExpirationPeriod' : '10'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/regenerate"
+  	data = {
+  		'invoiceId' : '1746',
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'ca500ed0627866d384e0f786feba0653',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'merchantInvoiceId' : 'Invoice01',
+  		'invoiceExpirationPeriod' : '10'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/invoiceServices/REST/v1/regenerate')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'invoiceId' => '1746',
+  		'authentication.memberId' => '11344',
+  		'authentication.checksum' => 'ca500ed0627866d384e0f786feba0653',
+  		'merchantRedirectUrl' => 'www.merchantRedirectUrl.com',
+  		'merchantInvoiceId' => 'Invoice01',
+  		'invoiceExpirationPeriod' => '10'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "invoiceId": "1746",
+    "authentication": {
+      "memberId": "11344",
+      "checksum": "ca500ed0627866d384e0f786feba0653"
+    },
+    "merchantRedirectUrl": "www.merchantRedirectUrl.com",
+    "merchantInvoiceId": "Invoice01",
+    "invoiceExpirationPeriod": "10"
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "memberId": "11344",
+   "statusInvoiceResult": {
+    "code": "00013",
+    "description": "Invoice regenerated successfully"
+   },
+   "invoiceDetails": {
+    "amount": "50.00",
+    "currency": "USD",
+    "invoiceExpirationPeriod": "10",
+    "createdDate": "2017-02-06",
+    "createdTime": " 15:45:38.",
+    "merchantInvoiceId": "Invoice01",
+    "customerEmail": "john.doe@abc.com",
+    "merchantOrderDescription": "Invoice for Goods and Services",
+    "systemInvoiceId": "1760",
+    "transactionUrl": "https://sandbox.transactworld.com/transaction/PayInvoice?inv=2627&ct=Csico6wVzOYMJcIx"
+   }
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<memberId>11344</memberId>	
+  	<statusInvoiceResult>	
+  		<code>00013</code>	
+  		<description>Invoice regenerated successfully</description>	
+  	</statusInvoiceResult>
+  	<invoiceDetails>	
+  		<amount>50.00</amount>	
+  		<currency>USD</currency>	
+  		<invoiceExpirationPeriod>10</invoiceExpirationPeriod>	
+  		<createdDate>2017-02-06</createdDate>	
+  		<createdTime> 15:45:38.</createdTime>	
+  		<merchantInvoiceId>Invoice01</merchantInvoiceId>	
+  		<customerEmail>john.doe@abc.com</customerEmail>	
+  		<merchantOrderDescription>Invoice for Goods and Services</merchantOrderDescription>	
+  		<systemInvoiceId>1760</systemInvoiceId>	
+  		<transactionUrl>https://sandbox.transactworld.com/transaction/PayInvoice?inv=2627&ct=Csico6wVzOYMJcIx</transactionUrl>	
+  	</invoiceDetails>
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+Below is the description of fields use for generating checksum.
+
+- invoiceId &lt;Unique invoice ID generated through Transactworld>
+- memberId &lt;Merchant ID as shared by Transactworld >
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- merchantRedirectUrl &lt;This URL will receive the result of an asynchronous payment. It must be sent URL encoded>
+
+How to generate Checksum ?
+
+Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:
+
+Regenerate Invoice: <br />&lt;invoiceId>|&lt;memberId>|&lt;secureKey>|&lt;merchantRedirectUrl>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "3442|11344|JobfvPiEO4m0FHIFCmcaeIqiUlyXU0GC|https://merchantRedirectUrl.com";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "3442|11344|JobfvPiEO4m0FHIFCmcaeIqiUlyXU0GC|https://merchantRedirectUrl.com";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "3442|11344|JobfvPiEO4m0FHIFCmcaeIqiUlyXU0GC|https://merchantRedirectUrl.com";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "3442|11344|JobfvPiEO4m0FHIFCmcaeIqiUlyXU0GC|https://merchantRedirectUrl.com";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "3442|11344|JobfvPiEO4m0FHIFCmcaeIqiUlyXU0GC|https://merchantRedirectUrl.com";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "3442|11344|JobfvPiEO4m0FHIFCmcaeIqiUlyXU0GC|https://merchantRedirectUrl.com";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "3442|11344|JobfvPiEO4m0FHIFCmcaeIqiUlyXU0GC|https://merchantRedirectUrl.com";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---

@@ -1,153 +1,848 @@
 {
-  "name": "Starter Kit",
+  "name": "Documentation",
+  "initialRoute": "integration",
+  "template": "classic",
+  "appearance": {
+    "default": "light",
+    "strict": true
+  },
+  "icons": {
+    "library": "lucide"
+  },
   "colors": {
     "light": {
-      "brand": "#F97316"
+      "brand": "#ec8720"
     },
     "dark": {
-      "brand": "#FDBA74"
+      "brand": "#ec8720"
     }
   },
+  "background": {
+    "decoration": "gradient"
+  },
+  "logo-light": "https://docs.transactworld.com/assets/img/transactworldLogo.png",
+  "logo-dark": "https://docs.transactworld.com/assets/img/transactworldLogo.png",
+  "favicon": "https://docs.transactworld.com/assets/transactworld_icon.ico",
+  "customCss": [
+    {
+      "src": "styles/migration.css"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/integration/index.php",
+      "destination": "/integration"
+    },
+    {
+      "source": "/integration/transaction-AuthToken.php",
+      "destination": "/integration/transaction-AuthToken"
+    },
+    {
+      "source": "/integration/regenerate-auth-token.php",
+      "destination": "/integration/regenerate-auth-token"
+    },
+    {
+      "source": "/integration/standard-checkout.php",
+      "destination": "/integration/standard-checkout"
+    },
+    {
+      "source": "/integration/pay-by-link.php",
+      "destination": "/integration/pay-by-link"
+    },
+    {
+      "source": "/integration/web-payin-notification-callback.php",
+      "destination": "/integration/web-payin-notification-callback"
+    },
+    {
+      "source": "/integration/standard-checkout-specifications.php",
+      "destination": "/integration/standard-checkout-specifications"
+    },
+    {
+      "source": "/integration/card-registration-specifications.php",
+      "destination": "/integration/card-registration-specifications"
+    },
+    {
+      "source": "/integration/bank-specification-parameters.php",
+      "destination": "/integration/bank-specification-parameters"
+    },
+    {
+      "source": "/integration/standard-checkout-response-codes.php",
+      "destination": "/integration/standard-checkout-response-codes"
+    },
+    {
+      "source": "/integration/status.php",
+      "destination": "/integration/status"
+    },
+    {
+      "source": "/integration/overview.php",
+      "destination": "/integration/overview"
+    },
+    {
+      "source": "/integration/synchronous-workflow.php",
+      "destination": "/integration/synchronous-workflow"
+    },
+    {
+      "source": "/integration/asynchronous-workflow.php",
+      "destination": "/integration/asynchronous-workflow"
+    },
+    {
+      "source": "/integration/googlepay.php",
+      "destination": "/integration/googlepay"
+    },
+    {
+      "source": "/integration/applepay.php",
+      "destination": "/integration/applepay"
+    },
+    {
+      "source": "/integration/3d-workflow.php",
+      "destination": "/integration/3d-workflow"
+    },
+    {
+      "source": "/integration/backoffice.php",
+      "destination": "/integration/backoffice"
+    },
+    {
+      "source": "/integration/payout.php",
+      "destination": "/integration/payout"
+    },
+    {
+      "source": "/integration/tokenization.php",
+      "destination": "/integration/tokenization"
+    },
+    {
+      "source": "/integration/recurring-payment.php",
+      "destination": "/integration/recurring-payment"
+    },
+    {
+      "source": "/integration/rest-payin-notification-callback.php",
+      "destination": "/integration/rest-payin-notification-callback"
+    },
+    {
+      "source": "/integration/rest-api-specifications.php",
+      "destination": "/integration/rest-api-specifications"
+    },
+    {
+      "source": "/integration/response-codes.php",
+      "destination": "/integration/response-codes"
+    },
+    {
+      "source": "/integration/rest-integration-bank-specific-parameters.php",
+      "destination": "/integration/rest-integration-bank-specific-parameters"
+    },
+    {
+      "source": "/integration/android-integration.php",
+      "destination": "/integration/android-integration"
+    },
+    {
+      "source": "/integration/ios-integration.php",
+      "destination": "/integration/ios-integration"
+    },
+    {
+      "source": "/integration/response-codes-android.php",
+      "destination": "/integration/response-codes-android"
+    },
+    {
+      "source": "/integration/third-party-plugins.php",
+      "destination": "/integration/third-party-plugins"
+    },
+    {
+      "source": "/integration/standard-kit.php",
+      "destination": "/integration/standard-kit"
+    },
+    {
+      "source": "/user-guide/index.php",
+      "destination": "/user-guide"
+    },
+    {
+      "source": "/user-guide/merchant-signup.php",
+      "destination": "/user-guide/merchant-signup"
+    },
+    {
+      "source": "/user-guide/merchant-login-page.php",
+      "destination": "/user-guide/merchant-login-page"
+    },
+    {
+      "source": "/user-guide/merchant-dashboard.php",
+      "destination": "/user-guide/merchant-dashboard"
+    },
+    {
+      "source": "/user-guide/merchant-account-details.php",
+      "destination": "/user-guide/merchant-account-details"
+    },
+    {
+      "source": "/user-guide/merchant-settings.php",
+      "destination": "/user-guide/merchant-settings"
+    },
+    {
+      "source": "/user-guide/merchant-blacklist-details.php",
+      "destination": "/user-guide/merchant-blacklist-details"
+    },
+    {
+      "source": "/user-guide/merchant-whitelist-details.php",
+      "destination": "/user-guide/merchant-whitelist-details"
+    },
+    {
+      "source": "/user-guide/merchant-transactions.php",
+      "destination": "/user-guide/merchant-transactions"
+    },
+    {
+      "source": "/user-guide/paybylink.php",
+      "destination": "/user-guide/paybylink"
+    },
+    {
+      "source": "/user-guide/merchant-invoice.php",
+      "destination": "/user-guide/merchant-invoice"
+    },
+    {
+      "source": "/user-guide/virtual-terminal.php",
+      "destination": "/user-guide/virtual-terminal"
+    },
+    {
+      "source": "/user-guide/merchant-management.php",
+      "destination": "/user-guide/merchant-management"
+    },
+    {
+      "source": "/user-guide/merchant-change-password.php",
+      "destination": "/user-guide/merchant-change-password"
+    },
+    {
+      "source": "/user-guide/merchant-status-description.php",
+      "destination": "/user-guide/merchant-status-description"
+    },
+    {
+      "source": "/merchant-api/index.php",
+      "destination": "/merchant-api"
+    },
+    {
+      "source": "/merchant-api/auth-api.php",
+      "destination": "/merchant-api/auth-api"
+    },
+    {
+      "source": "/merchant-api/regenerate-auth-api.php",
+      "destination": "/merchant-api/regenerate-auth-api"
+    },
+    {
+      "source": "/merchant-api/signup.php",
+      "destination": "/merchant-api/signup"
+    },
+    {
+      "source": "/merchant-api/generate-otp.php",
+      "destination": "/merchant-api/generate-otp"
+    },
+    {
+      "source": "/merchant-api/verify-otp.php",
+      "destination": "/merchant-api/verify-otp"
+    },
+    {
+      "source": "/merchant-api/merchant-login.php",
+      "destination": "/merchant-api/merchant-login"
+    },
+    {
+      "source": "/merchant-api/change-password.php",
+      "destination": "/merchant-api/change-password"
+    },
+    {
+      "source": "/merchant-api/update-sso-merchant-details.php",
+      "destination": "/merchant-api/update-sso-merchant-details"
+    },
+    {
+      "source": "/merchant-api/update-merchant-password-sso-key.php",
+      "destination": "/merchant-api/update-merchant-password-sso-key"
+    },
+    {
+      "source": "/merchant-api/forgot-password.php",
+      "destination": "/merchant-api/forgot-password"
+    },
+    {
+      "source": "/merchant-api/get-terminal-details.php",
+      "destination": "/merchant-api/get-terminal-details"
+    },
+    {
+      "source": "/merchant-api/api-specifications.php",
+      "destination": "/merchant-api/api-specifications"
+    },
+    {
+      "source": "/merchant-api/response-codes.php",
+      "destination": "/merchant-api/response-codes"
+    },
+    {
+      "source": "/invoice-api/index.php",
+      "destination": "/invoice-api"
+    },
+    {
+      "source": "/invoice-api/auth-api.php",
+      "destination": "/invoice-api/auth-api"
+    },
+    {
+      "source": "/invoice-api/regenerate-auth-api.php",
+      "destination": "/invoice-api/regenerate-auth-api"
+    },
+    {
+      "source": "/invoice-api/generate-invoice.php",
+      "destination": "/invoice-api/generate-invoice"
+    },
+    {
+      "source": "/invoice-api/cancel-invoice.php",
+      "destination": "/invoice-api/cancel-invoice"
+    },
+    {
+      "source": "/invoice-api/regenerate-invoice.php",
+      "destination": "/invoice-api/regenerate-invoice"
+    },
+    {
+      "source": "/invoice-api/remind-invoice.php",
+      "destination": "/invoice-api/remind-invoice"
+    },
+    {
+      "source": "/invoice-api/invoice-api-specifications.php",
+      "destination": "/invoice-api/invoice-api-specifications"
+    },
+    {
+      "source": "/invoice-api/response-codes.php",
+      "destination": "/invoice-api/response-codes"
+    },
+    {
+      "source": "/invoice-api/get-invoice-config-details.php",
+      "destination": "/invoice-api/get-invoice-config-details"
+    },
+    {
+      "source": "/invoice-api/get-orderID.php",
+      "destination": "/invoice-api/get-orderID"
+    },
+    {
+      "source": "/invoice-api/invoice-trans-inquiry.php",
+      "destination": "/invoice-api/invoice-trans-inquiry"
+    },
+    {
+      "source": "/invoice-api/get-invoice-details.php",
+      "destination": "/invoice-api/get-invoice-details"
+    },
+    {
+      "source": "/invoice-api/get-invoice-list.php",
+      "destination": "/invoice-api/get-invoice-list"
+    },
+    {
+      "source": "/invoice-api/get-transaction-list.php",
+      "destination": "/invoice-api/get-transaction-list"
+    },
+    {
+      "source": "/invoice-api/invoice-status.php",
+      "destination": "/invoice-api/invoice-status"
+    },
+    {
+      "source": "/integration/card-registration.php",
+      "destination": "/integration/card-registration"
+    },
+    {
+      "source": "/integration/dynamic-qr-checkout-api.php",
+      "destination": "/integration/dynamic-qr-checkout-api"
+    },
+    {
+      "source": "/integration/dynamic-qr-checkout.php",
+      "destination": "/integration/dynamic-qr-checkout"
+    },
+    {
+      "source": "/integration/qr-inquiry-status.php",
+      "destination": "/integration/qr-inquiry-status"
+    },
+    {
+      "source": "/integration/verify-qr.php",
+      "destination": "/integration/verify-qr"
+    },
+    {
+      "source": "/integration/confirm-qr.php",
+      "destination": "/integration/confirm-qr"
+    },
+    {
+      "source": "/integration/qr-checkout-api-specifications.php",
+      "destination": "/integration/qr-checkout-api-specifications"
+    },
+    {
+      "source": "/integration/qr-response-codes.php",
+      "destination": "/integration/qr-response-codes"
+    },
+    {
+      "source": "/integration/marketplace.php",
+      "destination": "/integration/marketplace"
+    },
+    {
+      "source": "/user-guide/partner-login.php",
+      "destination": "/user-guide/partner-login"
+    },
+    {
+      "source": "/integration/apple-pay-integration-guide.php",
+      "destination": "/integration/apple-pay-integration-guide"
+    },
+    {
+      "source": "/integration/qr-checkout-specifications.php",
+      "destination": "/integration/qr-checkout-specifications"
+    }
+  ],
   "navigation": {
     "tabs": [
       {
-        "tab": "Documentation",
-        "icon": "book",
-        "groups": [
-          {
-            "group": "Start Here",
-            "icon": "rocket",
-            "pages": [
-              {
-                "title": "Introduction",
-                "path": "introduction",
-                "icon": "home"
-              },
-              {
-                "title": "Quickstart",
-                "path": "quickstart",
-                "icon": "zap"
-              },
-              {
-                "title": "Components",
-                "path": "components",
-                "icon": "code"
-              }
-            ]
-          },
-          {
-            "group": "Components",
-            "icon": "layers",
-            "pages": [
-              {
-                "title": "Images",
-                "path": "components/images",
-                "icon": "image"
-              },
-              {
-                "title": "Cards",
-                "path": "components/cards",
-                "icon": "square"
-              },
-              {
-                "title": "Code",
-                "path": "components/code",
-                "icon": "code"
-              },
-              {
-                "title": "Callouts",
-                "path": "components/callouts",
-                "icon": "message-square"
-              },
-              {
-                "title": "Steps",
-                "path": "components/steps",
-                "icon": "list-ordered"
-              },
-              {
-                "title": "Tabs",
-                "path": "components/tabs",
-                "icon": "columns"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "API Reference",
-        "icon": "code",
-        "groups": [
-          {
-            "group": "Overview",
-            "icon": "file-text",
-            "pages": [
-              {
-                "title": "Authentication",
-                "path": "authentication",
-                "icon": "lock"
-              }
-            ]
-          },
-          {
-            "group": "Sample Endpoints",
-            "openapi": "openapi.yaml"
-          }
-        ]
-      },
-      {
-        "tab": "Help Center",
-        "icon": "help-circle",
+        "tab": "User Guide",
         "pages": [
           {
-            "title": "Help Center",
-            "path": "help-center",
-            "icon": "home"
+            "title": "GETTING STARTED",
+            "path": "user-guide",
+            "icon": "rocket"
           },
           {
-            "group": "FAQs",
-            "icon": "help-circle",
-            "expandable": false,
+            "group": "MERCHANT SIGN UP",
             "pages": [
               {
-                "title": "Documentation Source",
-                "path": "help-center/faq/getting-started"
+                "title": "Sign Up and Login",
+                "path": "user-guide/merchant-signup",
+                "icon": "log-in"
               }
-            ]
+            ],
+            "icon": "folder"
           },
           {
-            "group": "Troubleshooting",
-            "icon": "alert-triangle",
-            "expandable": false,
+            "group": "MERCHANT BACKOFFICE",
             "pages": [
               {
-                "title": "Page Missing in Sidebar",
-                "path": "help-center/troubleshooting/install-error"
-              }
-            ]
-          },
-          {
-            "group": "Guides",
-            "icon": "book-open",
-            "expandable": false,
-            "pages": [
+                "title": "Merchant Login",
+                "path": "user-guide/merchant-login-page",
+                "icon": "log-in"
+              },
               {
-                "title": "Create Your First Page",
-                "path": "help-center/guides/setup-project"
+                "title": "Dashboard",
+                "path": "user-guide/merchant-dashboard",
+                "icon": "layout-dashboard"
+              },
+              {
+                "title": "Account Details",
+                "path": "user-guide/merchant-account-details",
+                "icon": "user-check"
+              },
+              {
+                "title": "Settings",
+                "path": "user-guide/merchant-settings",
+                "icon": "settings"
+              },
+              {
+                "title": "Blacklist Details",
+                "path": "user-guide/merchant-blacklist-details",
+                "icon": "file-text"
+              },
+              {
+                "title": "Whitelist Details",
+                "path": "user-guide/merchant-whitelist-details",
+                "icon": "file-text"
+              },
+              {
+                "title": "Transaction Management",
+                "path": "user-guide/merchant-transactions",
+                "icon": "file-text"
+              },
+              {
+                "title": "PayByLink",
+                "path": "user-guide/paybylink",
+                "icon": "file-text"
+              },
+              {
+                "title": "Invoice",
+                "path": "user-guide/merchant-invoice",
+                "icon": "receipt"
+              },
+              {
+                "title": "Virtual Terminal",
+                "path": "user-guide/virtual-terminal",
+                "icon": "terminal"
+              },
+              {
+                "title": "Merchant Management",
+                "path": "user-guide/merchant-management",
+                "icon": "file-text"
+              },
+              {
+                "title": "Change Password",
+                "path": "user-guide/merchant-change-password",
+                "icon": "file-text"
+              },
+              {
+                "title": "Status Description",
+                "path": "user-guide/merchant-status-description",
+                "icon": "activity"
               }
-            ]
+            ],
+            "icon": "folder"
           }
-        ]
+        ],
+        "icon": "users"
       },
       {
-        "tab": "Changelog",
-        "icon": "clock",
+        "tab": "Integration",
+        "path": "integration",
         "pages": [
           {
-            "title": "Changelog",
-            "path": "changelog",
-            "icon": "history"
+            "group": "AUTH API",
+            "pages": [
+              {
+                "title": "Auth Token API",
+                "path": "integration/transaction-AuthToken",
+                "icon": "key"
+              },
+              {
+                "title": "Regenerate Auth Token",
+                "path": "integration/regenerate-auth-token",
+                "icon": "key"
+              }
+            ],
+            "icon": "key"
+          },
+          {
+            "group": "WEB INTEGRATION",
+            "pages": [
+              {
+                "title": "Standard Checkout",
+                "path": "integration/standard-checkout",
+                "icon": "shopping-cart"
+              },
+              {
+                "title": "Pay By Link",
+                "path": "integration/pay-by-link",
+                "icon": "link"
+              },
+              {
+                "group": "Notification/Callback",
+                "pages": [
+                  {
+                    "title": "Payin",
+                    "path": "integration/web-payin-notification-callback"
+                  }
+                ],
+                "icon": "bell"
+              },
+              {
+                "group": "API Specifications",
+                "pages": [
+                  {
+                    "title": "Standard Checkout",
+                    "path": "integration/standard-checkout-specifications",
+                    "icon": "shopping-cart"
+                  },
+                  {
+                    "title": "Card Registration",
+                    "path": "integration/card-registration-specifications",
+                    "icon": "file-text"
+                  },
+                  {
+                    "title": "Bank Specific Parameters",
+                    "path": "integration/bank-specification-parameters",
+                    "icon": "sliders-horizontal"
+                  }
+                ],
+                "icon": "code"
+              },
+              {
+                "title": "Response Codes",
+                "path": "integration/standard-checkout-response-codes",
+                "icon": "file-text"
+              },
+              {
+                "title": "Status Description",
+                "path": "integration/status",
+                "icon": "activity"
+              }
+            ],
+            "icon": "globe"
+          },
+          {
+            "group": "REST INTEGRATION",
+            "pages": [
+              {
+                "title": "Overview",
+                "path": "integration/overview"
+              },
+              {
+                "title": "Synchronous",
+                "path": "integration/synchronous-workflow"
+              },
+              {
+                "title": "Asynchronous",
+                "path": "integration/asynchronous-workflow"
+              },
+              {
+                "title": "Google Pay",
+                "path": "integration/googlepay"
+              },
+              {
+                "title": "Apple Pay",
+                "path": "integration/applepay"
+              },
+              {
+                "title": "3D workflow",
+                "path": "integration/3d-workflow"
+              },
+              {
+                "title": "BackOffice",
+                "path": "integration/backoffice"
+              },
+              {
+                "title": "Payout",
+                "path": "integration/payout"
+              },
+              {
+                "title": "Tokenization",
+                "path": "integration/tokenization"
+              },
+              {
+                "title": "Recurring",
+                "path": "integration/recurring-payment"
+              },
+              {
+                "group": "Notification/Callback",
+                "pages": [
+                  {
+                    "title": "Payin",
+                    "path": "integration/rest-payin-notification-callback"
+                  }
+                ],
+                "icon": "bell"
+              },
+              {
+                "title": "API Specifications",
+                "path": "integration/rest-api-specifications"
+              },
+              {
+                "title": "Response Codes",
+                "path": "integration/response-codes"
+              },
+              {
+                "title": "Bank Specific Parameters",
+                "path": "integration/rest-integration-bank-specific-parameters"
+              },
+              {
+                "title": "Status Description",
+                "path": "integration/status"
+              }
+            ],
+            "icon": "puzzle"
+          },
+          {
+            "group": "MOBILE INTEGRATION",
+            "pages": [
+              {
+                "title": "Android",
+                "path": "integration/android-integration",
+                "icon": "smartphone"
+              },
+              {
+                "title": "iOS",
+                "path": "integration/ios-integration",
+                "icon": "smartphone"
+              },
+              {
+                "title": "Response Codes",
+                "path": "integration/response-codes-android",
+                "icon": "file-text"
+              }
+            ],
+            "icon": "smartphone"
+          },
+          {
+            "title": "THIRD PARTY PLUGINS",
+            "path": "integration/third-party-plugins",
+            "icon": "puzzle"
+          },
+          {
+            "title": "STANDARD KIT",
+            "path": "integration/standard-kit",
+            "icon": "file-text"
           }
-        ]
+        ],
+        "icon": "puzzle"
+      },
+      {
+        "tab": "Merchant API",
+        "pages": [
+          {
+            "title": "GETTING STARTED",
+            "path": "merchant-api",
+            "icon": "rocket"
+          },
+          {
+            "group": "Auth API",
+            "pages": [
+              {
+                "title": "Auth Token API",
+                "path": "merchant-api/auth-api",
+                "icon": "key"
+              },
+              {
+                "title": "Regenerate Auth Token",
+                "path": "merchant-api/regenerate-auth-api",
+                "icon": "key"
+              }
+            ],
+            "icon": "key"
+          },
+          {
+            "group": "Merchant APIs",
+            "pages": [
+              {
+                "title": "Merchant Sign-Up",
+                "path": "merchant-api/signup"
+              },
+              {
+                "title": "Generate OTP",
+                "path": "merchant-api/generate-otp"
+              },
+              {
+                "title": "Verify OTP",
+                "path": "merchant-api/verify-otp"
+              },
+              {
+                "title": "Merchant Login",
+                "path": "merchant-api/merchant-login"
+              },
+              {
+                "title": "Change Password",
+                "path": "merchant-api/change-password"
+              },
+              {
+                "title": "Update SSO Mechant Details",
+                "path": "merchant-api/update-sso-merchant-details"
+              },
+              {
+                "title": "Update Merchant Password SSO Key",
+                "path": "merchant-api/update-merchant-password-sso-key"
+              },
+              {
+                "title": "Merchant Forgot Password",
+                "path": "merchant-api/forgot-password"
+              },
+              {
+                "title": "Get Terminal Details",
+                "path": "merchant-api/get-terminal-details"
+              },
+              {
+                "group": "API Specifications",
+                "pages": [
+                  {
+                    "title": "Rest API Specifications",
+                    "path": "merchant-api/api-specifications",
+                    "icon": "code"
+                  }
+                ],
+                "icon": "code"
+              },
+              {
+                "title": "Merchant Response Codes",
+                "path": "merchant-api/response-codes"
+              }
+            ],
+            "icon": "folder"
+          }
+        ],
+        "icon": "code"
+      },
+      {
+        "tab": "Invoice API",
+        "pages": [
+          {
+            "title": "GETTING STARTED",
+            "path": "invoice-api",
+            "icon": "rocket"
+          },
+          {
+            "group": "AUTH API",
+            "pages": [
+              {
+                "title": "Auth Token API",
+                "path": "invoice-api/auth-api",
+                "icon": "key"
+              },
+              {
+                "title": "Regenerate Auth Token",
+                "path": "invoice-api/regenerate-auth-api",
+                "icon": "key"
+              }
+            ],
+            "icon": "key"
+          },
+          {
+            "group": "INVOICE API",
+            "pages": [
+              {
+                "title": "Generate Invoice",
+                "path": "invoice-api/generate-invoice",
+                "icon": "receipt"
+              },
+              {
+                "title": "Cancel Invoice",
+                "path": "invoice-api/cancel-invoice",
+                "icon": "receipt"
+              },
+              {
+                "title": "Regenerate Invoice",
+                "path": "invoice-api/regenerate-invoice",
+                "icon": "receipt"
+              },
+              {
+                "title": "Remind Invoice",
+                "path": "invoice-api/remind-invoice",
+                "icon": "receipt"
+              },
+              {
+                "title": "API Specifications",
+                "path": "invoice-api/invoice-api-specifications",
+                "icon": "code"
+              },
+              {
+                "title": "Response Codes",
+                "path": "invoice-api/response-codes",
+                "icon": "file-text"
+              }
+            ],
+            "icon": "receipt"
+          },
+          {
+            "group": "OTHER API'S",
+            "pages": [
+              {
+                "title": "Set Invoice Configuration Details",
+                "path": "invoice-api/get-invoice-config-details",
+                "icon": "receipt"
+              },
+              {
+                "title": "Get Order ID",
+                "path": "invoice-api/get-orderID",
+                "icon": "receipt"
+              },
+              {
+                "title": "Invoice Transaction Inquiry",
+                "path": "invoice-api/invoice-trans-inquiry",
+                "icon": "receipt"
+              },
+              {
+                "title": "Get Invoice Details",
+                "path": "invoice-api/get-invoice-details",
+                "icon": "receipt"
+              },
+              {
+                "title": "Get Invoice List",
+                "path": "invoice-api/get-invoice-list",
+                "icon": "receipt"
+              },
+              {
+                "title": "Get Transaction List",
+                "path": "invoice-api/get-transaction-list",
+                "icon": "file-text"
+              },
+              {
+                "title": "Invoice Status",
+                "path": "invoice-api/invoice-status",
+                "icon": "receipt"
+              }
+            ],
+            "icon": "code"
+          }
+        ],
+        "icon": "receipt"
       }
     ]
   }

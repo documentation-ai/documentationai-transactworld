@@ -1,0 +1,272 @@
+---
+title: Merchant Login
+---
+
+Merchant can login with the help of this merchant login API.
+
+Merchant login request is sent over HTTPS to the `/merchantServices/api/v1/merchantLogin` resource using POST method.
+
+In our [API Specifications](/merchant-api/api-specifications) you can find a full list of parameters that can be sent in the request. Also number of parameters varies you can see in our [Sample Request](#merchantSampleRequest) given below. 
+
+---
+
+<a id="merchantSampleRequest"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/merchantServices/api/v1/merchantLogin \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.partnerId=489" \
+  	-d "merchant.username=testDoc" \
+  	-d "merchant.password=********"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.partnerId=489" +
+      "&merchant.username=testDoc" +
+      "&merchant.password=********"
+    def url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantLogin".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/merchantLogin");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.partnerId=489"
+  		+ "&merchant.username=testDoc"
+  		+ "&merchant.password=********";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/merchantServices/api/v1/merchantLogin';
+  	var data = querystring.stringify( {
+  		'authentication.partnerId' : '489',
+  		'merchant.username' : 'testDoc',
+  		'merchant.password' : '********'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantLogin";
+  	$data = "authentication.partnerId=489" .
+  		"&merchant.username=testDoc" .
+  		"&merchant.password=********";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantLogin"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'merchant.username' : 'testDoc',
+  		'merchant.password' : '********'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantLogin"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'merchant.username' : 'testDoc',
+  		'merchant.password' : '********'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/merchantServices/api/v1/merchantLogin')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.partnerId' => '489',
+  		'merchant.username' => 'testDoc',
+  		'merchant.password' => '********'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "partnerId": "489"
+    },
+    "merchant": {
+      "username": "testDoc",
+      "password": "********"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "partnerId": "489",
+   "memberId": "11344",
+   "result": {
+    "code": "00014",
+    "description": "Successful merchant login"
+   },
+   "timestamp": "2018-06-12 14:22:39",
+   "secureKey": "eYnZKZcLqUZJU4o38HSr71uC0fIfBh2C",
+   "email": "john.doe@abc.com",
+   "telno": "091-9585676546",
+   "contactPerson": "John",
+   "country ": "India",
+   "LoginName": "John",
+   "AuthToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA",
+   "isemailverified": "N",
+   "isMobileVerified": "Y",
+   "isActive": "Y"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<partnerId>489</partnerId>	
+  	<memberId>11344</memberId>	
+  	<result>	
+  		<code>00014</code>	
+  		<description>Successful merchant login</description>	
+  	</result>
+  	<timestamp>2018-06-12 14:22:39</timestamp>	
+  	<secureKey>eYnZKZcLqUZJU4o38HSr71uC0fIfBh2C</secureKey>	
+  	<email>john.doe@abc.com</email>	
+  	<telno>091-9585676546</telno>	
+  	<contactPerson>John</contactPerson>	
+  	<country >India</country >	
+  	<LoginName>John</LoginName>	
+  	<AuthToken>eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA</AuthToken>	
+  	<isemailverified>N</isemailverified>	
+  	<isMobileVerified>Y</isMobileVerified>	
+  	<isActive>Y</isActive>	
+  </response>
+  ```
+</CodeGroup>
+
+---

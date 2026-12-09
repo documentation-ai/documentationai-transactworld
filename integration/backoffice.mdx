@@ -1,0 +1,1601 @@
+---
+title: BackOffice
+---
+
+A merchant can perform following BackOffice operations using our REST API.
+
+- [Capture](#capture) an authorization
+- [Refund](#refund) a payment
+- [Reverse/Cancel](#reversal) a payment
+- [Inquiry](#inquiry) of payment
+
+In the `ID` field you will receive the `referencedPaymentId` as value.
+
+---
+
+<a id="capture"></a>
+
+### How to Capture an Authorization?
+
+If you want to clear previously authorized funds you have to use capture against a preauthorization payment. You can choose between full and partial capture.
+
+The `paymentID` will be referred and a POST request will be send over HTTPS to the `/transactionServices/REST/v1/payments/{id}` endpoint.
+
+To Capture the transaction, you have to send the `paymentType` as `CP`.
+
+<br /> <a id="refund"></a>
+
+### How to Refund a Payment?
+
+To Refund the transaction, you have to send the `paymentType` as `RF`.
+
+The `paymentID` has to be send with a POST request over HTTPS to the `/transactionServices/REST/v1/payments/{id}` endpoint.
+
+You can refund previous payments and a refund is allowed against debits or captured payment types.
+
+<br /> <a id="reversal"></a>
+
+### How to Reverse/Cancel a Payment?
+
+To Reverse/ Cancel the transaction you have to send the `paymentType` as `RV`.
+
+The `paymentID` has to be send with a POST request over HTTPS to the `/transactionServices/REST/v1/payments/{id}` endpoint.
+
+You can cancel previous payments and a cancelation is allowed against preauthorized payment types.
+
+Partial reversal is not possible.
+
+<br /> <a id="inquiry"></a>
+
+### How to Inquire about a Payment?
+
+To Inquire a transaction you have to send the `paymentType` as `IN`.
+
+The `paymentID` or `merchantTransactionId`has to be send with a POST request over HTTPS to the `/transactionServices/REST/v1/inquiry` endpoint.
+
+The merchant can retrieve detailed information of previously placed transactions through the Inquiry/ Status request.
+
+Merchant needs to set authentication token in header for each request. To generate authentication token, please refer [Auth token API](/integration/transaction-AuthToken).
+
+---
+
+## Sample Request
+
+<Tabs>
+  <Tab title="Inquiry">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=c6e1268421b9b79fffe855b15f256538" \
+      	-d "paymentType=IN" \
+      	-d "idType=MID" \
+      	-d "merchantTransactionId=#081756894916609"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=c6e1268421b9b79fffe855b15f256538" +
+          "&paymentType=IN" +
+          "&idType=MID" +
+          "&merchantTransactionId=#081756894916609"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=c6e1268421b9b79fffe855b15f256538"
+      		+ "&paymentType=IN"
+      		+ "&idType=MID"
+      		+ "&merchantTransactionId=#081756894916609";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/inquiry/{id}';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'c6e1268421b9b79fffe855b15f256538',
+      		'paymentType' : 'IN',
+      		'idType' : 'MID',
+      		'merchantTransactionId' : '#081756894916609'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=c6e1268421b9b79fffe855b15f256538" .
+      		"&paymentType=IN" .
+      		"&idType=MID" .
+      		"&merchantTransactionId=#081756894916609";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}";"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'c6e1268421b9b79fffe855b15f256538',
+      		'paymentType' : 'IN',
+      		'idType' : 'MID',
+      		'merchantTransactionId' : '#081756894916609'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'c6e1268421b9b79fffe855b15f256538',
+      		'paymentType' : 'IN',
+      		'idType' : 'MID',
+      		'merchantTransactionId' : '#081756894916609'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'c6e1268421b9b79fffe855b15f256538',
+      		'paymentType' => 'IN',
+      		'idType' => 'MID',
+      		'merchantTransactionId' => '#081756894916609'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "c6e1268421b9b79fffe855b15f256538"
+        },
+        "paymentType": "IN",
+        "idType": "MID",
+        "merchantTransactionId": "#081756894916609"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Capture">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id} \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=38ae992d1f7507fa642be434c74ade76" \
+      	-d "amount=1.00" \
+      	-d "paymentType=CP" \
+      	-d "paymentId=54279"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=38ae992d1f7507fa642be434c74ade76" +
+          "&amount=1.00" +
+          "&paymentType=CP" +
+          "&paymentId=54279"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=38ae992d1f7507fa642be434c74ade76"
+      		+ "&amount=1.00"
+      		+ "&paymentType=CP"
+      		+ "&paymentId=54279";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments/{id}';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '38ae992d1f7507fa642be434c74ade76',
+      		'amount' : '1.00',
+      		'paymentType' : 'CP',
+      		'paymentId' : '54279'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=38ae992d1f7507fa642be434c74ade76" .
+      		"&amount=1.00" .
+      		"&paymentType=CP" .
+      		"&paymentId=54279";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '38ae992d1f7507fa642be434c74ade76',
+      		'amount' : '1.00',
+      		'paymentType' : 'CP',
+      		'paymentId' : '54279'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '38ae992d1f7507fa642be434c74ade76',
+      		'amount' : '1.00',
+      		'paymentType' : 'CP',
+      		'paymentId' : '54279'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => '38ae992d1f7507fa642be434c74ade76',
+      		'amount' => '1.00',
+      		'paymentType' => 'CP',
+      		'paymentId' => '54279'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "38ae992d1f7507fa642be434c74ade76"
+        },
+        "amount": "1.00",
+        "paymentType": "CP",
+        "paymentId": "54279"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Refund">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id} \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=38ae992d1f7507fa642be434c74ade76" \
+      	-d "amount=1.00" \
+      	-d "paymentType=RF" \
+      	-d "paymentId=54279"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=38ae992d1f7507fa642be434c74ade76" +
+          "&amount=1.00" +
+          "&paymentType=RF" +
+          "&paymentId=54279"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id}".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id}");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=38ae992d1f7507fa642be434c74ade76"
+      		+ "&amount=1.00"
+      		+ "&paymentType=RF"
+      		+ "&paymentId=54279";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/refund/{id}';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '38ae992d1f7507fa642be434c74ade76',
+      		'amount' : '1.00',
+      		'paymentType' : 'RF',
+      		'paymentId' : '54279'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id}";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=38ae992d1f7507fa642be434c74ade76" .
+      		"&amount=1.00" .
+      		"&paymentType=RF" .
+      		"&paymentId=54279";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id}";"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '38ae992d1f7507fa642be434c74ade76',
+      		'amount' : '1.00',
+      		'paymentType' : 'RF',
+      		'paymentId' : '54279'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id}"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '38ae992d1f7507fa642be434c74ade76',
+      		'amount' : '1.00',
+      		'paymentType' : 'RF',
+      		'paymentId' : '54279'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id}')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => '38ae992d1f7507fa642be434c74ade76',
+      		'amount' => '1.00',
+      		'paymentType' => 'RF',
+      		'paymentId' => '54279'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "38ae992d1f7507fa642be434c74ade76"
+        },
+        "amount": "1.00",
+        "paymentType": "RF",
+        "paymentId": "54279"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Reversal/Cancel">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id} \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=230493fe189b3f568419c8c640ca9178" \
+      	-d "paymentType=RV" \
+      	-d "paymentId=54279"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=230493fe189b3f568419c8c640ca9178" +
+          "&paymentType=RV" +
+          "&paymentId=54279"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=230493fe189b3f568419c8c640ca9178"
+      		+ "&paymentType=RV"
+      		+ "&paymentId=54279";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments/{id}';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '230493fe189b3f568419c8c640ca9178',
+      		'paymentType' : 'RV',
+      		'paymentId' : '54279'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=230493fe189b3f568419c8c640ca9178" .
+      		"&paymentType=RV" .
+      		"&paymentId=54279";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '230493fe189b3f568419c8c640ca9178',
+      		'paymentType' : 'RV',
+      		'paymentId' : '54279'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : '230493fe189b3f568419c8c640ca9178',
+      		'paymentType' : 'RV',
+      		'paymentId' : '54279'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => '230493fe189b3f568419c8c640ca9178',
+      		'paymentType' => 'RV',
+      		'paymentId' => '54279'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "230493fe189b3f568419c8c640ca9178"
+        },
+        "paymentType": "RV",
+        "paymentId": "54279"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+## Sample Response
+
+<Tabs>
+  <Tab title="Inquiry">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "54289",
+       "status": "capturesuccess",
+       "paymentBrand": "MC",
+       "paymentMode": "CC",
+       "amount": "1.00",
+       "result": {
+        "code": "00026",
+        "description": "Your record found successfully"
+       },
+       "card": {
+        "bin": "520000",
+        "last4Digits": "0023",
+        "holder": "John Doe",
+        "expiryMonth": "07",
+        "expiryYear": "2022"
+       },
+       "customer": {
+        "email": "john.d@xyz.com"
+       },
+       "timestamp": "2018-04-02 15:33:06",
+       "remark": "Approved",
+       "transactionStatus": "Y",
+       "eci": "5",
+       "descriptor": "merchantBillingDescriptor",
+       "firstName": "John",
+       "lastName": "Doe",
+       "merchantTransactionId": "Test Transaction01",
+       "tmpl_amount": "1.00",
+       "currency": "USD",
+       "tmpl_currency": "USD",
+       "orderDescription": "buying Cell Phone",
+       "companyName": "Company Name",
+       "merchantContact": "John Doe"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>54289</paymentId>	
+      	<status>capturesuccess</status>	
+      	<paymentBrand>MC</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<amount>1.00</amount>	
+      	<result>	
+      		<code>00026</code>	
+      		<description>Your record found successfully</description>	
+      	</result>
+      	<card>	
+      		<bin>520000</bin>	
+      		<last4Digits>0023</last4Digits>	
+      		<holder>John Doe</holder>	
+      		<expiryMonth>07</expiryMonth>	
+      		<expiryYear>2022</expiryYear>	
+      	</card>
+      	<customer>	
+      		<email>john.d@xyz.com</email>	
+      	</customer>
+      	<timestamp>2018-04-02 15:33:06</timestamp>	
+      	<remark>Approved</remark>	
+      	<transactionStatus>Y</transactionStatus>	
+      	<eci>5</eci>	
+      	<descriptor>merchantBillingDescriptor</descriptor>	
+      	<firstName>John</firstName>	
+      	<lastName>Doe</lastName>	
+      	<merchantTransactionId>Test Transaction01</merchantTransactionId>	
+      	<tmpl_amount>1.00</tmpl_amount>	
+      	<currency>USD</currency>	
+      	<tmpl_currency>USD</tmpl_currency>	
+      	<orderDescription>buying Cell Phone</orderDescription>	
+      	<companyName>Company Name</companyName>	
+      	<merchantContact>John Doe</merchantContact>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Capture">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "54304",
+       "result": {
+        "code": "00004",
+        "description": "Transaction captured successfully"
+       },
+       "timestamp": "2018-04-02 15:26:02"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>54304</paymentId>	
+      	<result>	
+      		<code>00004</code>	
+      		<description>Transaction captured successfully</description>	
+      	</result>
+      	<timestamp>2018-04-02 15:26:02</timestamp>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Refund">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "54304",
+       "result": {
+        "code": "00005",
+        "description": "Transaction refunded successfully"
+       },
+       "timestamp": "2018-04-02 15:27:40"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>54304</paymentId>	
+      	<result>	
+      		<code>00005</code>	
+      		<description>Transaction refunded successfully</description>	
+      	</result>
+      	<timestamp>2018-04-02 15:27:40</timestamp>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Reversal/Cancel">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "54303",
+       "result": {
+        "code": "00006",
+        "description": "Transaction cancelled successfully"
+       },
+       "timestamp": "2018-04-02 15:29:34"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>54303</paymentId>	
+      	<result>	
+      		<code>00006</code>	
+      		<description>Transaction cancelled successfully</description>	
+      	</result>
+      	<timestamp>2018-04-02 15:29:34</timestamp>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+<a id="getAllTrn"></a>
+
+### How to Get All Transactions List?
+
+Transaction List request has to be sent to our REST endpoint i.e. `transactionServices/REST/v1/getTransactionList` using POST method.
+
+To get transaction list merchant first needs to generate authentication token and set it in header. To generate auth token please refer [Auth token API](/integration/transaction-AuthToken).
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11979" \
+  	-d "authentication.checksum=1e8114a55e006b10fc5d9c67baf188d91" \
+  	-d "pagination.pageno=1" \
+  	-d "pagination.records=30" \
+  	-d "pagination.fromdate=05/07/2021" \
+  	-d "pagination.todate=11/08/2021" \
+  	-d "status=capturesuccess"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11979" +
+      "&authentication.checksum=1e8114a55e006b10fc5d9c67baf188d91" +
+      "&pagination.pageno=1" +
+      "&pagination.records=30" +
+      "&pagination.fromdate=05/07/2021" +
+      "&pagination.todate=11/08/2021" +
+      "&status=capturesuccess"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11979"
+  		+ "&authentication.checksum=1e8114a55e006b10fc5d9c67baf188d91"
+  		+ "&pagination.pageno=1"
+  		+ "&pagination.records=30"
+  		+ "&pagination.fromdate=05/07/2021"
+  		+ "&pagination.todate=11/08/2021"
+  		+ "&status=capturesuccess";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/getTransactionList';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11979',
+  		'authentication.checksum' : '1e8114a55e006b10fc5d9c67baf188d91',
+  		'pagination.pageno' : '1',
+  		'pagination.records' : '30',
+  		'pagination.fromdate' : '05/07/2021',
+  		'pagination.todate' : '11/08/2021',
+  		'status' : 'capturesuccess'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList";
+  	$data = "authentication.memberId=11979" .
+  		"&authentication.checksum=1e8114a55e006b10fc5d9c67baf188d91" .
+  		"&pagination.pageno=1" .
+  		"&pagination.records=30" .
+  		"&pagination.fromdate=05/07/2021" .
+  		"&pagination.todate=11/08/2021" .
+  		"&status=capturesuccess";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList"
+  	data = {
+  		'authentication.memberId' : '11979',
+  		'authentication.checksum' : '1e8114a55e006b10fc5d9c67baf188d91',
+  		'pagination.pageno' : '1',
+  		'pagination.records' : '30',
+  		'pagination.fromdate' : '05/07/2021',
+  		'pagination.todate' : '11/08/2021',
+  		'status' : 'capturesuccess'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList"
+  	data = {
+  		'authentication.memberId' : '11979',
+  		'authentication.checksum' : '1e8114a55e006b10fc5d9c67baf188d91',
+  		'pagination.pageno' : '1',
+  		'pagination.records' : '30',
+  		'pagination.fromdate' : '05/07/2021',
+  		'pagination.todate' : '11/08/2021',
+  		'status' : 'capturesuccess'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11979',
+  		'authentication.checksum' => '1e8114a55e006b10fc5d9c67baf188d91',
+  		'pagination.pageno' => '1',
+  		'pagination.records' => '30',
+  		'pagination.fromdate' => '05/07/2021',
+  		'pagination.todate' => '11/08/2021',
+  		'status' => 'capturesuccess'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "memberId": "11979",
+      "checksum": "1e8114a55e006b10fc5d9c67baf188d91"
+    },
+    "pagination": {
+      "pageno": "1",
+      "records": "30",
+      "fromdate": "05/07/2021",
+      "todate": "11/08/2021"
+    },
+    "status": "capturesuccess"
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "result": {
+    "code": "00029",
+    "description": "Transaction details retrived successfully."
+   },
+   "transaction": [
+    {
+     "amount": "1.00",
+     "currency": "USD",
+     "systemPaymentId": "167574",
+     "merchantTransactionId": "txn-1",
+     "transactionStatus": "capturesuccess",
+     "captureamount": "1.00",
+     "refundamount": "0.00",
+     "chargebackamount": "0.00",
+     "payoutamount": "0.00",
+     "date": "2021-08-10 13:51:19.0",
+     "transactionDate": "2021-08-10 13:51:18.0",
+     "remark": "SYS:Transaction Successful",
+     "customer": {
+      "givenName": "Adam",
+      "surname": "Mouse",
+      "phone": "9874563210",
+      "email": "john@gmail.com",
+      "telnocc": "91",
+      "country": "GB",
+      "city": "Wales",
+      "street": "Represented on Armagh City"
+     },
+     "card": {
+      "bin": "474152",
+      "lastFourDigits": "0003"
+     },
+     "transactionReceiptImg": "",
+     "bankReferenceId": "55-9-1183183",
+     "terminalid": "2284"
+    },
+    {
+     "amount": "50.00",
+     "currency": "EUR",
+     "systemPaymentId": "167566",
+     "merchantTransactionId": "txn-2",
+     "transactionStatus": "capturesuccess",
+     "captureamount": "50.00",
+     "refundamount": "0.00",
+     "chargebackamount": "0.00",
+     "payoutamount": "0.00",
+     "date": "2021-08-10 13:44:39.0",
+     "transactionDate": "2021-08-10 13:44:37.0",
+     "remark": "Approved or completed successfully",
+     "customer": {
+      "givenName": "Sneha",
+      "surname": "Veer",
+      "phone": "9854789658",
+      "email": "john@gmail.com",
+      "telnocc": "091",
+      "country": "IN",
+      "city": "malad",
+      "street": "malad"
+     },
+     "card": {
+      "bin": "444433",
+      "lastFourDigits": "1111"
+     },
+     "transactionReceiptImg": "",
+     "bankReferenceId": "672319",
+     "terminalid": "1167"
+    }
+   ]
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<result>	
+  		<code>00029</code>	
+  		<description>Transaction details retrived successfully.</description>	
+  	</result>
+  			<transaction>	
+  			<amount>1.00</amount>	
+  			<currency>USD</currency>	
+  			<systemPaymentId>167574</systemPaymentId>	
+  			<merchantTransactionId>txn-1</merchantTransactionId>	
+  			<transactionStatus>capturesuccess</transactionStatus>	
+  			<captureamount>1.00</captureamount>	
+  			<refundamount>0.00</refundamount>	
+  			<chargebackamount>0.00</chargebackamount>	
+  			<payoutamount>0.00</payoutamount>	
+  			<date>2021-08-10 13:51:19.0</date>	
+  			<transactionDate>2021-08-10 13:51:18.0</transactionDate>	
+  			<remark>SYS:Transaction Successful</remark>	
+  			<customer>	
+  				<givenName>Adam</givenName>	
+  				<surname>Mouse</surname>	
+  				<phone>9874563210</phone>	
+  				<email>john@gmail.com</email>	
+  				<telnocc>91</telnocc>	
+  				<country>GB</country>	
+  				<city>Wales</city>	
+  				<street>Represented on Armagh City</street>	
+  			</customer>
+  			<card>	
+  				<bin>474152</bin>	
+  				<lastFourDigits>0003</lastFourDigits>	
+  			</card>
+  			<transactionReceiptImg></transactionReceiptImg>	
+  			<bankReferenceId>55-9-1183183</bankReferenceId>	
+  			<terminalid>2284</terminalid>	
+  		</transaction>
+
+  		<transaction>	
+  			<amount>50.00</amount>	
+  			<currency>EUR</currency>	
+  			<systemPaymentId>167566</systemPaymentId>	
+  			<merchantTransactionId>txn-2</merchantTransactionId>	
+  			<transactionStatus>capturesuccess</transactionStatus>	
+  			<captureamount>50.00</captureamount>	
+  			<refundamount>0.00</refundamount>	
+  			<chargebackamount>0.00</chargebackamount>	
+  			<payoutamount>0.00</payoutamount>	
+  			<date>2021-08-10 13:44:39.0</date>	
+  			<transactionDate>2021-08-10 13:44:37.0</transactionDate>	
+  			<remark>Approved or completed successfully</remark>	
+  			<customer>	
+  				<givenName>Sneha</givenName>	
+  				<surname>Veer</surname>	
+  				<phone>9854789658</phone>	
+  				<email>john@gmail.com</email>	
+  				<telnocc>091</telnocc>	
+  				<country>IN</country>	
+  				<city>malad</city>	
+  				<street>malad</street>	
+  			</customer>
+  			<card>	
+  				<bin>444433</bin>	
+  				<lastFourDigits>1111</lastFourDigits>	
+  			</card>
+  			<transactionReceiptImg></transactionReceiptImg>	
+  			<bankReferenceId>672319</bankReferenceId>	
+  			<terminalid>1167</terminalid>	
+  		</transaction>
+
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+<br /> Below are the description of fields used for generating checksum:
+
+- memberId &lt;Merchant ID as shared by Transactworld>
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- paymentId &lt;Id of previous transaction>
+
+How to generate Checksum?
+
+Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:
+
+Capture And Refund Payment: <br />&lt;memberId>|&lt;secureKey>|&lt;paymentId>|&lt;amount> 
+
+Inquire & Cancel Payment: <br />&lt;memberId>|&lt;secureKey>|&lt;paymentId> 
+
+Get all transactions list: <br />&lt;memberId>|&lt;secureKey> 
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|54303|1.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|secureKey|54303|1.00";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|secureKey|54303|1.00";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|secureKey|54303|1.00";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|secureKey|54303|1.00";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|secureKey|54303|1.00";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|secureKey|54303|1.00";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>

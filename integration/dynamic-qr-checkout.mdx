@@ -1,0 +1,656 @@
+---
+title: Dynamic QR Checkout
+---
+
+In Dynamic QR checkout merchant needs to post the initial order request to Transactworld hosted QR checkout page where customer will get the dynamic QR details. Customer need to Capture the QR code in his/her wallet and make the payment. Once the payment is verified, customer is redirected back to `merchantRedirectUrl` along with the payment status. 
+
+The initial request must contain all the required information:
+
+- \- authentication credentials
+- \- mode, brand , type and amount of transaction
+- \- merchantTransactionId
+- \- merchantRedirectUrl
+
+Dynamic QR checkout request has to be sent to our endpoint i.e. `/transaction/Checkout` using POST method.
+
+In our [QR Checkout Specifications](/integration/qr-checkout-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+---
+
+## Workflow
+
+## [1\. Post an Initial Order](#Step1)
+
+Merchant needs to post the initial request to Transactworld hosted QR checkout page.
+
+## [2\. Verify the Details](#Step2)
+
+Customer wallet will provide payment details to the Verification API. 
+
+## [3\. Confirm the transaction status ](#Step3)
+
+After verification, customer wallet will have to confirm the status using Confirm Status API .
+
+---
+
+<a id="Step1"></a>
+
+## 1\. Post an Initial Order
+
+To start the process, merchant has to post initial payment request. Here `merchantRedirectUrl` has to be url-encoded.
+
+---
+
+## Sample Request
+
+<CodeGroup>
+  ```groovy title="groovy"
+  Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'US',city:'Bloomfield',state:'New Jersey',postcode:'07003',street:'Street-21',telnocc:'001',phone:'9854785236',email:'john.d@domain.com',ip:'192.168.0.1',currency:'USD',TMPL_CURRENCY:'USD',terminalid:'1106',reservedField1:'',paymentMode:'EW',paymentBrand:'QR')
+
+  <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
+  	${params.memberId}
+  	${params.checksum}
+  	${params.totype}
+  	${params.merchantTransactionId}
+  	${params.amount}
+  	${params.TMPL_AMOUNT}
+  	${params.orderDescription}
+  	${params.merchantRedirectUrl}
+  	${params.notificationUrl}
+  	${params.country}
+  	${params.city}
+  	${params.state}
+  	${params.postcode}
+  	${params.street}
+  	${params.telnocc}
+  	${params.phone}
+  	${params.email}
+  	${params.ip}
+  	${params.currency}
+  	${params.TMPL_CURRENCY}
+  	${params.terminalid}
+  	${params.reservedField1}
+  	${params.paymentMode}
+  	${params.paymentBrand}
+  </g:form>
+  ```
+
+  ```jsp title="jsp"
+  String memberId="11344";
+  String checksum="85b7005f7956548a50520923a2d62b";
+  String totype="docspartner";
+  String merchantTransactionId="Transaction01";
+  String amount="1.00";
+  String TMPL_AMOUNT="1.00";
+  String orderDescription="Test Transaction";
+  String merchantRedirectUrl="https://www.merchantRedirectUrl.com";
+  String notificationUrl="https://www.merchantNotificationUrl.com";
+  String country="US";
+  String city="Bloomfield";
+  String state="New Jersey";
+  String postcode="07003";
+  String street="Street-21";
+  String telnocc="001";
+  String phone="9854785236";
+  String email="john.d@domain.com";
+  String ip="192.168.0.1";
+  String currency="USD";
+  String TMPL_CURRENCY="USD";
+  String terminalid="1106";
+  String reservedField1="";
+  String paymentMode="EW";
+  String paymentBrand="QR";
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout" >
+  	<input type="hidden"  name="memberId"  value="<%=memberId%>"/>
+  	<input type="hidden"  name="checksum"  value="<%=checksum%>"/>
+  	<input type="hidden"  name="totype"  value="<%=totype%>"/>
+  	<input type="hidden"  name="merchantTransactionId"  value="<%=merchantTransactionId%>"/>
+  	<input type="hidden"  name="amount"  value="<%=amount%>"/>
+  	<input type="hidden"  name="TMPL_AMOUNT"  value="<%=TMPL_AMOUNT%>"/>
+  	<input type="hidden"  name="orderDescription"  value="<%=orderDescription%>"/>
+  	<input type="hidden"  name="merchantRedirectUrl"  value="<%=merchantRedirectUrl%>"/>
+  	<input type="hidden"  name="notificationUrl"  value="<%=notificationUrl%>"/>
+  	<input type="hidden"  name="country"  value="<%=country%>"/>
+  	<input type="hidden"  name="city"  value="<%=city%>"/>
+  	<input type="hidden"  name="state"  value="<%=state%>"/>
+  	<input type="hidden"  name="postcode"  value="<%=postcode%>"/>
+  	<input type="hidden"  name="street"  value="<%=street%>"/>
+  	<input type="hidden"  name="telnocc"  value="<%=telnocc%>"/>
+  	<input type="hidden"  name="phone"  value="<%=phone%>"/>
+  	<input type="hidden"  name="email"  value="<%=email%>"/>
+  	<input type="hidden"  name="ip"  value="<%=ip%>"/>
+  	<input type="hidden"  name="currency"  value="<%=currency%>"/>
+  	<input type="hidden"  name="TMPL_CURRENCY"  value="<%=TMPL_CURRENCY%>"/>
+  	<input type="hidden"  name="terminalid"  value="<%=terminalid%>"/>
+  	<input type="hidden"  name="reservedField1"  value="<%=reservedField1%>"/>
+  	<input type="hidden"  name="paymentMode"  value="<%=paymentMode%>"/>
+  	<input type="hidden"  name="paymentBrand"  value="<%=paymentBrand%>"/>
+  </form>
+  ```
+
+  ```javascript title="node.js"
+  var memberId="11344"
+  var checksum="85b7005f7956548a50520923a2d62b"
+  var totype="docspartner"
+  var merchantTransactionId="Transaction01"
+  var amount="1.00"
+  var TMPL_AMOUNT="1.00"
+  var orderDescription="Test Transaction"
+  var merchantRedirectUrl="https://www.merchantRedirectUrl.com"
+  var notificationUrl="https://www.merchantNotificationUrl.com"
+  var country="US"
+  var city="Bloomfield"
+  var state="New Jersey"
+  var postcode="07003"
+  var street="Street-21"
+  var telnocc="001"
+  var phone="9854785236"
+  var email="john.d@domain.com"
+  var ip="192.168.0.1"
+  var currency="USD"
+  var TMPL_CURRENCY="USD"
+  var terminalid="1106"
+  var reservedField1=""
+  var paymentMode="EW"
+  var paymentBrand="QR"
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
+  	<fieldset>
+  	 	<input type="hidden" name="memberId" value="{{memberId}}" />
+  	 	<input type="hidden" name="checksum" value="{{checksum}}" />
+  	 	<input type="hidden" name="totype" value="{{totype}}" />
+  	 	<input type="hidden" name="merchantTransactionId" value="{{merchantTransactionId}}" />
+  	 	<input type="hidden" name="amount" value="{{amount}}" />
+  	 	<input type="hidden" name="TMPL_AMOUNT" value="{{TMPL_AMOUNT}}" />
+  	 	<input type="hidden" name="orderDescription" value="{{orderDescription}}" />
+  	 	<input type="hidden" name="merchantRedirectUrl" value="{{merchantRedirectUrl}}" />
+  	 	<input type="hidden" name="notificationUrl" value="{{notificationUrl}}" />
+  	 	<input type="hidden" name="country" value="{{country}}" />
+  	 	<input type="hidden" name="city" value="{{city}}" />
+  	 	<input type="hidden" name="state" value="{{state}}" />
+  	 	<input type="hidden" name="postcode" value="{{postcode}}" />
+  	 	<input type="hidden" name="street" value="{{street}}" />
+  	 	<input type="hidden" name="telnocc" value="{{telnocc}}" />
+  	 	<input type="hidden" name="phone" value="{{phone}}" />
+  	 	<input type="hidden" name="email" value="{{email}}" />
+  	 	<input type="hidden" name="ip" value="{{ip}}" />
+  	 	<input type="hidden" name="currency" value="{{currency}}" />
+  	 	<input type="hidden" name="TMPL_CURRENCY" value="{{TMPL_CURRENCY}}" />
+  	 	<input type="hidden" name="terminalid" value="{{terminalid}}" />
+  	 	<input type="hidden" name="reservedField1" value="{{reservedField1}}" />
+  	 	<input type="hidden" name="paymentMode" value="{{paymentMode}}" />
+  	 	<input type="hidden" name="paymentBrand" value="{{paymentBrand}}" />
+  	</fieldset>
+  </form>
+  ```
+
+  ```php title="php"
+  $memberId="11344";
+  $checksum="85b7005f7956548a50520923a2d62b";
+  $totype="docspartner";
+  $merchantTransactionId="Transaction01";
+  $amount="1.00";
+  $TMPL_AMOUNT="1.00";
+  $orderDescription="Test Transaction";
+  $merchantRedirectUrl="https://www.merchantRedirectUrl.com";
+  $notificationUrl="https://www.merchantNotificationUrl.com";
+  $country="US";
+  $city="Bloomfield";
+  $state="New Jersey";
+  $postcode="07003";
+  $street="Street-21";
+  $telnocc="001";
+  $phone="9854785236";
+  $email="john.d@domain.com";
+  $ip="192.168.0.1";
+  $currency="USD";
+  $TMPL_CURRENCY="USD";
+  $terminalid="1106";
+  $reservedField1="";
+  $paymentMode="EW";
+  $paymentBrand="QR";
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
+  	<input type="hidden"  name="memberId"  value="<?php echo  $memberId;?>" />
+  	<input type="hidden"  name="checksum"  value="<?php echo  $checksum;?>" />
+  	<input type="hidden"  name="totype"  value="<?php echo  $totype;?>" />
+  	<input type="hidden"  name="merchantTransactionId"  value="<?php echo  $merchantTransactionId;?>" />
+  	<input type="hidden"  name="amount"  value="<?php echo  $amount;?>" />
+  	<input type="hidden"  name="TMPL_AMOUNT"  value="<?php echo  $TMPL_AMOUNT;?>" />
+  	<input type="hidden"  name="orderDescription"  value="<?php echo  $orderDescription;?>" />
+  	<input type="hidden"  name="merchantRedirectUrl"  value="<?php echo  $merchantRedirectUrl;?>" />
+  	<input type="hidden"  name="notificationUrl"  value="<?php echo  $notificationUrl;?>" />
+  	<input type="hidden"  name="country"  value="<?php echo  $country;?>" />
+  	<input type="hidden"  name="city"  value="<?php echo  $city;?>" />
+  	<input type="hidden"  name="state"  value="<?php echo  $state;?>" />
+  	<input type="hidden"  name="postcode"  value="<?php echo  $postcode;?>" />
+  	<input type="hidden"  name="street"  value="<?php echo  $street;?>" />
+  	<input type="hidden"  name="telnocc"  value="<?php echo  $telnocc;?>" />
+  	<input type="hidden"  name="phone"  value="<?php echo  $phone;?>" />
+  	<input type="hidden"  name="email"  value="<?php echo  $email;?>" />
+  	<input type="hidden"  name="ip"  value="<?php echo  $ip;?>" />
+  	<input type="hidden"  name="currency"  value="<?php echo  $currency;?>" />
+  	<input type="hidden"  name="TMPL_CURRENCY"  value="<?php echo  $TMPL_CURRENCY;?>" />
+  	<input type="hidden"  name="terminalid"  value="<?php echo  $terminalid;?>" />
+  	<input type="hidden"  name="reservedField1"  value="<?php echo  $reservedField1;?>" />
+  	<input type="hidden"  name="paymentMode"  value="<?php echo  $paymentMode;?>" />
+  	<input type="hidden"  name="paymentBrand"  value="<?php echo  $paymentBrand;?>" />
+  </form>
+  ```
+
+  ```python title="python"
+  memberId="11344"
+  checksum="85b7005f7956548a50520923a2d62b"
+  totype="docspartner"
+  merchantTransactionId="Transaction01"
+  amount="1.00"
+  TMPL_AMOUNT="1.00"
+  orderDescription="Test Transaction"
+  merchantRedirectUrl="https://www.merchantRedirectUrl.com"
+  notificationUrl="https://www.merchantNotificationUrl.com"
+  country="US"
+  city="Bloomfield"
+  state="New Jersey"
+  postcode="07003"
+  street="Street-21"
+  telnocc="001"
+  phone="9854785236"
+  email="john.d@domain.com"
+  ip="192.168.0.1"
+  currency="USD"
+  TMPL_CURRENCY="USD"
+  terminalid="1106"
+  reservedField1=""
+  paymentMode="EW"
+  paymentBrand="QR"
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
+  	 <input type = "hidden" name = memberId value = %memberId />
+  	 <input type = "hidden" name = checksum value = %checksum />
+  	 <input type = "hidden" name = totype value = %totype />
+  	 <input type = "hidden" name = merchantTransactionId value = %merchantTransactionId />
+  	 <input type = "hidden" name = amount value = %amount />
+  	 <input type = "hidden" name = TMPL_AMOUNT value = %TMPL_AMOUNT />
+  	 <input type = "hidden" name = orderDescription value = %orderDescription />
+  	 <input type = "hidden" name = merchantRedirectUrl value = %merchantRedirectUrl />
+  	 <input type = "hidden" name = notificationUrl value = %notificationUrl />
+  	 <input type = "hidden" name = country value = %country />
+  	 <input type = "hidden" name = city value = %city />
+  	 <input type = "hidden" name = state value = %state />
+  	 <input type = "hidden" name = postcode value = %postcode />
+  	 <input type = "hidden" name = street value = %street />
+  	 <input type = "hidden" name = telnocc value = %telnocc />
+  	 <input type = "hidden" name = phone value = %phone />
+  	 <input type = "hidden" name = email value = %email />
+  	 <input type = "hidden" name = ip value = %ip />
+  	 <input type = "hidden" name = currency value = %currency />
+  	 <input type = "hidden" name = TMPL_CURRENCY value = %TMPL_CURRENCY />
+  	 <input type = "hidden" name = terminalid value = %terminalid />
+  	 <input type = "hidden" name = reservedField1 value = %reservedField1 />
+  	 <input type = "hidden" name = paymentMode value = %paymentMode />
+  	 <input type = "hidden" name = paymentBrand value = %paymentBrand />
+  </form>
+  ```
+
+  ```ruby title="ruby"
+  @memberId="11344"
+  @checksum="85b7005f7956548a50520923a2d62b"
+  @totype="docspartner"
+  @merchantTransactionId="Transaction01"
+  @amount="1.00"
+  @TMPL_AMOUNT="1.00"
+  @orderDescription="Test Transaction"
+  @merchantRedirectUrl="https://www.merchantRedirectUrl.com"
+  @notificationUrl="https://www.merchantNotificationUrl.com"
+  @country="US"
+  @city="Bloomfield"
+  @state="New Jersey"
+  @postcode="07003"
+  @street="Street-21"
+  @telnocc="001"
+  @phone="9854785236"
+  @email="john.d@domain.com"
+  @ip="192.168.0.1"
+  @currency="USD"
+  @TMPL_CURRENCY="USD"
+  @terminalid="1106"
+  @reservedField1=""
+  @paymentMode="EW"
+  @paymentBrand="QR"
+
+  <%= form_for, url:{method="POST" action="https://sandbox.transactworld.com/transaction/Checkout"} %>
+  	<%= f.text_field : memberId %>
+  	<%= f.text_field : checksum %>
+  	<%= f.text_field : totype %>
+  	<%= f.text_field : merchantTransactionId %>
+  	<%= f.text_field : amount %>
+  	<%= f.text_field : TMPL_AMOUNT %>
+  	<%= f.text_field : orderDescription %>
+  	<%= f.text_field : merchantRedirectUrl %>
+  	<%= f.text_field : notificationUrl %>
+  	<%= f.text_field : country %>
+  	<%= f.text_field : city %>
+  	<%= f.text_field : state %>
+  	<%= f.text_field : postcode %>
+  	<%= f.text_field : street %>
+  	<%= f.text_field : telnocc %>
+  	<%= f.text_field : phone %>
+  	<%= f.text_field : email %>
+  	<%= f.text_field : ip %>
+  	<%= f.text_field : currency %>
+  	<%= f.text_field : TMPL_CURRENCY %>
+  	<%= f.text_field : terminalid %>
+  	<%= f.text_field : reservedField1 %>
+  	<%= f.text_field : paymentMode %>
+  	<%= f.text_field : paymentBrand %>
+  <% end %>
+  ```
+</CodeGroup>
+
+---
+
+<a id="Step2"></a>
+
+## 2\. Verify the Details
+
+The wallet owner has to send the order details to the Verify API which will validate and return merchantWalletId .
+
+---
+
+<a id="Step3"></a>
+
+## 3\. Confirm the transaction status
+
+Once the the details are verified and the payment has been processed, the customer wallet will have to call the API to Confirm the Status and will be redirected to the Confirmation page .
+
+---
+
+## Sample code for reading the response
+
+<CodeGroup>
+  ```groovy title="groovy"
+  def response = {
+  	 def trackingid = params.trackingid
+  	 def paymentId = params.paymentId
+  	 def token = params.token
+  	 def registrationId = params.registrationId
+  	 def desc = params.desc
+  	 def merchantTransactionId = params.merchantTransactionId
+  	 def paymentBrand = params.paymentBrand
+  	 def paymentMode = params.paymentMode
+  	 def amount = params.amount
+  	 def currency = params.currency
+  	 def status = params.status
+  	 def splitTransaction = params.splitTransaction
+  	 def checksum = params.checksum
+  	 def descriptor = params.descriptor
+  	 def mandateid = params.mandateid
+  	 def tmpl_currency = params.tmpl_currency
+  	 def tmpl_amount = params.tmpl_amount
+  	 def resultCode = params.resultCode
+  	 def resultDescription = params.resultDescription
+  	 def cardBin = params.cardBin
+  	 def cardLast4Digits = params.cardLast4Digits
+  	 def custEmail = params.custEmail
+  	 def custBankId = params.custBankId
+  	 def custMerchantId = params.custMerchantId
+  	 def firstName = params.firstName
+  	 def lastName = params.lastName
+  	 def eci = params.eci
+  	 def timestamp = params.timestamp
+  }
+  ```
+
+  ```jsp title="jsp"
+  String trackingid= request.getParameter("trackingid");
+  String paymentId= request.getParameter("paymentId");
+  String token= request.getParameter("token");
+  String registrationId= request.getParameter("registrationId");
+  String desc= request.getParameter("desc");
+  String merchantTransactionId= request.getParameter("merchantTransactionId");
+  String paymentBrand= request.getParameter("paymentBrand");
+  String paymentMode= request.getParameter("paymentMode");
+  String amount= request.getParameter("amount");
+  String currency= request.getParameter("currency");
+  String status= request.getParameter("status");
+  String splitTransaction= request.getParameter("splitTransaction");
+  String checksum= request.getParameter("checksum");
+  String descriptor= request.getParameter("descriptor");
+  String mandateid= request.getParameter("mandateid");
+  String tmpl_currency= request.getParameter("tmpl_currency");
+  String tmpl_amount= request.getParameter("tmpl_amount");
+  String resultCode= request.getParameter("resultCode");
+  String resultDescription= request.getParameter("resultDescription");
+  String cardBin= request.getParameter("cardBin");
+  String cardLast4Digits= request.getParameter("cardLast4Digits");
+  String custEmail= request.getParameter("custEmail");
+  String custBankId= request.getParameter("custBankId");
+  String custMerchantId= request.getParameter("custMerchantId");
+  String firstName= request.getParameter("firstName");
+  String lastName= request.getParameter("lastName");
+  String eci= request.getParameter("eci");
+  String timestamp= request.getParameter("timestamp");
+  ```
+
+  ```javascript title="node.js"
+  var trackingid= request.body.trackingid
+  var paymentId= request.body.paymentId
+  var token= request.body.token
+  var registrationId= request.body.registrationId
+  var desc= request.body.desc
+  var merchantTransactionId= request.body.merchantTransactionId
+  var paymentBrand= request.body.paymentBrand
+  var paymentMode= request.body.paymentMode
+  var amount= request.body.amount
+  var currency= request.body.currency
+  var status= request.body.status
+  var splitTransaction= request.body.splitTransaction
+  var checksum= request.body.checksum
+  var descriptor= request.body.descriptor
+  var mandateid= request.body.mandateid
+  var tmpl_currency= request.body.tmpl_currency
+  var tmpl_amount= request.body.tmpl_amount
+  var resultCode= request.body.resultCode
+  var resultDescription= request.body.resultDescription
+  var cardBin= request.body.cardBin
+  var cardLast4Digits= request.body.cardLast4Digits
+  var custEmail= request.body.custEmail
+  var custBankId= request.body.custBankId
+  var custMerchantId= request.body.custMerchantId
+  var firstName= request.body.firstName
+  var lastName= request.body.lastName
+  var eci= request.body.eci
+  var timestamp= request.body.timestamp
+  ```
+
+  ```php title="php"
+  $trackingid= $_REQUEST["trackingid"];
+  $paymentId= $_REQUEST["paymentId"];
+  $token= $_REQUEST["token"];
+  $registrationId= $_REQUEST["registrationId"];
+  $desc= $_REQUEST["desc"];
+  $merchantTransactionId= $_REQUEST["merchantTransactionId"];
+  $paymentBrand= $_REQUEST["paymentBrand"];
+  $paymentMode= $_REQUEST["paymentMode"];
+  $amount= $_REQUEST["amount"];
+  $currency= $_REQUEST["currency"];
+  $status= $_REQUEST["status"];
+  $splitTransaction= $_REQUEST["splitTransaction"];
+  $checksum= $_REQUEST["checksum"];
+  $descriptor= $_REQUEST["descriptor"];
+  $mandateid= $_REQUEST["mandateid"];
+  $tmpl_currency= $_REQUEST["tmpl_currency"];
+  $tmpl_amount= $_REQUEST["tmpl_amount"];
+  $resultCode= $_REQUEST["resultCode"];
+  $resultDescription= $_REQUEST["resultDescription"];
+  $cardBin= $_REQUEST["cardBin"];
+  $cardLast4Digits= $_REQUEST["cardLast4Digits"];
+  $custEmail= $_REQUEST["custEmail"];
+  $custBankId= $_REQUEST["custBankId"];
+  $custMerchantId= $_REQUEST["custMerchantId"];
+  $firstName= $_REQUEST["firstName"];
+  $lastName= $_REQUEST["lastName"];
+  $eci= $_REQUEST["eci"];
+  $timestamp= $_REQUEST["timestamp"];
+  ```
+
+  ```python title="python"
+  trackingid= form.getvalue('trackingid');
+  paymentId= form.getvalue('paymentId');
+  token= form.getvalue('token');
+  registrationId= form.getvalue('registrationId');
+  desc= form.getvalue('desc');
+  merchantTransactionId= form.getvalue('merchantTransactionId');
+  paymentBrand= form.getvalue('paymentBrand');
+  paymentMode= form.getvalue('paymentMode');
+  amount= form.getvalue('amount');
+  currency= form.getvalue('currency');
+  status= form.getvalue('status');
+  splitTransaction= form.getvalue('splitTransaction');
+  checksum= form.getvalue('checksum');
+  descriptor= form.getvalue('descriptor');
+  mandateid= form.getvalue('mandateid');
+  tmpl_currency= form.getvalue('tmpl_currency');
+  tmpl_amount= form.getvalue('tmpl_amount');
+  resultCode= form.getvalue('resultCode');
+  resultDescription= form.getvalue('resultDescription');
+  cardBin= form.getvalue('cardBin');
+  cardLast4Digits= form.getvalue('cardLast4Digits');
+  custEmail= form.getvalue('custEmail');
+  custBankId= form.getvalue('custBankId');
+  custMerchantId= form.getvalue('custMerchantId');
+  firstName= form.getvalue('firstName');
+  lastName= form.getvalue('lastName');
+  eci= form.getvalue('eci');
+  timestamp= form.getvalue('timestamp');
+  ```
+
+  ```ruby title="ruby"
+  def show_data
+  	@trackingid= params[:trackingid] || []
+  	@paymentId= params[:paymentId] || []
+  	@token= params[:token] || []
+  	@registrationId= params[:registrationId] || []
+  	@desc= params[:desc] || []
+  	@merchantTransactionId= params[:merchantTransactionId] || []
+  	@paymentBrand= params[:paymentBrand] || []
+  	@paymentMode= params[:paymentMode] || []
+  	@amount= params[:amount] || []
+  	@currency= params[:currency] || []
+  	@status= params[:status] || []
+  	@splitTransaction= params[:splitTransaction] || []
+  	@checksum= params[:checksum] || []
+  	@descriptor= params[:descriptor] || []
+  	@mandateid= params[:mandateid] || []
+  	@tmpl_currency= params[:tmpl_currency] || []
+  	@tmpl_amount= params[:tmpl_amount] || []
+  	@resultCode= params[:resultCode] || []
+  	@resultDescription= params[:resultDescription] || []
+  	@cardBin= params[:cardBin] || []
+  	@cardLast4Digits= params[:cardLast4Digits] || []
+  	@custEmail= params[:custEmail] || []
+  	@custBankId= params[:custBankId] || []
+  	@custMerchantId= params[:custMerchantId] || []
+  	@firstName= params[:firstName] || []
+  	@lastName= params[:lastName] || []
+  	@eci= params[:eci] || []
+  	@timestamp= params[:timestamp] || []
+  ```
+</CodeGroup>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule For Request
+
+Transactworld supports MD5 Cryptographic Hash for the authenticity of payment request sent to the server.
+
+<br /> Below are the description of fields used for generating checksum.
+
+- memberId &lt;Merchant ID as shared by Transactworld>
+- totype &lt;Name of PSP>
+- amount &lt;Amount of transaction>
+- merchantTransactionId &lt;Unique transaction ID provided by merchant>
+- merchantRedirectUrl &lt;Customer is redirected to this url >
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+
+How to generate Checksum for request ?
+
+Checksum can be calculated with the following combination and needs to be send along with the authentication parameters in each server-to-server request: <br />&lt;memberId>|&lt;toType>|&lt;amount>|&lt;merchantTransactionId>|&lt;merchantRedirectUrl>|&lt;secureKey> 
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---
+
+## Hashing Rule For Response
+
+Transactworld supports MD5 Cryptographic Hash for the authenticity of payment response to be sent to the merchant.
+
+<br /> Below are the description of fields used for generating checksum.
+
+- PaymentId &lt;Payment ID of the transaction>
+- merchantTransactionId &lt;Unique transaction ID provided by merchant>
+- amount &lt;Amount of transaction>
+- status &lt;Status of the transaction>
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+
+How to generate Checksum for response ?
+
+Checksum can be calculated with the following combination and needs to be send along with the authentication parameters in each server-to-server request: <br />&lt;PaymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;status>|&lt;secureKey>

@@ -1,0 +1,1907 @@
+---
+title: Recurring
+---
+
+In order to perform recurring payments, you need to add the parameter `recurringType` to the payment request.
+
+There are two possible workflows for recurring:
+
+- Initial payment:
+- Repeat payment:
+
+Merchant needs to set authentication token in header for each request. To generate authentication token, please refer [Auth token API](/integration/transaction-AuthToken).
+
+---
+
+<a id="initialWithTrans"></a>
+
+## Initial Payment with Transaction:
+
+For this step it is important to know that the customer is present. To authenticate the customer, you should use parameters like `card.cvv` for card payments.
+
+The initial payment should contain the parameter `recurringType` with the value `INITIAL`.
+
+```
+recurringType=INITIAL
+```
+
+In both, synchronous & asynchronous workflows, you have the option to add the parameter `recurringType` to the initial payments request.
+
+The request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using `POST` method 
+
+---
+
+## Sample Request
+
+<Tabs>
+  <Tab title="VISA">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=a65487fdc5e9bde19648398203a23d11" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=0307001" \
+      	-d "amount=50.00" \
+      	-d "currency=GBP" \
+      	-d "paymentBrand=VISA" \
+      	-d "paymentMode=CC" \
+      	-d "paymentType=DB" \
+      	-d "card.number=4000000000000051" \
+      	-d "card.expiryMonth=07" \
+      	-d "card.expiryYear=2022" \
+      	-d "card.cvv=745" \
+      	-d "customer.givenName=Jon" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.email=john.doe@test.com" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "merchantRedirectUrl=www.merchantRedirectUrl.com" \
+      	-d "recurringType=INITIAL" \
+      	-d "createRegistration=true"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=a65487fdc5e9bde19648398203a23d11" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=0307001" +
+          "&amount=50.00" +
+          "&currency=GBP" +
+          "&paymentBrand=VISA" +
+          "&paymentMode=CC" +
+          "&paymentType=DB" +
+          "&card.number=4000000000000051" +
+          "&card.expiryMonth=07" +
+          "&card.expiryYear=2022" +
+          "&card.cvv=745" +
+          "&customer.givenName=Jon" +
+          "&customer.surname=Doe" +
+          "&customer.phone=07730432996" +
+          "&customer.telnocc=+44" +
+          "&customer.email=john.doe@test.com" +
+          "&customer.ip=192.168.0.1" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&merchantRedirectUrl=www.merchantRedirectUrl.com" +
+          "&recurringType=INITIAL" +
+          "&createRegistration=true"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=a65487fdc5e9bde19648398203a23d11"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=0307001"
+      		+ "&amount=50.00"
+      		+ "&currency=GBP"
+      		+ "&paymentBrand=VISA"
+      		+ "&paymentMode=CC"
+      		+ "&paymentType=DB"
+      		+ "&card.number=4000000000000051"
+      		+ "&card.expiryMonth=07"
+      		+ "&card.expiryYear=2022"
+      		+ "&card.cvv=745"
+      		+ "&customer.givenName=Jon"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.email=john.doe@test.com"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&merchantRedirectUrl=www.merchantRedirectUrl.com"
+      		+ "&recurringType=INITIAL"
+      		+ "&createRegistration=true";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'a65487fdc5e9bde19648398203a23d11',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '0307001',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'paymentBrand' : 'VISA',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'card.number' : '4000000000000051',
+      		'card.expiryMonth' : '07',
+      		'card.expiryYear' : '2022',
+      		'card.cvv' : '745',
+      		'customer.givenName' : 'Jon',
+      		'customer.surname' : 'Doe',
+      		'customer.phone' : '07730432996',
+      		'customer.telnocc' : '+44',
+      		'customer.email' : 'john.doe@test.com',
+      		'customer.ip' : '192.168.0.1',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=a65487fdc5e9bde19648398203a23d11" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=0307001" .
+      		"&amount=50.00" .
+      		"&currency=GBP" .
+      		"&paymentBrand=VISA" .
+      		"&paymentMode=CC" .
+      		"&paymentType=DB" .
+      		"&card.number=4000000000000051" .
+      		"&card.expiryMonth=07" .
+      		"&card.expiryYear=2022" .
+      		"&card.cvv=745" .
+      		"&customer.givenName=Jon" .
+      		"&customer.surname=Doe" .
+      		"&customer.phone=07730432996" .
+      		"&customer.telnocc=+44" .
+      		"&customer.email=john.doe@test.com" .
+      		"&customer.ip=192.168.0.1" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&merchantRedirectUrl=www.merchantRedirectUrl.com" .
+      		"&recurringType=INITIAL" .
+      		"&createRegistration=true";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'a65487fdc5e9bde19648398203a23d11',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '0307001',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'paymentBrand' : 'VISA',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'card.number' : '4000000000000051',
+      		'card.expiryMonth' : '07',
+      		'card.expiryYear' : '2022',
+      		'card.cvv' : '745',
+      		'customer.givenName' : 'Jon',
+      		'customer.surname' : 'Doe',
+      		'customer.phone' : '07730432996',
+      		'customer.telnocc' : '+44',
+      		'customer.email' : 'john.doe@test.com',
+      		'customer.ip' : '192.168.0.1',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'a65487fdc5e9bde19648398203a23d11',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '0307001',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'paymentBrand' : 'VISA',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'card.number' : '4000000000000051',
+      		'card.expiryMonth' : '07',
+      		'card.expiryYear' : '2022',
+      		'card.cvv' : '745',
+      		'customer.givenName' : 'Jon',
+      		'customer.surname' : 'Doe',
+      		'customer.phone' : '07730432996',
+      		'customer.telnocc' : '+44',
+      		'customer.email' : 'john.doe@test.com',
+      		'customer.ip' : '192.168.0.1',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'a65487fdc5e9bde19648398203a23d11',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '0307001',
+      		'amount' => '50.00',
+      		'currency' => 'GBP',
+      		'paymentBrand' => 'VISA',
+      		'paymentMode' => 'CC',
+      		'paymentType' => 'DB',
+      		'card.number' => '4000000000000051',
+      		'card.expiryMonth' => '07',
+      		'card.expiryYear' => '2022',
+      		'card.cvv' => '745',
+      		'customer.givenName' => 'Jon',
+      		'customer.surname' => 'Doe',
+      		'customer.phone' => '07730432996',
+      		'customer.telnocc' => '+44',
+      		'customer.email' => 'john.doe@test.com',
+      		'customer.ip' => '192.168.0.1',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'merchantRedirectUrl' => 'www.merchantRedirectUrl.com',
+      		'recurringType' => 'INITIAL',
+      		'createRegistration' => 'true'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "a65487fdc5e9bde19648398203a23d11",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "0307001",
+        "amount": "50.00",
+        "currency": "GBP",
+        "paymentBrand": "VISA",
+        "paymentMode": "CC",
+        "paymentType": "DB",
+        "card": {
+          "number": "4000000000000051",
+          "expiryMonth": "07",
+          "expiryYear": "2022",
+          "cvv": "745"
+        },
+        "customer": {
+          "givenName": "Jon",
+          "surname": "Doe",
+          "phone": "07730432996",
+          "telnocc": "+44",
+          "email": "john.doe@test.com",
+          "ip": "192.168.0.1"
+        },
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "merchantRedirectUrl": "www.merchantRedirectUrl.com",
+        "recurringType": "INITIAL",
+        "createRegistration": "true"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="MC">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=3OJfXFCHds" \
+      	-d "amount=50.00" \
+      	-d "currency=GBP" \
+      	-d "paymentBrand=MC" \
+      	-d "paymentMode=CC" \
+      	-d "paymentType=PA" \
+      	-d "card.number=5101082187256503" \
+      	-d "card.holder=Jon Doe" \
+      	-d "card.expiryMonth=12" \
+      	-d "card.expiryYear=2018" \
+      	-d "card.cvv=123" \
+      	-d "customer.givenName=Jon" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.email=john.doe@test.com" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "merchantRedirectUrl=www.merchantRedirectUrl.com" \
+      	-d "recurringType=INITIAL" \
+      	-d "createRegistration=true"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=3OJfXFCHds" +
+          "&amount=50.00" +
+          "&currency=GBP" +
+          "&paymentBrand=MC" +
+          "&paymentMode=CC" +
+          "&paymentType=PA" +
+          "&card.number=5101082187256503" +
+          "&card.holder=Jon Doe" +
+          "&card.expiryMonth=12" +
+          "&card.expiryYear=2018" +
+          "&card.cvv=123" +
+          "&customer.givenName=Jon" +
+          "&customer.surname=Doe" +
+          "&customer.phone=07730432996" +
+          "&customer.telnocc=+44" +
+          "&customer.email=john.doe@test.com" +
+          "&customer.ip=192.168.0.1" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&merchantRedirectUrl=www.merchantRedirectUrl.com" +
+          "&recurringType=INITIAL" +
+          "&createRegistration=true"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=3OJfXFCHds"
+      		+ "&amount=50.00"
+      		+ "&currency=GBP"
+      		+ "&paymentBrand=MC"
+      		+ "&paymentMode=CC"
+      		+ "&paymentType=PA"
+      		+ "&card.number=5101082187256503"
+      		+ "&card.holder=Jon Doe"
+      		+ "&card.expiryMonth=12"
+      		+ "&card.expiryYear=2018"
+      		+ "&card.cvv=123"
+      		+ "&customer.givenName=Jon"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.email=john.doe@test.com"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&merchantRedirectUrl=www.merchantRedirectUrl.com"
+      		+ "&recurringType=INITIAL"
+      		+ "&createRegistration=true";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '3OJfXFCHds',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'paymentBrand' : 'MC',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'PA',
+      		'card.number' : '5101082187256503',
+      		'card.holder' : 'Jon Doe',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : '2018',
+      		'card.cvv' : '123',
+      		'customer.givenName' : 'Jon',
+      		'customer.surname' : 'Doe',
+      		'customer.phone' : '07730432996',
+      		'customer.telnocc' : '+44',
+      		'customer.email' : 'john.doe@test.com',
+      		'customer.ip' : '192.168.0.1',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=3OJfXFCHds" .
+      		"&amount=50.00" .
+      		"&currency=GBP" .
+      		"&paymentBrand=MC" .
+      		"&paymentMode=CC" .
+      		"&paymentType=PA" .
+      		"&card.number=5101082187256503" .
+      		"&card.holder=Jon Doe" .
+      		"&card.expiryMonth=12" .
+      		"&card.expiryYear=2018" .
+      		"&card.cvv=123" .
+      		"&customer.givenName=Jon" .
+      		"&customer.surname=Doe" .
+      		"&customer.phone=07730432996" .
+      		"&customer.telnocc=+44" .
+      		"&customer.email=john.doe@test.com" .
+      		"&customer.ip=192.168.0.1" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&merchantRedirectUrl=www.merchantRedirectUrl.com" .
+      		"&recurringType=INITIAL" .
+      		"&createRegistration=true";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '3OJfXFCHds',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'paymentBrand' : 'MC',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'PA',
+      		'card.number' : '5101082187256503',
+      		'card.holder' : 'Jon Doe',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : '2018',
+      		'card.cvv' : '123',
+      		'customer.givenName' : 'Jon',
+      		'customer.surname' : 'Doe',
+      		'customer.phone' : '07730432996',
+      		'customer.telnocc' : '+44',
+      		'customer.email' : 'john.doe@test.com',
+      		'customer.ip' : '192.168.0.1',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '3OJfXFCHds',
+      		'amount' : '50.00',
+      		'currency' : 'GBP',
+      		'paymentBrand' : 'MC',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'PA',
+      		'card.number' : '5101082187256503',
+      		'card.holder' : 'Jon Doe',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : '2018',
+      		'card.cvv' : '123',
+      		'customer.givenName' : 'Jon',
+      		'customer.surname' : 'Doe',
+      		'customer.phone' : '07730432996',
+      		'customer.telnocc' : '+44',
+      		'customer.email' : 'john.doe@test.com',
+      		'customer.ip' : '192.168.0.1',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '3OJfXFCHds',
+      		'amount' => '50.00',
+      		'currency' => 'GBP',
+      		'paymentBrand' => 'MC',
+      		'paymentMode' => 'CC',
+      		'paymentType' => 'PA',
+      		'card.number' => '5101082187256503',
+      		'card.holder' => 'Jon Doe',
+      		'card.expiryMonth' => '12',
+      		'card.expiryYear' => '2018',
+      		'card.cvv' => '123',
+      		'customer.givenName' => 'Jon',
+      		'customer.surname' => 'Doe',
+      		'customer.phone' => '07730432996',
+      		'customer.telnocc' => '+44',
+      		'customer.email' => 'john.doe@test.com',
+      		'customer.ip' => '192.168.0.1',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'merchantRedirectUrl' => 'www.merchantRedirectUrl.com',
+      		'recurringType' => 'INITIAL',
+      		'createRegistration' => 'true'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "efac101d0b30bc51771567f9957cec58",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "3OJfXFCHds",
+        "amount": "50.00",
+        "currency": "GBP",
+        "paymentBrand": "MC",
+        "paymentMode": "CC",
+        "paymentType": "PA",
+        "card": {
+          "number": "5101082187256503",
+          "holder": "Jon Doe",
+          "expiryMonth": "12",
+          "expiryYear": "2018",
+          "cvv": "123"
+        },
+        "customer": {
+          "givenName": "Jon",
+          "surname": "Doe",
+          "phone": "07730432996",
+          "telnocc": "+44",
+          "email": "john.doe@test.com",
+          "ip": "192.168.0.1"
+        },
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "merchantRedirectUrl": "www.merchantRedirectUrl.com",
+        "recurringType": "INITIAL",
+        "createRegistration": "true"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Response
+
+<Tabs>
+  <Tab title="VISA">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "34272",
+       "registrationId": "7OsiGNIhrJVPHPhzk49E6WcjE6tFJYOE",
+       "paymentType": "PA",
+       "paymentBrand": "VISA",
+       "paymentMode": "CC",
+       "amount": "50.00",
+       "currency": "EUR",
+       "descriptor": "Test_Transaction",
+       "result": {
+        "code": "00001",
+        "description": "Transaction succeeded"
+       },
+       "card": {
+        "bin": "400000",
+        "last4Digits": "0051",
+        "holder": "Jon Doe",
+        "expiryMonth": "07",
+        "expiryYear": "2022"
+       },
+       "timestamp": "2018-07-24 13:22:39",
+       "merchantTransactionId": "27thOct002",
+       "remark": "Approved",
+       "transactionStatus": "Y",
+       "tmpl_amount": "50.00",
+       "tmpl_currency": "EUR"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>34272</paymentId>	
+      	<registrationId>7OsiGNIhrJVPHPhzk49E6WcjE6tFJYOE</registrationId>	
+      	<paymentType>PA</paymentType>	
+      	<paymentBrand>VISA</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<amount>50.00</amount>	
+      	<currency>EUR</currency>	
+      	<descriptor>Test_Transaction</descriptor>	
+      	<result>	
+      		<code>00001</code>	
+      		<description>Transaction succeeded</description>	
+      	</result>
+      	<card>	
+      		<bin>400000</bin>	
+      		<last4Digits>0051</last4Digits>	
+      		<holder>Jon Doe</holder>	
+      		<expiryMonth>07</expiryMonth>	
+      		<expiryYear>2022</expiryYear>	
+      	</card>
+      	<timestamp>2018-07-24 13:22:39</timestamp>	
+      	<merchantTransactionId>27thOct002</merchantTransactionId>	
+      	<remark>Approved</remark>	
+      	<transactionStatus>Y</transactionStatus>	
+      	<tmpl_amount>50.00</tmpl_amount>	
+      	<tmpl_currency>EUR</tmpl_currency>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="MC">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "34273",
+       "registrationId": "JYOEGNIhrJVPHPhzk49E6WcjE6tFJyoE",
+       "paymentType": "PA",
+       "paymentBrand": "MC",
+       "paymentMode": "CC",
+       "amount": "50.00",
+       "currency": "EUR",
+       "descriptor": "Test_Transaction",
+       "result": {
+        "code": "00001",
+        "description": "Transaction succeeded"
+       },
+       "card": {
+        "bin": "510108",
+        "last4Digits": "6503",
+        "holder": "Jon Doe",
+        "expiryMonth": "12",
+        "expiryYear": "2018"
+       },
+       "timestamp": "2018-07-24 14:22:39",
+       "merchantTransactionId": "27thOct002"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>34273</paymentId>	
+      	<registrationId>JYOEGNIhrJVPHPhzk49E6WcjE6tFJyoE</registrationId>	
+      	<paymentType>PA</paymentType>	
+      	<paymentBrand>MC</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<amount>50.00</amount>	
+      	<currency>EUR</currency>	
+      	<descriptor>Test_Transaction</descriptor>	
+      	<result>	
+      		<code>00001</code>	
+      		<description>Transaction succeeded</description>	
+      	</result>
+      	<card>	
+      		<bin>510108</bin>	
+      		<last4Digits>6503</last4Digits>	
+      		<holder>Jon Doe</holder>	
+      		<expiryMonth>12</expiryMonth>	
+      		<expiryYear>2018</expiryYear>	
+      	</card>
+      	<timestamp>2018-07-24 14:22:39</timestamp>	
+      	<merchantTransactionId>27thOct002</merchantTransactionId>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+<a id="initialid"></a>
+
+<a id="initialWithRegid"></a>
+
+### Initial Recurring Payments using the stored payment data:
+
+The second option is used when the customer has just registered his data but didn’t send the payment on the same time. In this case you can store the data as stand-alone, so you send the payment directly to the `/transactionServices/REST/v1/paywithtoken/{id}` endpoint.
+
+To mark this as a first transaction, you can add the parameter `recurringType=INITIAL` in the same way.
+
+The [Tokenization tutorial](/integration/tokenization) provides you with further information about options.
+
+---
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id} \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11344" \
+  	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+  	-d "authentication.terminalId=1106" \
+  	-d "amount=50.00" \
+  	-d "currency=JPY" \
+  	-d "card.cvv=001" \
+  	-d "paymentType=PA" \
+  	-d "customer.ip=192.168.0.1" \
+  	-d "merchantRedirectUrl=www.merchantRedirectUrl.com" \
+  	-d "recurringType=INITIAL"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11344" +
+      "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+      "&authentication.terminalId=1106" +
+      "&amount=50.00" +
+      "&currency=JPY" +
+      "&card.cvv=001" +
+      "&paymentType=PA" +
+      "&customer.ip=192.168.0.1" +
+      "&merchantRedirectUrl=www.merchantRedirectUrl.com" +
+      "&recurringType=INITIAL"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11344"
+  		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+  		+ "&authentication.terminalId=1106"
+  		+ "&amount=50.00"
+  		+ "&currency=JPY"
+  		+ "&card.cvv=001"
+  		+ "&paymentType=PA"
+  		+ "&customer.ip=192.168.0.1"
+  		+ "&merchantRedirectUrl=www.merchantRedirectUrl.com"
+  		+ "&recurringType=INITIAL";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/paywithtoken/{id}';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' : '1106',
+  		'amount' : '50.00',
+  		'currency' : 'JPY',
+  		'card.cvv' : '001',
+  		'paymentType' : 'PA',
+  		'customer.ip' : '192.168.0.1',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'recurringType' : 'INITIAL'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}";
+  	$data = "authentication.memberId=11344" .
+  		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+  		"&authentication.terminalId=1106" .
+  		"&amount=50.00" .
+  		"&currency=JPY" .
+  		"&card.cvv=001" .
+  		"&paymentType=PA" .
+  		"&customer.ip=192.168.0.1" .
+  		"&merchantRedirectUrl=www.merchantRedirectUrl.com" .
+  		"&recurringType=INITIAL";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' : '1106',
+  		'amount' : '50.00',
+  		'currency' : 'JPY',
+  		'card.cvv' : '001',
+  		'paymentType' : 'PA',
+  		'customer.ip' : '192.168.0.1',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'recurringType' : 'INITIAL'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11344',
+  		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' => '1106',
+  		'amount' => '50.00',
+  		'currency' => 'JPY',
+  		'card.cvv' => '001',
+  		'paymentType' => 'PA',
+  		'customer.ip' => '192.168.0.1',
+  		'merchantRedirectUrl' => 'www.merchantRedirectUrl.com',
+  		'recurringType' => 'INITIAL'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+</CodeGroup>
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "paymentId": "34463",
+   "paymentType": "PA",
+   "result": {
+    "code": "00001",
+    "description": "Transaction succeeded"
+   },
+   "timestamp": "2016-06-27 15:05:25"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<paymentId>34463</paymentId>	
+  	<paymentType>PA</paymentType>	
+  	<result>	
+  		<code>00001</code>	
+  		<description>Transaction succeeded</description>	
+  	</result>
+  	<timestamp>2016-06-27 15:05:25</timestamp>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="repeatedWithRegid"></a> 
+
+### Repeat recurring payment with registrationId
+
+For a payment request you have to use the parameter `recurringType` with the value `REPEATED`. And also here the payment system needs parameters like `card.cvv` or the 3D authentication.
+
+```
+recurringType=REPEATED
+```
+
+---
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id} \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11344" \
+  	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+  	-d "authentication.terminalId=1106" \
+  	-d "amount=50.00" \
+  	-d "currency=JPY" \
+  	-d "card.cvv=001" \
+  	-d "paymentType=PA" \
+  	-d "merchantRedirectUrl=www.merchantRedirectUrl.com" \
+  	-d "recurringType=REPEATED"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11344" +
+      "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+      "&authentication.terminalId=1106" +
+      "&amount=50.00" +
+      "&currency=JPY" +
+      "&card.cvv=001" +
+      "&paymentType=PA" +
+      "&merchantRedirectUrl=www.merchantRedirectUrl.com" +
+      "&recurringType=REPEATED"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11344"
+  		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+  		+ "&authentication.terminalId=1106"
+  		+ "&amount=50.00"
+  		+ "&currency=JPY"
+  		+ "&card.cvv=001"
+  		+ "&paymentType=PA"
+  		+ "&merchantRedirectUrl=www.merchantRedirectUrl.com"
+  		+ "&recurringType=REPEATED";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/paywithtoken/{id}';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' : '1106',
+  		'amount' : '50.00',
+  		'currency' : 'JPY',
+  		'card.cvv' : '001',
+  		'paymentType' : 'PA',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'recurringType' : 'REPEATED'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}";
+  	$data = "authentication.memberId=11344" .
+  		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+  		"&authentication.terminalId=1106" .
+  		"&amount=50.00" .
+  		"&currency=JPY" .
+  		"&card.cvv=001" .
+  		"&paymentType=PA" .
+  		"&merchantRedirectUrl=www.merchantRedirectUrl.com" .
+  		"&recurringType=REPEATED";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' : '1106',
+  		'amount' : '50.00',
+  		'currency' : 'JPY',
+  		'card.cvv' : '001',
+  		'paymentType' : 'PA',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'recurringType' : 'REPEATED'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11344',
+  		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' => '1106',
+  		'amount' => '50.00',
+  		'currency' => 'JPY',
+  		'card.cvv' => '001',
+  		'paymentType' => 'PA',
+  		'merchantRedirectUrl' => 'www.merchantRedirectUrl.com',
+  		'recurringType' => 'REPEATED'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+</CodeGroup>
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "paymentId": "34464",
+   "registrationId": "kGuadVKOymeTYkuAYoxon2vKUzu88Po1",
+   "paymentType": "PA",
+   "result": {
+    "code": "00001",
+    "description": "Transaction succeeded"
+   },
+   "timestamp": "2018-07-24 15:05:25"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<paymentId>34464</paymentId>	
+  	<registrationId>kGuadVKOymeTYkuAYoxon2vKUzu88Po1</registrationId>	
+  	<paymentType>PA</paymentType>	
+  	<result>	
+  		<code>00001</code>	
+  		<description>Transaction succeeded</description>	
+  	</result>
+  	<timestamp>2018-07-24 15:05:25</timestamp>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="repeatedWithPayid"></a>
+
+### Repeat recurring payment with payment ID
+
+After sending the first payment request, the user is not present in this case. That means that parameters like `card.cvv` or the 3D authentication are not in need. To show the system that this is a repeated recurring payment you need the parameter `recurringType` with the value `REPEATED`.
+
+---
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id} \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11344" \
+  	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+  	-d "authentication.terminalId=1106" \
+  	-d "amount=50.00" \
+  	-d "currency=JPY" \
+  	-d "paymentType=PA" \
+  	-d "merchantRedirectUrl=www.merchantRedirectUrl.com" \
+  	-d "recurringType=REPEATED"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11344" +
+      "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+      "&authentication.terminalId=1106" +
+      "&amount=50.00" +
+      "&currency=JPY" +
+      "&paymentType=PA" +
+      "&merchantRedirectUrl=www.merchantRedirectUrl.com" +
+      "&recurringType=REPEATED"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11344"
+  		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+  		+ "&authentication.terminalId=1106"
+  		+ "&amount=50.00"
+  		+ "&currency=JPY"
+  		+ "&paymentType=PA"
+  		+ "&merchantRedirectUrl=www.merchantRedirectUrl.com"
+  		+ "&recurringType=REPEATED";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/payments/{id}';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' : '1106',
+  		'amount' : '50.00',
+  		'currency' : 'JPY',
+  		'paymentType' : 'PA',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'recurringType' : 'REPEATED'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}";
+  	$data = "authentication.memberId=11344" .
+  		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+  		"&authentication.terminalId=1106" .
+  		"&amount=50.00" .
+  		"&currency=JPY" .
+  		"&paymentType=PA" .
+  		"&merchantRedirectUrl=www.merchantRedirectUrl.com" .
+  		"&recurringType=REPEATED";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' : '1106',
+  		'amount' : '50.00',
+  		'currency' : 'JPY',
+  		'paymentType' : 'PA',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'recurringType' : 'REPEATED'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' : '1106',
+  		'amount' : '50.00',
+  		'currency' : 'JPY',
+  		'paymentType' : 'PA',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'recurringType' : 'REPEATED'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11344',
+  		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+  		'authentication.terminalId' => '1106',
+  		'amount' => '50.00',
+  		'currency' => 'JPY',
+  		'paymentType' => 'PA',
+  		'merchantRedirectUrl' => 'www.merchantRedirectUrl.com',
+  		'recurringType' => 'REPEATED'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "memberId": "11344",
+      "checksum": "efac101d0b30bc51771567f9957cec58",
+      "terminalId": "1106"
+    },
+    "amount": "50.00",
+    "currency": "JPY",
+    "paymentType": "PA",
+    "merchantRedirectUrl": "www.merchantRedirectUrl.com",
+    "recurringType": "REPEATED"
+  }
+  ```
+</CodeGroup>
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "paymentId": "34464",
+   "paymentType": "PA",
+   "result": {
+    "code": "00001",
+    "description": "Transaction succeeded"
+   },
+   "timestamp": "2018-07-24 15:05:25"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<paymentId>34464</paymentId>	
+  	<paymentType>PA</paymentType>	
+  	<result>	
+  		<code>00001</code>	
+  		<description>Transaction succeeded</description>	
+  	</result>
+  	<timestamp>2018-07-24 15:05:25</timestamp>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="hash"></a>
+
+## Hashing Rule
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+<br /> Below are the description of fields used for generating checksum:
+
+- memberId &lt;Merchant ID as shared by Transactworld>
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- merchantTransactionId &lt;Unique transaction ID provided by merchant>
+- amount &lt;Amount of transactions>
+- registrationId &lt;ID returned after registering the card/account details>
+- paymentId &lt;ID returned after successful transaction>
+
+How to generate Checksum?
+
+Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:
+
+The initial payment request: <br />&lt;memberId>|&lt;secureKey>|&lt;merchantTransactionId>|&lt;amount> 
+
+The initial & subsequent payment request with registrationId: <br />&lt;memberId>|&lt;secureKey>|&lt;registrationId>|&lt;amount> 
+
+Subsequent payment requests with paymentId: <br />&lt;memberId>|&lt;secureKey>|&lt;paymentId>|&lt;amount>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+
+  ```
+
+  ```java title="java"
+
+  ```
+
+  ```javascript title="node.js"
+
+  ```
+
+  ```php title="php"
+
+  ```
+
+  ```python title="python2.7"
+
+  ```
+
+  ```python title="python3"
+
+  ```
+
+  ```ruby title="ruby"
+
+  ```
+</CodeGroup>
