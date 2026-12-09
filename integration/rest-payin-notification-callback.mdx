@@ -1,0 +1,683 @@
+---
+title: Notification/Callback
+---
+
+Merchant needs to provide notificationUrl in the initial request, where he’ll receive notification response from Transactworld platform upon completion of transaction.
+
+---
+
+<a id="payout"></a>
+
+## Payin Successful Response
+
+<Tabs>
+  <Tab title="Card">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "19478127",
+       "status": "capturesuccess",
+       "transactionStatus": "Y",
+       "paymentBrand": "VISA",
+       "paymentMode": "CC",
+       "firstName": "MASAYUKI",
+       "lastName": "YAMAMOTO",
+       "amount": "22.83",
+       "currency": "GBP",
+       "descriptor": "EXFRAME*ATLASK",
+       "merchantTransactionId": "116761206568304836213750725627",
+       "remark": "Payment successful",
+       "tmpl_amount": "22.83",
+       "tmpl_currency": "GBP",
+       "checksum": "9531d97adb6b974bdfece5044aa4d2c9",
+       "result": {
+        "code": "00001",
+        "description": "Transaction succeeded"
+       },
+       "customer": {
+        "email": "61c9a4cec0a95e7ed2cba9ef@mail.com",
+        "id": "61c9a4cec0a95e7ed2cba9ef"
+       },
+       "card": {
+        "bin": "431134",
+        "lastFourDigits": "9171",
+        "last4Digits": "9171",
+        "expiryMonth": "08",
+        "expiryYear": "2037"
+       },
+       "timestamp": "2023-02-11 18:18:13",
+       "eci": "",
+       "bankReferenceId": "19478127",
+       "terminalId": "19530"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>19478127</paymentId>	
+      	<status>capturesuccess</status>	
+      	<transactionStatus>Y</transactionStatus>	
+      	<paymentBrand>VISA</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<firstName>MASAYUKI</firstName>	
+      	<lastName>YAMAMOTO</lastName>	
+      	<amount>22.83</amount>	
+      	<currency>GBP</currency>	
+      	<descriptor>EXFRAME*ATLASK</descriptor>	
+      	<merchantTransactionId>116761206568304836213750725627</merchantTransactionId>	
+      	<remark>Payment successful</remark>	
+      	<tmpl_amount>22.83</tmpl_amount>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<checksum>9531d97adb6b974bdfece5044aa4d2c9</checksum>	
+      	<result>	
+      		<code>00001</code>	
+      		<description>Transaction succeeded</description>	
+      	</result>
+      	<customer>	
+      		<email>61c9a4cec0a95e7ed2cba9ef@mail.com</email>	
+      		<id>61c9a4cec0a95e7ed2cba9ef</id>	
+      	</customer>
+      	<card>	
+      		<bin>431134</bin>	
+      		<lastFourDigits>9171</lastFourDigits>	
+      		<last4Digits>9171</last4Digits>	
+      		<expiryMonth>08</expiryMonth>	
+      		<expiryYear>2037</expiryYear>	
+      	</card>
+      	<timestamp>2023-02-11 18:18:13</timestamp>	
+      	<eci></eci>	
+      	<bankReferenceId>19478127</bankReferenceId>	
+      	<terminalId>19530</terminalId>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Bank Transfer">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "19478127",
+       "status": "capturesuccess",
+       "transactionStatus": "Y",
+       "paymentBrand": "VISA",
+       "paymentMode": "CC",
+       "firstName": "MASAYUKI",
+       "lastName": "YAMAMOTO",
+       "amount": "22.83",
+       "currency": "GBP",
+       "descriptor": "EXFRAME*ATLASK",
+       "merchantTransactionId": "116761206568304836213750725627",
+       "remark": "Payment successful",
+       "tmpl_amount": "22.83",
+       "tmpl_currency": "GBP",
+       "checksum": "9531d97adb6b974bdfece5044aa4d2c9",
+       "result": {
+        "code": "00001",
+        "description": "Transaction succeeded"
+       },
+       "customer": {
+        "email": "61c9a4cec0a95e7ed2cba9ef@mail.com",
+        "id": "61c9a4cec0a95e7ed2cba9ef"
+       },
+       "card": {
+        "bin": "431134",
+        "lastFourDigits": "9171",
+        "last4Digits": "9171",
+        "expiryMonth": "08",
+        "expiryYear": "2037"
+       },
+       "timestamp": "2023-02-11 18:18:13",
+       "eci": "",
+       "bankReferenceId": "19478127",
+       "terminalId": "19530"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>19478127</paymentId>	
+      	<status>capturesuccess</status>	
+      	<transactionStatus>Y</transactionStatus>	
+      	<paymentBrand>VISA</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<firstName>MASAYUKI</firstName>	
+      	<lastName>YAMAMOTO</lastName>	
+      	<amount>22.83</amount>	
+      	<currency>GBP</currency>	
+      	<descriptor>EXFRAME*ATLASK</descriptor>	
+      	<merchantTransactionId>116761206568304836213750725627</merchantTransactionId>	
+      	<remark>Payment successful</remark>	
+      	<tmpl_amount>22.83</tmpl_amount>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<checksum>9531d97adb6b974bdfece5044aa4d2c9</checksum>	
+      	<result>	
+      		<code>00001</code>	
+      		<description>Transaction succeeded</description>	
+      	</result>
+      	<customer>	
+      		<email>61c9a4cec0a95e7ed2cba9ef@mail.com</email>	
+      		<id>61c9a4cec0a95e7ed2cba9ef</id>	
+      	</customer>
+      	<card>	
+      		<bin>431134</bin>	
+      		<lastFourDigits>9171</lastFourDigits>	
+      		<last4Digits>9171</last4Digits>	
+      		<expiryMonth>08</expiryMonth>	
+      		<expiryYear>2037</expiryYear>	
+      	</card>
+      	<timestamp>2023-02-11 18:18:13</timestamp>	
+      	<eci></eci>	
+      	<bankReferenceId>19478127</bankReferenceId>	
+      	<terminalId>19530</terminalId>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Applepay">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "19478127",
+       "status": "capturesuccess",
+       "transactionStatus": "Y",
+       "paymentBrand": "VISA",
+       "paymentMode": "CC",
+       "firstName": "MASAYUKI",
+       "lastName": "YAMAMOTO",
+       "amount": "22.83",
+       "currency": "GBP",
+       "descriptor": "EXFRAME*ATLASK",
+       "merchantTransactionId": "116761206568304836213750725627",
+       "remark": "Payment successful",
+       "tmpl_amount": "22.83",
+       "tmpl_currency": "GBP",
+       "checksum": "9531d97adb6b974bdfece5044aa4d2c9",
+       "result": {
+        "code": "00001",
+        "description": "Transaction succeeded"
+       },
+       "customer": {
+        "email": "61c9a4cec0a95e7ed2cba9ef@mail.com",
+        "id": "61c9a4cec0a95e7ed2cba9ef"
+       },
+       "card": {
+        "bin": "431134",
+        "lastFourDigits": "9171",
+        "last4Digits": "9171",
+        "expiryMonth": "08",
+        "expiryYear": "2037"
+       },
+       "timestamp": "2023-02-11 18:18:13",
+       "eci": "",
+       "bankReferenceId": "19478127",
+       "terminalId": "19530"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>19478127</paymentId>	
+      	<status>capturesuccess</status>	
+      	<transactionStatus>Y</transactionStatus>	
+      	<paymentBrand>VISA</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<firstName>MASAYUKI</firstName>	
+      	<lastName>YAMAMOTO</lastName>	
+      	<amount>22.83</amount>	
+      	<currency>GBP</currency>	
+      	<descriptor>EXFRAME*ATLASK</descriptor>	
+      	<merchantTransactionId>116761206568304836213750725627</merchantTransactionId>	
+      	<remark>Payment successful</remark>	
+      	<tmpl_amount>22.83</tmpl_amount>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<checksum>9531d97adb6b974bdfece5044aa4d2c9</checksum>	
+      	<result>	
+      		<code>00001</code>	
+      		<description>Transaction succeeded</description>	
+      	</result>
+      	<customer>	
+      		<email>61c9a4cec0a95e7ed2cba9ef@mail.com</email>	
+      		<id>61c9a4cec0a95e7ed2cba9ef</id>	
+      	</customer>
+      	<card>	
+      		<bin>431134</bin>	
+      		<lastFourDigits>9171</lastFourDigits>	
+      		<last4Digits>9171</last4Digits>	
+      		<expiryMonth>08</expiryMonth>	
+      		<expiryYear>2037</expiryYear>	
+      	</card>
+      	<timestamp>2023-02-11 18:18:13</timestamp>	
+      	<eci></eci>	
+      	<bankReferenceId>19478127</bankReferenceId>	
+      	<terminalId>19530</terminalId>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Googlepay">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "19478127",
+       "status": "capturesuccess",
+       "transactionStatus": "Y",
+       "paymentBrand": "VISA",
+       "paymentMode": "CC",
+       "firstName": "MASAYUKI",
+       "lastName": "YAMAMOTO",
+       "amount": "22.83",
+       "currency": "GBP",
+       "descriptor": "EXFRAME*ATLASK",
+       "merchantTransactionId": "116761206568304836213750725627",
+       "remark": "Payment successful",
+       "tmpl_amount": "22.83",
+       "tmpl_currency": "GBP",
+       "checksum": "9531d97adb6b974bdfece5044aa4d2c9",
+       "result": {
+        "code": "00001",
+        "description": "Transaction succeeded"
+       },
+       "customer": {
+        "email": "61c9a4cec0a95e7ed2cba9ef@mail.com",
+        "id": "61c9a4cec0a95e7ed2cba9ef"
+       },
+       "card": {
+        "bin": "431134",
+        "lastFourDigits": "9171",
+        "last4Digits": "9171",
+        "expiryMonth": "08",
+        "expiryYear": "2037"
+       },
+       "timestamp": "2023-02-11 18:18:13",
+       "eci": "",
+       "bankReferenceId": "19478127",
+       "terminalId": "19530"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>19478127</paymentId>	
+      	<status>capturesuccess</status>	
+      	<transactionStatus>Y</transactionStatus>	
+      	<paymentBrand>VISA</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<firstName>MASAYUKI</firstName>	
+      	<lastName>YAMAMOTO</lastName>	
+      	<amount>22.83</amount>	
+      	<currency>GBP</currency>	
+      	<descriptor>EXFRAME*ATLASK</descriptor>	
+      	<merchantTransactionId>116761206568304836213750725627</merchantTransactionId>	
+      	<remark>Payment successful</remark>	
+      	<tmpl_amount>22.83</tmpl_amount>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<checksum>9531d97adb6b974bdfece5044aa4d2c9</checksum>	
+      	<result>	
+      		<code>00001</code>	
+      		<description>Transaction succeeded</description>	
+      	</result>
+      	<customer>	
+      		<email>61c9a4cec0a95e7ed2cba9ef@mail.com</email>	
+      		<id>61c9a4cec0a95e7ed2cba9ef</id>	
+      	</customer>
+      	<card>	
+      		<bin>431134</bin>	
+      		<lastFourDigits>9171</lastFourDigits>	
+      		<last4Digits>9171</last4Digits>	
+      		<expiryMonth>08</expiryMonth>	
+      		<expiryYear>2037</expiryYear>	
+      	</card>
+      	<timestamp>2023-02-11 18:18:13</timestamp>	
+      	<eci></eci>	
+      	<bankReferenceId>19478127</bankReferenceId>	
+      	<terminalId>19530</terminalId>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+## Payin Fail Response
+
+<Tabs>
+  <Tab title="Card">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "19478132",
+       "status": "authfailed",
+       "transactionStatus": "N",
+       "paymentBrand": "MC",
+       "paymentMode": "CC",
+       "firstName": "Patrik",
+       "lastName": "Andersson",
+       "amount": "109.02",
+       "currency": "GBP",
+       "descriptor": "",
+       "merchantTransactionId": "100277021A1210345498",
+       "remark": "PLATFORM_ERROR_LIST_VALIDATION_ERROR",
+       "tmpl_amount": "109.02",
+       "tmpl_currency": "GBP",
+       "checksum": "f3d56609c812e1f6f9e3e8a412169098",
+       "result": {
+        "code": "10001",
+        "description": "Transaction declined by authorization system"
+       },
+       "customer": {
+        "email": "putterik11@hotmail.com",
+        "id": "251170280"
+       },
+       "card": {
+        "bin": "516715",
+        "lastFourDigits": "7760",
+        "last4Digits": "7960",
+        "expiryMonth": "01",
+        "expiryYear": "2037"
+       },
+       "timestamp": "2023-02-11 18:18:01",
+       "eci": "",
+       "bankReferenceId": "",
+       "terminalId": "19827"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>19478132</paymentId>	
+      	<status>authfailed</status>	
+      	<transactionStatus>N</transactionStatus>	
+      	<paymentBrand>MC</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<firstName>Patrik</firstName>	
+      	<lastName>Andersson</lastName>	
+      	<amount>109.02</amount>	
+      	<currency>GBP</currency>	
+      	<descriptor></descriptor>	
+      	<merchantTransactionId>100277021A1210345498</merchantTransactionId>	
+      	<remark>PLATFORM_ERROR_LIST_VALIDATION_ERROR</remark>	
+      	<tmpl_amount>109.02</tmpl_amount>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<checksum>f3d56609c812e1f6f9e3e8a412169098</checksum>	
+      	<result>	
+      		<code>10001</code>	
+      		<description>Transaction declined by authorization system</description>	
+      	</result>
+      	<customer>	
+      		<email>putterik11@hotmail.com</email>	
+      		<id>251170280</id>	
+      	</customer>
+      	<card>	
+      		<bin>516715</bin>	
+      		<lastFourDigits>7760</lastFourDigits>	
+      		<last4Digits>7960</last4Digits>	
+      		<expiryMonth>01</expiryMonth>	
+      		<expiryYear>2037</expiryYear>	
+      	</card>
+      	<timestamp>2023-02-11 18:18:01</timestamp>	
+      	<eci></eci>	
+      	<bankReferenceId></bankReferenceId>	
+      	<terminalId>19827</terminalId>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Bank Transfer">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "19478132",
+       "status": "authfailed",
+       "transactionStatus": "N",
+       "paymentBrand": "MC",
+       "paymentMode": "CC",
+       "firstName": "Patrik",
+       "lastName": "Andersson",
+       "amount": "109.02",
+       "currency": "GBP",
+       "descriptor": "",
+       "merchantTransactionId": "100277021A1210345498",
+       "remark": "PLATFORM_ERROR_LIST_VALIDATION_ERROR",
+       "tmpl_amount": "109.02",
+       "tmpl_currency": "GBP",
+       "checksum": "f3d56609c812e1f6f9e3e8a412169098",
+       "result": {
+        "code": "10001",
+        "description": "Transaction declined by authorization system"
+       },
+       "customer": {
+        "email": "putterik11@hotmail.com",
+        "id": "251170280"
+       },
+       "card": {
+        "bin": "516715",
+        "lastFourDigits": "7760",
+        "last4Digits": "7960",
+        "expiryMonth": "01",
+        "expiryYear": "2037"
+       },
+       "timestamp": "2023-02-11 18:18:01",
+       "eci": "",
+       "bankReferenceId": "",
+       "terminalId": "19827"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>19478132</paymentId>	
+      	<status>authfailed</status>	
+      	<transactionStatus>N</transactionStatus>	
+      	<paymentBrand>MC</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<firstName>Patrik</firstName>	
+      	<lastName>Andersson</lastName>	
+      	<amount>109.02</amount>	
+      	<currency>GBP</currency>	
+      	<descriptor></descriptor>	
+      	<merchantTransactionId>100277021A1210345498</merchantTransactionId>	
+      	<remark>PLATFORM_ERROR_LIST_VALIDATION_ERROR</remark>	
+      	<tmpl_amount>109.02</tmpl_amount>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<checksum>f3d56609c812e1f6f9e3e8a412169098</checksum>	
+      	<result>	
+      		<code>10001</code>	
+      		<description>Transaction declined by authorization system</description>	
+      	</result>
+      	<customer>	
+      		<email>putterik11@hotmail.com</email>	
+      		<id>251170280</id>	
+      	</customer>
+      	<card>	
+      		<bin>516715</bin>	
+      		<lastFourDigits>7760</lastFourDigits>	
+      		<last4Digits>7960</last4Digits>	
+      		<expiryMonth>01</expiryMonth>	
+      		<expiryYear>2037</expiryYear>	
+      	</card>
+      	<timestamp>2023-02-11 18:18:01</timestamp>	
+      	<eci></eci>	
+      	<bankReferenceId></bankReferenceId>	
+      	<terminalId>19827</terminalId>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Applepay">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "19478132",
+       "status": "authfailed",
+       "transactionStatus": "N",
+       "paymentBrand": "MC",
+       "paymentMode": "CC",
+       "firstName": "Patrik",
+       "lastName": "Andersson",
+       "amount": "109.02",
+       "currency": "GBP",
+       "descriptor": "",
+       "merchantTransactionId": "100277021A1210345498",
+       "remark": "PLATFORM_ERROR_LIST_VALIDATION_ERROR",
+       "tmpl_amount": "109.02",
+       "tmpl_currency": "GBP",
+       "checksum": "f3d56609c812e1f6f9e3e8a412169098",
+       "result": {
+        "code": "10001",
+        "description": "Transaction declined by authorization system"
+       },
+       "customer": {
+        "email": "putterik11@hotmail.com",
+        "id": "251170280"
+       },
+       "card": {
+        "bin": "516715",
+        "lastFourDigits": "7760",
+        "last4Digits": "7960",
+        "expiryMonth": "01",
+        "expiryYear": "2037"
+       },
+       "timestamp": "2023-02-11 18:18:01",
+       "eci": "",
+       "bankReferenceId": "",
+       "terminalId": "19827"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>19478132</paymentId>	
+      	<status>authfailed</status>	
+      	<transactionStatus>N</transactionStatus>	
+      	<paymentBrand>MC</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<firstName>Patrik</firstName>	
+      	<lastName>Andersson</lastName>	
+      	<amount>109.02</amount>	
+      	<currency>GBP</currency>	
+      	<descriptor></descriptor>	
+      	<merchantTransactionId>100277021A1210345498</merchantTransactionId>	
+      	<remark>PLATFORM_ERROR_LIST_VALIDATION_ERROR</remark>	
+      	<tmpl_amount>109.02</tmpl_amount>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<checksum>f3d56609c812e1f6f9e3e8a412169098</checksum>	
+      	<result>	
+      		<code>10001</code>	
+      		<description>Transaction declined by authorization system</description>	
+      	</result>
+      	<customer>	
+      		<email>putterik11@hotmail.com</email>	
+      		<id>251170280</id>	
+      	</customer>
+      	<card>	
+      		<bin>516715</bin>	
+      		<lastFourDigits>7760</lastFourDigits>	
+      		<last4Digits>7960</last4Digits>	
+      		<expiryMonth>01</expiryMonth>	
+      		<expiryYear>2037</expiryYear>	
+      	</card>
+      	<timestamp>2023-02-11 18:18:01</timestamp>	
+      	<eci></eci>	
+      	<bankReferenceId></bankReferenceId>	
+      	<terminalId>19827</terminalId>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Googlepay">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "19478132",
+       "status": "authfailed",
+       "transactionStatus": "N",
+       "paymentBrand": "MC",
+       "paymentMode": "CC",
+       "firstName": "Patrik",
+       "lastName": "Andersson",
+       "amount": "109.02",
+       "currency": "GBP",
+       "descriptor": "",
+       "merchantTransactionId": "100277021A1210345498",
+       "remark": "PLATFORM_ERROR_LIST_VALIDATION_ERROR",
+       "tmpl_amount": "109.02",
+       "tmpl_currency": "GBP",
+       "checksum": "f3d56609c812e1f6f9e3e8a412169098",
+       "result": {
+        "code": "10001",
+        "description": "Transaction declined by authorization system"
+       },
+       "customer": {
+        "email": "putterik11@hotmail.com",
+        "id": "251170280"
+       },
+       "card": {
+        "bin": "516715",
+        "lastFourDigits": "7760",
+        "last4Digits": "7960",
+        "expiryMonth": "01",
+        "expiryYear": "2037"
+       },
+       "timestamp": "2023-02-11 18:18:01",
+       "eci": "",
+       "bankReferenceId": "",
+       "terminalId": "19827"
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>19478132</paymentId>	
+      	<status>authfailed</status>	
+      	<transactionStatus>N</transactionStatus>	
+      	<paymentBrand>MC</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<firstName>Patrik</firstName>	
+      	<lastName>Andersson</lastName>	
+      	<amount>109.02</amount>	
+      	<currency>GBP</currency>	
+      	<descriptor></descriptor>	
+      	<merchantTransactionId>100277021A1210345498</merchantTransactionId>	
+      	<remark>PLATFORM_ERROR_LIST_VALIDATION_ERROR</remark>	
+      	<tmpl_amount>109.02</tmpl_amount>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<checksum>f3d56609c812e1f6f9e3e8a412169098</checksum>	
+      	<result>	
+      		<code>10001</code>	
+      		<description>Transaction declined by authorization system</description>	
+      	</result>
+      	<customer>	
+      		<email>putterik11@hotmail.com</email>	
+      		<id>251170280</id>	
+      	</customer>
+      	<card>	
+      		<bin>516715</bin>	
+      		<lastFourDigits>7760</lastFourDigits>	
+      		<last4Digits>7960</last4Digits>	
+      		<expiryMonth>01</expiryMonth>	
+      		<expiryYear>2037</expiryYear>	
+      	</card>
+      	<timestamp>2023-02-11 18:18:01</timestamp>	
+      	<eci></eci>	
+      	<bankReferenceId></bankReferenceId>	
+      	<terminalId>19827</terminalId>	
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>

@@ -1,0 +1,355 @@
+---
+title: Card Registration
+---
+
+Card Registration makes your transaction easier. Once you register your card , you don't have to enter all the payment data every time. Because the data will be stored. This makes it possilble to use the data later . Card Registration is a Stand-alone feature which means that you directly receive an object with the registration id. 
+
+Card Registration request has to be sent to our endpoint i.e. `/transaction/CardRegistration` using POST method.
+
+In our [API Specifications](/integration/card-registration-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+---
+
+<a id="Step1"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```groovy title="groovy"
+  Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@domain.com',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',customerId:'123456',redirectMethod:'GET/POST')
+
+  <g:form method="POST" action="https://sandbox.transactworld.com/transaction/CardRegistration">
+  	${params.memberId}
+  	${params.checksum}
+  	${params.totype}
+  	${params.country}
+  	${params.city}
+  	${params.state}
+  	${params.postcode}
+  	${params.street}
+  	${params.telnocc}
+  	${params.phone}
+  	${params.email}
+  	${params.merchantRedirectUrl}
+  	${params.notificationUrl}
+  	${params.customerId}
+  	${params.redirectMethod}
+  </g:form>
+  ```
+
+  ```jsp title="jsp"
+  String memberId="11344";
+  String checksum="85b7005f7956548a50520923a2d62b";
+  String totype="docspartner";
+  String country="UK";
+  String city="Aston";
+  String state="NA";
+  String postcode="CH5 3LJ";
+  String street="19 Scrimshire Lane";
+  String telnocc="+44";
+  String phone="07730432996";
+  String email="john.d@domain.com";
+  String merchantRedirectUrl="https://www.merchantRedirectUrl.com";
+  String notificationUrl="https://www.merchantNotificationUrl.com";
+  String customerId="123456";
+  String redirectMethod="GET/POST";
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/CardRegistration" >
+  	<input type="hidden"  name="memberId"  value="<%=memberId%>"/>
+  	<input type="hidden"  name="checksum"  value="<%=checksum%>"/>
+  	<input type="hidden"  name="totype"  value="<%=totype%>"/>
+  	<input type="hidden"  name="country"  value="<%=country%>"/>
+  	<input type="hidden"  name="city"  value="<%=city%>"/>
+  	<input type="hidden"  name="state"  value="<%=state%>"/>
+  	<input type="hidden"  name="postcode"  value="<%=postcode%>"/>
+  	<input type="hidden"  name="street"  value="<%=street%>"/>
+  	<input type="hidden"  name="telnocc"  value="<%=telnocc%>"/>
+  	<input type="hidden"  name="phone"  value="<%=phone%>"/>
+  	<input type="hidden"  name="email"  value="<%=email%>"/>
+  	<input type="hidden"  name="merchantRedirectUrl"  value="<%=merchantRedirectUrl%>"/>
+  	<input type="hidden"  name="notificationUrl"  value="<%=notificationUrl%>"/>
+  	<input type="hidden"  name="customerId"  value="<%=customerId%>"/>
+  	<input type="hidden"  name="redirectMethod"  value="<%=redirectMethod%>"/>
+  </form>
+  ```
+
+  ```javascript title="node.js"
+  var memberId="11344"
+  var checksum="85b7005f7956548a50520923a2d62b"
+  var totype="docspartner"
+  var country="UK"
+  var city="Aston"
+  var state="NA"
+  var postcode="CH5 3LJ"
+  var street="19 Scrimshire Lane"
+  var telnocc="+44"
+  var phone="07730432996"
+  var email="john.d@domain.com"
+  var merchantRedirectUrl="https://www.merchantRedirectUrl.com"
+  var notificationUrl="https://www.merchantNotificationUrl.com"
+  var customerId="123456"
+  var redirectMethod="GET/POST"
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/CardRegistration">
+  	<fieldset>
+  	 	<input type="hidden" name="memberId" value="{{memberId}}" />
+  	 	<input type="hidden" name="checksum" value="{{checksum}}" />
+  	 	<input type="hidden" name="totype" value="{{totype}}" />
+  	 	<input type="hidden" name="country" value="{{country}}" />
+  	 	<input type="hidden" name="city" value="{{city}}" />
+  	 	<input type="hidden" name="state" value="{{state}}" />
+  	 	<input type="hidden" name="postcode" value="{{postcode}}" />
+  	 	<input type="hidden" name="street" value="{{street}}" />
+  	 	<input type="hidden" name="telnocc" value="{{telnocc}}" />
+  	 	<input type="hidden" name="phone" value="{{phone}}" />
+  	 	<input type="hidden" name="email" value="{{email}}" />
+  	 	<input type="hidden" name="merchantRedirectUrl" value="{{merchantRedirectUrl}}" />
+  	 	<input type="hidden" name="notificationUrl" value="{{notificationUrl}}" />
+  	 	<input type="hidden" name="customerId" value="{{customerId}}" />
+  	 	<input type="hidden" name="redirectMethod" value="{{redirectMethod}}" />
+  	</fieldset>
+  </form>
+  ```
+
+  ```php title="php"
+  $memberId="11344";
+  $checksum="85b7005f7956548a50520923a2d62b";
+  $totype="docspartner";
+  $country="UK";
+  $city="Aston";
+  $state="NA";
+  $postcode="CH5 3LJ";
+  $street="19 Scrimshire Lane";
+  $telnocc="+44";
+  $phone="07730432996";
+  $email="john.d@domain.com";
+  $merchantRedirectUrl="https://www.merchantRedirectUrl.com";
+  $notificationUrl="https://www.merchantNotificationUrl.com";
+  $customerId="123456";
+  $redirectMethod="GET/POST";
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/CardRegistration">
+  	<input type="hidden"  name="memberId"  value="<?php echo  $memberId;?>" />
+  	<input type="hidden"  name="checksum"  value="<?php echo  $checksum;?>" />
+  	<input type="hidden"  name="totype"  value="<?php echo  $totype;?>" />
+  	<input type="hidden"  name="country"  value="<?php echo  $country;?>" />
+  	<input type="hidden"  name="city"  value="<?php echo  $city;?>" />
+  	<input type="hidden"  name="state"  value="<?php echo  $state;?>" />
+  	<input type="hidden"  name="postcode"  value="<?php echo  $postcode;?>" />
+  	<input type="hidden"  name="street"  value="<?php echo  $street;?>" />
+  	<input type="hidden"  name="telnocc"  value="<?php echo  $telnocc;?>" />
+  	<input type="hidden"  name="phone"  value="<?php echo  $phone;?>" />
+  	<input type="hidden"  name="email"  value="<?php echo  $email;?>" />
+  	<input type="hidden"  name="merchantRedirectUrl"  value="<?php echo  $merchantRedirectUrl;?>" />
+  	<input type="hidden"  name="notificationUrl"  value="<?php echo  $notificationUrl;?>" />
+  	<input type="hidden"  name="customerId"  value="<?php echo  $customerId;?>" />
+  	<input type="hidden"  name="redirectMethod"  value="<?php echo  $redirectMethod;?>" />
+  </form>
+  ```
+
+  ```python title="python"
+  memberId="11344"
+  checksum="85b7005f7956548a50520923a2d62b"
+  totype="docspartner"
+  country="UK"
+  city="Aston"
+  state="NA"
+  postcode="CH5 3LJ"
+  street="19 Scrimshire Lane"
+  telnocc="+44"
+  phone="07730432996"
+  email="john.d@domain.com"
+  merchantRedirectUrl="https://www.merchantRedirectUrl.com"
+  notificationUrl="https://www.merchantNotificationUrl.com"
+  customerId="123456"
+  redirectMethod="GET/POST"
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/CardRegistration">
+  	 <input type = "hidden" name = memberId value = %memberId />
+  	 <input type = "hidden" name = checksum value = %checksum />
+  	 <input type = "hidden" name = totype value = %totype />
+  	 <input type = "hidden" name = country value = %country />
+  	 <input type = "hidden" name = city value = %city />
+  	 <input type = "hidden" name = state value = %state />
+  	 <input type = "hidden" name = postcode value = %postcode />
+  	 <input type = "hidden" name = street value = %street />
+  	 <input type = "hidden" name = telnocc value = %telnocc />
+  	 <input type = "hidden" name = phone value = %phone />
+  	 <input type = "hidden" name = email value = %email />
+  	 <input type = "hidden" name = merchantRedirectUrl value = %merchantRedirectUrl />
+  	 <input type = "hidden" name = notificationUrl value = %notificationUrl />
+  	 <input type = "hidden" name = customerId value = %customerId />
+  	 <input type = "hidden" name = redirectMethod value = %redirectMethod />
+  </form>
+  ```
+
+  ```ruby title="ruby"
+  @memberId="11344"
+  @checksum="85b7005f7956548a50520923a2d62b"
+  @totype="docspartner"
+  @country="UK"
+  @city="Aston"
+  @state="NA"
+  @postcode="CH5 3LJ"
+  @street="19 Scrimshire Lane"
+  @telnocc="+44"
+  @phone="07730432996"
+  @email="john.d@domain.com"
+  @merchantRedirectUrl="https://www.merchantRedirectUrl.com"
+  @notificationUrl="https://www.merchantNotificationUrl.com"
+  @customerId="123456"
+  @redirectMethod="GET/POST"
+
+  <%= form_for, url:{method="POST" action="https://sandbox.transactworld.com/transaction/CardRegistration"} %>
+  	<%= f.text_field : memberId %>
+  	<%= f.text_field : checksum %>
+  	<%= f.text_field : totype %>
+  	<%= f.text_field : country %>
+  	<%= f.text_field : city %>
+  	<%= f.text_field : state %>
+  	<%= f.text_field : postcode %>
+  	<%= f.text_field : street %>
+  	<%= f.text_field : telnocc %>
+  	<%= f.text_field : phone %>
+  	<%= f.text_field : email %>
+  	<%= f.text_field : merchantRedirectUrl %>
+  	<%= f.text_field : notificationUrl %>
+  	<%= f.text_field : customerId %>
+  	<%= f.text_field : redirectMethod %>
+  <% end %>
+  ```
+</CodeGroup>
+
+---
+
+<a id="Step2"></a>
+
+<a id="Step3"></a>
+
+## Sample code for reading the response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "resultCode": "00002",
+   "resultDescription": "Registration successful",
+   "timestamp": "20181219 19:36:57",
+   "firstName": "John",
+   "lastName": "Doe",
+   "checksum": "74a2cda673361ad8ad396007bda30f73",
+   "status": "Y",
+   "registrationId": "O31j5PIfHMs6XCFgHJDkRk1xqwxo7ei8",
+   "cardBin": "444433",
+   "cardLast4Digits": "1111",
+   "customerId": "12056"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<resultCode>00002</resultCode>	
+  	<resultDescription>Registration successful</resultDescription>	
+  	<timestamp>20181219 19:36:57</timestamp>	
+  	<firstName>John</firstName>	
+  	<lastName>Doe</lastName>	
+  	<checksum>74a2cda673361ad8ad396007bda30f73</checksum>	
+  	<status>Y</status>	
+  	<registrationId>O31j5PIfHMs6XCFgHJDkRk1xqwxo7ei8</registrationId>	
+  	<cardBin>444433</cardBin>	
+  	<cardLast4Digits>1111</cardLast4Digits>	
+  	<customerId>12056</customerId>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule For Request
+
+Transactworld supports MD5 Cryptographic Hash for the authenticity of payment request sent to the server.
+
+<br /> Below are the description of fields used for generating checksum.
+
+- memberId &lt;Merchant ID as shared by Transactworld>
+- totype &lt;Name of PSP>
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+
+How to generate Checksum for request ?
+
+Checksum can be calculated with the following combination and needs to be send along with the authentication parameters in each server-to-server request: <br />&lt;memberId>|&lt;toType>|&lt;secureKey>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|docspartner|secureKey";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|docspartner|secureKey";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|docspartner|secureKey";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|docspartner|secureKey";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|docspartner|secureKey";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|docspartner|secureKey";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|docspartner|secureKey";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---
+
+## Hashing Rule For Response
+
+Transactworld supports MD5 Cryptographic Hash for the authenticity of payment response to be sent to the merchant.
+
+<br /> Below are the description of fields used for generating checksum.
+
+- memberId &lt;Merchant ID as shared by Transactworld>
+- status &lt;Response status>
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+
+How to generate Checksum for response ?
+
+Checksum can be calculated with the following combination and needs to be send along with the authentication parameters in each server-to-server request: <br />&lt;memberId>|&lt;status>|&lt;secureKey>

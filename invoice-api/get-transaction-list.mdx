@@ -1,0 +1,498 @@
+---
+title: Get Transaction List
+---
+
+A merchant can perform following Invoice operations using our REST API.
+
+- [Get Transaction List](#getTransactionList)
+
+Merchant can get List Of Transaction for the customer.
+
+---
+
+<a id="capture"></a>
+
+## How to Get Transaction List?
+
+Transaction List request has to be sent to our REST endpoint i.e. `transactionServices/REST/v1/getTransactionList` using POST method.
+
+To get transaction list merchant first needs to generate authentication token and set it in header. To generate auth token please refer [Auth token API](/invoice-api/auth-api).
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11979" \
+  	-d "authentication.checksum=1e8114a55e006b10fc5d9c67baf188d91" \
+  	-d "authentication.key=ORuMcgduMstp1ckKCQwPrKNwT62gqz7b" \
+  	-d "merchant.username=GloryDaleMerchant" \
+  	-d "actionType=GET" \
+  	-d "pagination.pageno=1" \
+  	-d "pagination.records=30" \
+  	-d "pagination.fromdate=20/07/2026" \
+  	-d "pagination.todate=20/07/2026"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11979" +
+      "&authentication.checksum=1e8114a55e006b10fc5d9c67baf188d91" +
+      "&authentication.key=ORuMcgduMstp1ckKCQwPrKNwT62gqz7b" +
+      "&merchant.username=GloryDaleMerchant" +
+      "&actionType=GET" +
+      "&pagination.pageno=1" +
+      "&pagination.records=30" +
+      "&pagination.fromdate=20/07/2026" +
+      "&pagination.todate=20/07/2026"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11979"
+  		+ "&authentication.checksum=1e8114a55e006b10fc5d9c67baf188d91"
+  		+ "&authentication.key=ORuMcgduMstp1ckKCQwPrKNwT62gqz7b"
+  		+ "&merchant.username=GloryDaleMerchant"
+  		+ "&actionType=GET"
+  		+ "&pagination.pageno=1"
+  		+ "&pagination.records=30"
+  		+ "&pagination.fromdate=20/07/2026"
+  		+ "&pagination.todate=20/07/2026";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/getTransactionList';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11979',
+  		'authentication.checksum' : '1e8114a55e006b10fc5d9c67baf188d91',
+  		'authentication.key' : 'ORuMcgduMstp1ckKCQwPrKNwT62gqz7b',
+  		'merchant.username' : 'GloryDaleMerchant',
+  		'actionType' : 'GET',
+  		'pagination.pageno' : '1',
+  		'pagination.records' : '30',
+  		'pagination.fromdate' : '20/07/2026',
+  		'pagination.todate' : '20/07/2026'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList";
+  	$data = "authentication.memberId=11979" .
+  		"&authentication.checksum=1e8114a55e006b10fc5d9c67baf188d91" .
+  		"&authentication.key=ORuMcgduMstp1ckKCQwPrKNwT62gqz7b" .
+  		"&merchant.username=GloryDaleMerchant" .
+  		"&actionType=GET" .
+  		"&pagination.pageno=1" .
+  		"&pagination.records=30" .
+  		"&pagination.fromdate=20/07/2026" .
+  		"&pagination.todate=20/07/2026";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList"
+  	data = {
+  		'authentication.memberId' : '11979',
+  		'authentication.checksum' : '1e8114a55e006b10fc5d9c67baf188d91',
+  		'authentication.key' : 'ORuMcgduMstp1ckKCQwPrKNwT62gqz7b',
+  		'merchant.username' : 'GloryDaleMerchant',
+  		'actionType' : 'GET',
+  		'pagination.pageno' : '1',
+  		'pagination.records' : '30',
+  		'pagination.fromdate' : '20/07/2026',
+  		'pagination.todate' : '20/07/2026'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList"
+  	data = {
+  		'authentication.memberId' : '11979',
+  		'authentication.checksum' : '1e8114a55e006b10fc5d9c67baf188d91',
+  		'authentication.key' : 'ORuMcgduMstp1ckKCQwPrKNwT62gqz7b',
+  		'merchant.username' : 'GloryDaleMerchant',
+  		'actionType' : 'GET',
+  		'pagination.pageno' : '1',
+  		'pagination.records' : '30',
+  		'pagination.fromdate' : '20/07/2026',
+  		'pagination.todate' : '20/07/2026'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11979',
+  		'authentication.checksum' => '1e8114a55e006b10fc5d9c67baf188d91',
+  		'authentication.key' => 'ORuMcgduMstp1ckKCQwPrKNwT62gqz7b',
+  		'merchant.username' => 'GloryDaleMerchant',
+  		'actionType' => 'GET',
+  		'pagination.pageno' => '1',
+  		'pagination.records' => '30',
+  		'pagination.fromdate' => '20/07/2026',
+  		'pagination.todate' => '20/07/2026'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "memberId": "11979",
+      "checksum": "1e8114a55e006b10fc5d9c67baf188d91",
+      "key": "ORuMcgduMstp1ckKCQwPrKNwT62gqz7b"
+    },
+    "merchant": {
+      "username": "GloryDaleMerchant"
+    },
+    "actionType": "GET",
+    "pagination": {
+      "pageno": "1",
+      "records": "30",
+      "fromdate": "20/07/2026",
+      "todate": "20/07/2026"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "result": {
+    "code": "00029",
+    "description": "Transaction details retrived successfully."
+   },
+   "transaction": [
+    {
+     "amount": "10.00",
+     "currency": "USD",
+     "systemPaymentId": "133543",
+     "transactionStatus": "capturesuccess",
+     "captureamount": "10.00",
+     "refundamount": "0.00",
+     "chargebackamount": "0.00",
+     "payoutamount": "0.00",
+     "date": "2020-09-14 19:18:13.0",
+     "remark": "SYS:Transaction Successful",
+     "customer": {
+      "givenName": "kamleshkumari",
+      "surname": "Choudhary",
+      "phone": "7021113293",
+      "email": "test@email.com",
+      "telnocc": "91",
+      "country": "IN",
+      "city": "",
+      "street": ""
+     },
+     "card": {
+      "bin": "411111",
+      "lastFourDigits": "0021"
+     },
+     "transactionReceiptImg": "Base64String"
+    },
+    {
+     "amount": "10.00",
+     "currency": "USD",
+     "systemPaymentId": "133527",
+     "transactionStatus": "capturesuccess",
+     "captureamount": "10.00",
+     "refundamount": "0.00",
+     "chargebackamount": "0.00",
+     "payoutamount": "0.00",
+     "date": "2020-09-14 17:19:05.0",
+     "remark": "SYS:Transaction Successful",
+     "customer": {
+      "givenName": "kamleshkumari",
+      "surname": "Choudhary",
+      "phone": "7021113293",
+      "email": "test@email.com",
+      "telnocc": "91",
+      "country": "IN",
+      "city": "",
+      "street": ""
+     },
+     "card": {
+      "bin": "411111",
+      "lastFourDigits": "0021"
+     },
+     "transactionReceiptImg": "Base64String"
+    }
+   ]
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<result>	
+  		<code>00029</code>	
+  		<description>Transaction details retrived successfully.</description>	
+  	</result>
+  			<transaction>	
+  			<amount>10.00</amount>	
+  			<currency>USD</currency>	
+  			<systemPaymentId>133543</systemPaymentId>	
+  			<transactionStatus>capturesuccess</transactionStatus>	
+  			<captureamount>10.00</captureamount>	
+  			<refundamount>0.00</refundamount>	
+  			<chargebackamount>0.00</chargebackamount>	
+  			<payoutamount>0.00</payoutamount>	
+  			<date>2020-09-14 19:18:13.0</date>	
+  			<remark>SYS:Transaction Successful</remark>	
+  			<customer>	
+  				<givenName>kamleshkumari</givenName>	
+  				<surname>Choudhary</surname>	
+  				<phone>7021113293</phone>	
+  				<email>test@email.com</email>	
+  				<telnocc>91</telnocc>	
+  				<country>IN</country>	
+  				<city></city>	
+  				<street></street>	
+  			</customer>
+  			<card>	
+  				<bin>411111</bin>	
+  				<lastFourDigits>0021</lastFourDigits>	
+  			</card>
+  			<transactionReceiptImg>Base64String</transactionReceiptImg>	
+  		</transaction>
+
+  		<transaction>	
+  			<amount>10.00</amount>	
+  			<currency>USD</currency>	
+  			<systemPaymentId>133527</systemPaymentId>	
+  			<transactionStatus>capturesuccess</transactionStatus>	
+  			<captureamount>10.00</captureamount>	
+  			<refundamount>0.00</refundamount>	
+  			<chargebackamount>0.00</chargebackamount>	
+  			<payoutamount>0.00</payoutamount>	
+  			<date>2020-09-14 17:19:05.0</date>	
+  			<remark>SYS:Transaction Successful</remark>	
+  			<customer>	
+  				<givenName>kamleshkumari</givenName>	
+  				<surname>Choudhary</surname>	
+  				<phone>7021113293</phone>	
+  				<email>test@email.com</email>	
+  				<telnocc>91</telnocc>	
+  				<country>IN</country>	
+  				<city></city>	
+  				<street></street>	
+  			</customer>
+  			<card>	
+  				<bin>411111</bin>	
+  				<lastFourDigits>0021</lastFourDigits>	
+  			</card>
+  			<transactionReceiptImg>Base64String</transactionReceiptImg>	
+  		</transaction>
+
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+## Hashing Rule
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+Below is the description of fields use for generating checksum.
+
+- memberId &lt;Merchant ID as shared by Transactworld >
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+
+How to generate Checksum ?
+
+Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:
+
+Generate Invoice: <br />&lt;memberId>|&lt;memberSecureKey>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "memberID|key";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "memberID|key";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "memberID|key";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "memberID|key";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "memberID|key";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "memberID|key";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "memberID|key";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---

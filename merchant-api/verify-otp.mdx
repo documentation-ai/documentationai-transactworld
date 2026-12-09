@@ -1,0 +1,347 @@
+---
+title: Verify OTP for Merchant Sign Up
+---
+
+You can verify OTP for merchant registration using this API.
+
+Verify OTP for merchant registration request is send over HTTPS to the `/merchantServices/api/v1/verifyAppOtp` resource using POST method.
+
+In our [API Specifications](/merchant-api/api-specifications) you can find a full list of parameters that can be sent in the request. Also number of parameters varies you can see in our [Sample Request](#merchantSampleRequest) given below. 
+
+---
+
+<a id="merchantSampleRequest"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/merchantServices/api/v1/verifyAppOtp \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.partnerId=489" \
+  	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+  	-d "merchant.phone=9158554635" \
+  	-d "merchant.country=India" \
+  	-d "merchant.otp=524163"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.partnerId=489" +
+      "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+      "&merchant.phone=9158554635" +
+      "&merchant.country=India" +
+      "&merchant.otp=524163"
+    def url = "https://sandbox.transactworld.com/merchantServices/api/v1/verifyAppOtp".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/verifyAppOtp");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.partnerId=489"
+  		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+  		+ "&merchant.phone=9158554635"
+  		+ "&merchant.country=India"
+  		+ "&merchant.otp=524163";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/merchantServices/api/v1/verifyAppOtp';
+  	var data = querystring.stringify( {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'merchant.phone' : '9158554635',
+  		'merchant.country' : 'India',
+  		'merchant.otp' : '524163'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/verifyAppOtp";
+  	$data = "authentication.partnerId=489" .
+  		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+  		"&merchant.phone=9158554635" .
+  		"&merchant.country=India" .
+  		"&merchant.otp=524163";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/verifyAppOtp"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'merchant.phone' : '9158554635',
+  		'merchant.country' : 'India',
+  		'merchant.otp' : '524163'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/verifyAppOtp"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+  		'merchant.phone' : '9158554635',
+  		'merchant.country' : 'India',
+  		'merchant.otp' : '524163'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/merchantServices/api/v1/verifyAppOtp')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.partnerId' => '489',
+  		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+  		'merchant.phone' => '9158554635',
+  		'merchant.country' => 'India',
+  		'merchant.otp' => '524163'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "partnerId": "489",
+      "checksum": "efac101d0b30bc51771567f9957cec58"
+    },
+    "merchant": {
+      "phone": "9158554635",
+      "country": "India",
+      "otp": "524163"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "result": {
+    "code": "00017",
+    "description": "Successful OTP verification"
+   },
+   "mobilenumber": "9158554635",
+   "country": "India",
+   "timestamp": "2018-06-09 14:22:39"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<result>	
+  		<code>00017</code>	
+  		<description>Successful OTP verification</description>	
+  	</result>
+  	<mobilenumber>9158554635</mobilenumber>	
+  	<country>India</country>	
+  	<timestamp>2018-06-09 14:22:39</timestamp>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+<br /> The Verify OTP API requires below details to be passed along with the request for authentication and authorization:
+
+- partnerId &lt;ID of a Partner who is going to send a request>
+- partner's secureKey &lt;Partner secure key that can be generated through Transactworld's dashboard>
+- Mobile number &lt;Mobile number of a Merchant>
+
+How to generate Checksum?
+
+A checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:<br /> 
+
+Verify OTP by Partner:<br /> &lt;partnerID>|&lt;partner's secureKey>|&lt;mobile Number>
+
+---
+
+## Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "195|secureKey|+91-9158554635";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "195|secureKey|+91-9158554635";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "195|secureKey|+91-9158554635";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "195|secureKey|+91-9158554635";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "195|secureKey|+91-9158554635";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "195|secureKey|+91-9158554635";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "195|secureKey|+91-9158554635";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---

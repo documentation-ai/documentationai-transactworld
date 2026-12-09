@@ -1,0 +1,78 @@
+---
+title: QR Checkout API Specifications
+---
+
+### Introduction
+
+We created a complete and detailed description of the Transactworld Platform API. Here you can find all parameter descriptions.
+
+---
+
+### Hosts
+
+- Test:
+
+  https://sandbox.transactworld.com/
+- Live: Kindly contact to our support team
+
+---
+
+### Security / Authentication
+
+All requests must be sent over SSL (Secure Socket Layer).
+
+You need to generate an Authentication token to authenticate your request. Authentication parameters needs to be send in the header with each request. To generate authentication token please refer [Auth token API](/integration/transaction-AuthToken).
+
+---
+
+### Basic Payment
+
+This reference list lists all the standard flow parameters to be send in request.
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| paymentMode | Payment method for paying amount.<br /> For ex: EW for Wallet | AN32 <br />\[a-zA-Z0-9] &#123;1,32&#125; | Yes |
+| paymentBrand | Type of Card while placing the transaction.<br /> For ex: QR | AN32 <br />\[a-zA-Z0-9] &#123;1,32&#125; | Yes |
+| merchantTransactionId | This reference number is provided by the merchant, should be unique for the transactions and is visible on the end customer’s statement.  | \[.\\\\p\[0-9a-zA-Z\\\\p&#123;Space&#125;\\\\-]&#123;0,1024&#125; | Yes |
+| orderDescriptor | This is order description provided by the merchant . | AN255 <br />\[\\p&#123;L&#125;\\P&#123;M&#125;\\p&#123;M&#125;\\n\\ra-zA-Z0-9:\\\\!@#$%^&&#123;&#125;\\\[\\]()\_+\\-=,\*.~'\` ] | No |
+| notificationUrl | URL to which the transaction details are posted once our server notified. If left blank, no transaction details are sent  | AN100 <br />\[a-zA-Z0-9.:/] | Yes |
+| amount | Amount of the transaction. The dot needs to add to separate the decimal. | N13 <br />\[0-9]&#123;1,10&#125;\\.\[0-9]&#123;2&#125; | Yes |
+| currency | Currency of the transaction. | A3 <br />\[a-zA-Z]&#123;3&#125; | Yes |
+| tmpl\_amount | Customized amount of customer, template amount can be same as transaction amount, Accept only \[0-9] and ‘.’ (Single point) | N11 <br />\[0-9]&#123;1,8&#125;\\.\[0-9]&#123;2&#125; | No |
+| tmpl\_currency | Currency of the customized amount to facilitate customer, template currency can be same as transaction currency, Accept only 3 character currency code in capital letters.  | AN3 <br />\[a-zA-Z0-9]&#123;3&#125; | No |
+
+### Authentication
+
+Authentication data is required in all requests. You can find a set of valid credentials in the tutorials. But if you want to set up another credential for your terminal please contact us. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| authentication.memberId | Merchant’s unique ID assigned by Transactworld to authenticate a transaction request. | N10 <br />\[0-9] | Yes  |
+| authentication.terminalId | Merchant’s terminal ID provided by Transactworld  | N6<br />\[0-9]&#123;1,4&#125; | No |
+
+### Customer
+
+All the information about the customer like his name, contact details and identification documents are hold by the customer object. 
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| customer.email | Email address of the customer. |  AN50<br />\[A-Za-z0-9.\_%'-]+@\[A-Za-z0-9.-]+\\\\.\[a-zA-Z]&#123;2,4&#125;  | No   |
+| customer.customerId | Customer ID in merchant's system.  | AN100 <br />\[a-zA-Z0-9]&#123;1,20&#125; | No |
+
+### Response Parameters
+
+| Parameter | Description | Format | Required |
+| --- | --- | --- | --- |
+| result.code | The unique response code for successful or failed transaction. See the [Response codes](/integration/response-codes) for more detailed information. | AN11 <br />\[0-9\\.]&#123;2,11&#125; | Yes |
+| result.description | Response description of the response code. | AN255 <br />\[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+\[a-zA-Z0-9\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| paymentId | Unique transactionId sent by Transactworld. | N10 <br />\[0-9] | Yes |
+| status | Status of the transaction processed. Possible values are,<br /> ‘Y’ – Successfully processed<br /> ‘N’ – Failed<br /> ‘P’ – Pending <br /> ‘3D’ – Pending for 3D authentication <br /> ‘C’ – Cancelled  | AN2 <br />\[Y\|N\|P\|3D\|C] | Yes |
+| paymentBrand | Type of Card being used by Customer for the payment  | AN10 <br />\[a-zA-Z0-9] &#123;1,10&#125; | Yes |
+| paymentMode | Payment method for paying amount.<br /> For ex: CC for Credit Cards | AN10 <br />\[a-zA-Z0-9] &#123;1,10&#125; | Yes |
+| amount | Amount of the transaction | N10 <br />\[0-9]&#123;1,7&#125;\\.\[0-9]&#123;2&#125; | Yes |
+| currency | Currency of the transaction | A3 <br />\[a-zA-Z\\\\p&#123;Space&#125;\\\\,]+ | Yes |
+| timestamp | Shows at what time the transaction has been placed. | date <br />yyyy-MM-dd hh:mm:ss | Yes |
+| merchantTransactionId | Unique id sent at the time of transaction. | AN100 <br />\[.\\\\p\[0-9a-zA-Z\\\\p&#123;Space&#125;\\\\-]&#123;0,100&#125; | Yes |
+| tmpl\_amount | Customized amount of customer, template amount can be same as transaction amount | N10 <br />\[0-9]&#123;1,7&#125;\\.\[0-9]&#123;2&#125; | Yes |
+| tmpl\_currency | Currency of the customized amount to facilitate customer, template currency can be same as transaction currency, Accept only 3 character currency code in capital letters. | A3 <br />\[a-zA-Z]&#123;3&#125; | Yes |
+| orderDescription | Description of the order provided by the merchant . | AN255 <br />\[\\p&#123;L&#125;\\P&#123;M&#125;\\p&#123;M&#125;\\n\\ra-zA-Z0-9:\\\\!@#$%^&&#123;&#125;\\\[\\]()\_+\\-=,\*.~'\` ] | Yes |

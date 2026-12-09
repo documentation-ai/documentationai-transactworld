@@ -1,0 +1,1664 @@
+---
+title: Marketplace
+---
+
+## I am developing a Marketplace. How to integrate TRANSACTWORLD Marketplace ?
+
+This document specifies the workflow and basic functionalities used by marketplaces to process payments with TRANSACTWORLD's API. For specific needs, please contact our team at  **support@transactworld.com**  .
+
+---
+
+INTRODUCTION
+
+TRANSACTWORLD is a payment solution which enables marketplaces to easily process third-party payments.
+
+---
+
+INTEGRATION
+
+1\. Register Marketplace as a Merchant under Transactworld
+
+Your first step is to register into our platform and create a test account. Registration can be done using APIs or using Merchant Interface. <br /> Click [here](/user-guide/merchant-signup) for more information. <br /> API Integration URL:
+
+- Test:
+
+  https://sandbox.transactworld.com/
+
+  merchantServices/api/v1/merchantSignup
+
+Merchant needs to set authentication token in header for each request. To generate authentication token, please refer [Auth token API](/merchant-api/auth-api).
+
+---
+
+### Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.partnerId=489" \
+  	-d "authentication.checksum=52f9033dbbb6f207556eb718497b1ccc" \
+  	-d "merchant.username=docspartnerm116" \
+  	-d "merchant.password=test@1234" \
+  	-d "merchant.conPassword=test@1234" \
+  	-d "merchant.email=john@domain.com" \
+  	-d "merchant.contactName=John" \
+  	-d "merchant.country=UK" \
+  	-d "merchant.telcc=091" \
+  	-d "merchant.phone=7418529638" \
+  	-d "merchant.companyName=CompanyName" \
+  	-d "merchant.website=http://www.abc.com"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.partnerId=489" +
+      "&authentication.checksum=52f9033dbbb6f207556eb718497b1ccc" +
+      "&merchant.username=docspartnerm116" +
+      "&merchant.password=test@1234" +
+      "&merchant.conPassword=test@1234" +
+      "&merchant.email=john@domain.com" +
+      "&merchant.contactName=John" +
+      "&merchant.country=UK" +
+      "&merchant.telcc=091" +
+      "&merchant.phone=7418529638" +
+      "&merchant.companyName=CompanyName" +
+      "&merchant.website=http://www.abc.com"
+    def url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.partnerId=489"
+  		+ "&authentication.checksum=52f9033dbbb6f207556eb718497b1ccc"
+  		+ "&merchant.username=docspartnerm116"
+  		+ "&merchant.password=test@1234"
+  		+ "&merchant.conPassword=test@1234"
+  		+ "&merchant.email=john@domain.com"
+  		+ "&merchant.contactName=John"
+  		+ "&merchant.country=UK"
+  		+ "&merchant.telcc=091"
+  		+ "&merchant.phone=7418529638"
+  		+ "&merchant.companyName=CompanyName"
+  		+ "&merchant.website=http://www.abc.com";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/merchantServices/api/v1/merchantSignup';
+  	var data = querystring.stringify( {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' : 'docspartnerm116',
+  		'merchant.password' : 'test@1234',
+  		'merchant.conPassword' : 'test@1234',
+  		'merchant.email' : 'john@domain.com',
+  		'merchant.contactName' : 'John',
+  		'merchant.country' : 'UK',
+  		'merchant.telcc' : '091',
+  		'merchant.phone' : '7418529638',
+  		'merchant.companyName' : 'CompanyName',
+  		'merchant.website' : 'http://www.abc.com'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup";
+  	$data = "authentication.partnerId=489" .
+  		"&authentication.checksum=52f9033dbbb6f207556eb718497b1ccc" .
+  		"&merchant.username=docspartnerm116" .
+  		"&merchant.password=test@1234" .
+  		"&merchant.conPassword=test@1234" .
+  		"&merchant.email=john@domain.com" .
+  		"&merchant.contactName=John" .
+  		"&merchant.country=UK" .
+  		"&merchant.telcc=091" .
+  		"&merchant.phone=7418529638" .
+  		"&merchant.companyName=CompanyName" .
+  		"&merchant.website=http://www.abc.com";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' : 'docspartnerm116',
+  		'merchant.password' : 'test@1234',
+  		'merchant.conPassword' : 'test@1234',
+  		'merchant.email' : 'john@domain.com',
+  		'merchant.contactName' : 'John',
+  		'merchant.country' : 'UK',
+  		'merchant.telcc' : '091',
+  		'merchant.phone' : '7418529638',
+  		'merchant.companyName' : 'CompanyName',
+  		'merchant.website' : 'http://www.abc.com'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' : 'docspartnerm116',
+  		'merchant.password' : 'test@1234',
+  		'merchant.conPassword' : 'test@1234',
+  		'merchant.email' : 'john@domain.com',
+  		'merchant.contactName' : 'John',
+  		'merchant.country' : 'UK',
+  		'merchant.telcc' : '091',
+  		'merchant.phone' : '7418529638',
+  		'merchant.companyName' : 'CompanyName',
+  		'merchant.website' : 'http://www.abc.com'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.partnerId' => '489',
+  		'authentication.checksum' => '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' => 'docspartnerm116',
+  		'merchant.password' => 'test@1234',
+  		'merchant.conPassword' => 'test@1234',
+  		'merchant.email' => 'john@domain.com',
+  		'merchant.contactName' => 'John',
+  		'merchant.country' => 'UK',
+  		'merchant.telcc' => '091',
+  		'merchant.phone' => '7418529638',
+  		'merchant.companyName' => 'CompanyName',
+  		'merchant.website' => 'http://www.abc.com'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "partnerId": "489",
+      "checksum": "52f9033dbbb6f207556eb718497b1ccc"
+    },
+    "merchant": {
+      "username": "docspartnerm116",
+      "password": "test@1234",
+      "conPassword": "test@1234",
+      "email": "john@domain.com",
+      "contactName": "John",
+      "country": "UK",
+      "telcc": "091",
+      "phone": "7418529638",
+      "companyName": "CompanyName",
+      "website": "http://www.abc.com"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+### Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "partnerId": "489",
+   "memberId": "13249",
+   "result": {
+    "code": "00009",
+    "description": "Merchant successfully created"
+   },
+   "timestamp": "2019-08-12 04:38:53",
+   "secureKey": "RWlwO6ZSpG3TJnwIEdzs2Qf33qYgbCjq"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<partnerId>489</partnerId>	
+  	<memberId>13249</memberId>	
+  	<result>	
+  		<code>00009</code>	
+  		<description>Merchant successfully created</description>	
+  	</result>
+  	<timestamp>2019-08-12 04:38:53</timestamp>	
+  	<secureKey>RWlwO6ZSpG3TJnwIEdzs2Qf33qYgbCjq</secureKey>	
+  </response>
+  ```
+</CodeGroup>
+
+In our [API Specifications](/merchant-api/api-specifications) you can find a full list of parameters that can be sent in the request.
+
+---
+
+2\. Get Marketplace/Partner credentials from Transactworld
+
+Transactworld will create a Partner for you. This Partner credentials will be needed for registering your vendors. <br /> At the end of Step 2 , you will receive below details from Transactworld :
+
+- partnerId for Marketplace (This is used to register the vendors from API/UI)
+- partner key for Marketplace (This is used to register the vendors from API)
+- partnerName/MarketplaceName assigned to Marketplace (This is used to register the vendors from UI)
+- Partner Username/Password to access Partner Interface for managing marketplace.
+
+---
+
+3\. Register Vendor as a Sub Merchant in Marketplace using your partnerid
+
+The vendor is also registered as a merchant in the system.A new member id is generated for each registration. Registration can be done using APIs or using Merchant Interface. <br />
+
+a. Vendor Registration API
+
+You can post following parameters with their values:
+
+- **authentication.partnerId**  \- Partner ID for the marketplace, under which the vendor will be registered.
+- **authentication.checksum** \- Checksum
+- **merchant.username** \- Username of the vendor of sub merchant
+- **merchant.password** \- Password of the vendor of sub merchant
+- **merchant.conPassword** \- Confirm Password
+- **merchant.companyName** \- Organisation Name
+- **merchant.country** \- Country
+- **merchant.email** \- Contact Email Address
+- **merchant.contactName** \- Contact Person's Name
+- **merchant.telcc** \- Contact Telephone Number CC
+- **merchant.phone** \- Contact Telephone Number
+- **merchant.website** \- Merchant Website or Site URL
+
+Once you fill these details and submit, you will get registered with Marketplace
+
+Merchant needs to set authentication token in header for each request. To generate authentication token, please refer [Auth token API](/merchant-api/auth-api), and make sure that you are passing the partnerid for Marketplace here.
+
+---
+
+### Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/v1/payments \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.partnerId=489" \
+  	-d "authentication.checksum=52f9033dbbb6f207556eb718497b1ccc" \
+  	-d "merchant.username=docspartnerm116" \
+  	-d "merchant.password=test@1234" \
+  	-d "merchant.conPassword=test@1234" \
+  	-d "merchant.email=john@domain.com" \
+  	-d "merchant.contactName=John" \
+  	-d "merchant.country=UK" \
+  	-d "merchant.telcc=091" \
+  	-d "merchant.phone=7418529638" \
+  	-d "merchant.companyName=CompanyName" \
+  	-d "merchant.website=http://www.abc.com"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.partnerId=489" +
+      "&authentication.checksum=52f9033dbbb6f207556eb718497b1ccc" +
+      "&merchant.username=docspartnerm116" +
+      "&merchant.password=test@1234" +
+      "&merchant.conPassword=test@1234" +
+      "&merchant.email=john@domain.com" +
+      "&merchant.contactName=John" +
+      "&merchant.country=UK" +
+      "&merchant.telcc=091" +
+      "&merchant.phone=7418529638" +
+      "&merchant.companyName=CompanyName" +
+      "&merchant.website=http://www.abc.com"
+    def url = "https://sandbox.transactworld.com/v1/payments".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/v1/payments");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.partnerId=489"
+  		+ "&authentication.checksum=52f9033dbbb6f207556eb718497b1ccc"
+  		+ "&merchant.username=docspartnerm116"
+  		+ "&merchant.password=test@1234"
+  		+ "&merchant.conPassword=test@1234"
+  		+ "&merchant.email=john@domain.com"
+  		+ "&merchant.contactName=John"
+  		+ "&merchant.country=UK"
+  		+ "&merchant.telcc=091"
+  		+ "&merchant.phone=7418529638"
+  		+ "&merchant.companyName=CompanyName"
+  		+ "&merchant.website=http://www.abc.com";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/v1/payments';
+  	var data = querystring.stringify( {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' : 'docspartnerm116',
+  		'merchant.password' : 'test@1234',
+  		'merchant.conPassword' : 'test@1234',
+  		'merchant.email' : 'john@domain.com',
+  		'merchant.contactName' : 'John',
+  		'merchant.country' : 'UK',
+  		'merchant.telcc' : '091',
+  		'merchant.phone' : '7418529638',
+  		'merchant.companyName' : 'CompanyName',
+  		'merchant.website' : 'http://www.abc.com'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/v1/payments";
+  	$data = "authentication.partnerId=489" .
+  		"&authentication.checksum=52f9033dbbb6f207556eb718497b1ccc" .
+  		"&merchant.username=docspartnerm116" .
+  		"&merchant.password=test@1234" .
+  		"&merchant.conPassword=test@1234" .
+  		"&merchant.email=john@domain.com" .
+  		"&merchant.contactName=John" .
+  		"&merchant.country=UK" .
+  		"&merchant.telcc=091" .
+  		"&merchant.phone=7418529638" .
+  		"&merchant.companyName=CompanyName" .
+  		"&merchant.website=http://www.abc.com";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/v1/payments"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' : 'docspartnerm116',
+  		'merchant.password' : 'test@1234',
+  		'merchant.conPassword' : 'test@1234',
+  		'merchant.email' : 'john@domain.com',
+  		'merchant.contactName' : 'John',
+  		'merchant.country' : 'UK',
+  		'merchant.telcc' : '091',
+  		'merchant.phone' : '7418529638',
+  		'merchant.companyName' : 'CompanyName',
+  		'merchant.website' : 'http://www.abc.com'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/v1/payments"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'authentication.checksum' : '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' : 'docspartnerm116',
+  		'merchant.password' : 'test@1234',
+  		'merchant.conPassword' : 'test@1234',
+  		'merchant.email' : 'john@domain.com',
+  		'merchant.contactName' : 'John',
+  		'merchant.country' : 'UK',
+  		'merchant.telcc' : '091',
+  		'merchant.phone' : '7418529638',
+  		'merchant.companyName' : 'CompanyName',
+  		'merchant.website' : 'http://www.abc.com'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/v1/payments')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.partnerId' => '489',
+  		'authentication.checksum' => '52f9033dbbb6f207556eb718497b1ccc',
+  		'merchant.username' => 'docspartnerm116',
+  		'merchant.password' => 'test@1234',
+  		'merchant.conPassword' => 'test@1234',
+  		'merchant.email' => 'john@domain.com',
+  		'merchant.contactName' => 'John',
+  		'merchant.country' => 'UK',
+  		'merchant.telcc' => '091',
+  		'merchant.phone' => '7418529638',
+  		'merchant.companyName' => 'CompanyName',
+  		'merchant.website' => 'http://www.abc.com'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "partnerId": "489",
+      "checksum": "52f9033dbbb6f207556eb718497b1ccc"
+    },
+    "merchant": {
+      "username": "docspartnerm116",
+      "password": "test@1234",
+      "conPassword": "test@1234",
+      "email": "john@domain.com",
+      "contactName": "John",
+      "country": "UK",
+      "telcc": "091",
+      "phone": "7418529638",
+      "companyName": "CompanyName",
+      "website": "http://www.abc.com"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+### Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "partnerId": "489",
+   "memberId": "13249",
+   "result": {
+    "code": "00009",
+    "description": "Merchant successfully created"
+   },
+   "timestamp": "2019-08-12 04:38:53",
+   "secureKey": "RWlwO6ZSpG3TJnwIEdzs2Qf33qYgbCjq"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<partnerId>489</partnerId>	
+  	<memberId>13249</memberId>	
+  	<result>	
+  		<code>00009</code>	
+  		<description>Merchant successfully created</description>	
+  	</result>
+  	<timestamp>2019-08-12 04:38:53</timestamp>	
+  	<secureKey>RWlwO6ZSpG3TJnwIEdzs2Qf33qYgbCjq</secureKey>	
+  </response>
+  ```
+</CodeGroup>
+
+In our [API Specifications](/merchant-api/api-specifications) you can find a full list of parameters that can be sent in the request.
+
+---
+
+How to generate Checksum?
+
+A checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request. Vendor sign up for Marketplace: <br /> &lt;username>|&lt;partner's secureKey provided to Marketplace>|&lt;password>|&lt;partnerId> 
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|31387|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|secureKey|31387|50.00";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|secureKey|31387|50.00";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|secureKey|31387|50.00";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|secureKey|31387|50.00";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|secureKey|31387|50.00";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|secureKey|31387|50.00";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+Here partnerId, and partner's secureKey, are the Partner ID and secureKey for the marketplace, which will be provided to you by Transactworld as a part of Step 2.
+
+---
+
+b. Vendor Registration using UI
+
+You can directly go on merchant's login page with  https://sandbox.transactworld.com/merchant/signup.jsp?partnerid="partneridForMarketPlace"&fromtype="MarketplaceName"
+
+After clicking on "Create an account" button you can find the sign up form with below fields:
+
+- Username
+- Password
+- Confirm Password
+- Organisation Name
+- Site URL
+- Country
+- Support Number
+- Contact Email Address
+- Contact Person's Name
+- Contact Telephone Number
+
+---
+
+3\. Merchant On-boarding
+
+Merchant/Vendor Onboarding will be done in two steps: 
+
+Step 1. Generate AuthToken
+
+Generate auth token using sub merchant details. For each vendor you need to generate the auth token in order to show the on boarding form. Refer [ Get Merchant AuthToken](/merchant-api/auth-api) for more information. <br /> Below is the sample request and response for generating auth token. <br /> Parameter description: 
+
+- **authentication.partnerId**  \- partnerId assigned to the Marketplace.
+- **merchant.username** \- Will be login name of the sub merchant (vendor).
+- **authentication.sKey**  \- Will be the secure key of the sub merchant (vendor)
+
+In our [API Specifications](/merchant-api/api-specifications) you can find a full list of parameters along with their description.
+
+---
+
+### Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/merchantServices/api/v1/authToken \
+  	-d "authentication.partnerId=489" \
+  	-d "merchant.username=testdoc" \
+  	-d "authentication.sKey=secureKey"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.partnerId=489" +
+      "&merchant.username=testdoc" +
+      "&authentication.sKey=secureKey"
+    def url = "https://sandbox.transactworld.com/merchantServices/api/v1/authToken".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/authToken");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+
+  	String data = ""
+  		+ "authentication.partnerId=489"
+  		+ "&merchant.username=testdoc"
+  		+ "&authentication.sKey=secureKey";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/merchantServices/api/v1/authToken';
+  	var data = querystring.stringify( {
+  		'authentication.partnerId' : '489',
+  		'merchant.username' : 'testdoc',
+  		'authentication.sKey' : 'secureKey'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/authToken";
+  	$data = "authentication.partnerId=489" .
+  		"&merchant.username=testdoc" .
+  		"&authentication.sKey=secureKey";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/authToken"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'merchant.username' : 'testdoc',
+  		'authentication.sKey' : 'secureKey'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/authToken"
+  	data = {
+  		'authentication.partnerId' : '489',
+  		'merchant.username' : 'testdoc',
+  		'authentication.sKey' : 'secureKey'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print(responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/merchantServices/api/v1/authToken')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.set_form_data({
+  		'authentication.partnerId' => '489',
+  		'merchant.username' => 'testdoc',
+  		'authentication.sKey' => 'secureKey'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "partnerId": "489",
+      "sKey": "secureKey"
+    },
+    "merchant": {
+      "username": "testdoc"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+### Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "partnerId": "489",
+   "memberId": "11344",
+   "result": {
+    "code": "200",
+    "description": "Token generated successfully"
+   },
+   "timestamp": "2018-06-09 12:47:43",
+   "LoginName": "testdoc",
+   "AuthToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<partnerId>489</partnerId>	
+  	<memberId>11344</memberId>	
+  	<result>	
+  		<code>200</code>	
+  		<description>Token generated successfully</description>	
+  	</result>
+  	<timestamp>2018-06-09 12:47:43</timestamp>	
+  	<LoginName>testdoc</LoginName>	
+  	<AuthToken>eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA</AuthToken>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+Step 2. Onboarding API
+
+Use Onboarding API, to access the Merchant/Vendor Application Form, which can be opened using iFrame, and the Merchant/Vendors can fill that up, upload their KYCs and Submit their Form. <br /> You can view the merchant submitted form in the parnter backoffice 
+
+Append the authtoken generated from STEP 1 in the url mentioned below and open it in the iframe or redirect it. Sameple URL :
+
+- Test: https://sandbox.transactworld.com/ merchant/servlet/PopulateApplication?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+
+<Columns cols={3}>
+  <Card title="" href="images/marketplace-onboarding.png" />
+</Columns>
+
+---
+
+4\. Transaction
+
+Merchants and Vendors have now been registered within our API. The next step is to send funds to the merchant’s account. You can submit your transactions from Standard Checkout. <br /> Below you can find the sample Request for the same,
+
+In our [API Specifications](/integration/standard-checkout-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+---
+
+### Sample Request
+
+<CodeGroup>
+  ```jsp title="jsp"
+  String memberId="11344";
+  String checksum="85b7005f7956548a50520923a2d62b";
+  String totype="docspartner";
+  String merchantTransactionId="Transaction01";
+  String amount="1.00";
+  String TMPL_AMOUNT="1.00";
+  String orderDescription="Test Transaction";
+  String merchantRedirectUrl="https://www.merchantRedirectUrl.com";
+  String notificationUrl="https://www.merchantNotificationUrl.com";
+  String country="UK";
+  String city="Aston";
+  String state="NA";
+  String postcode="CH5 3LJ";
+  String street="19 Scrimshire Lane";
+  String telnocc="+44";
+  String phone="07730432996";
+  String email="john.d@domain.com";
+  String ip="192.168.0.1";
+  String currency="EUR";
+  String TMPL_CURRENCY="EUR";
+  String terminalid="1106";
+  String reservedField1="";
+  String paymentMode="CC";
+  String paymentBrand="VISA";
+  //For Market Place
+  String MP_Memberid_1="10958";
+  String MP_Amount_1="0.03";
+  String MP_Orderid_1="Transaction01-1";
+  String MP_Order_Description_1="Test Transaction";
+  String MP_Memberid_2="10961";
+  String MP_Amount_2="0.03";
+  String MP_Orderid_2="Transaction01-2";
+  String MP_Order_Description_2="Test Transaction";
+  String MP_Memberid_3="10962";
+  String MP_Amount_3="0.04";
+  String MP_Orderid_3="Transaction01-3";
+  String MP_Order_Description_3="Test Transaction";
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout" >
+  	<input type="hidden"  name="memberId"  value="<%=memberId%>"/>
+  	<input type="hidden"  name="checksum"  value="<%=checksum%>"/>
+  	<input type="hidden"  name="totype"  value="<%=totype%>"/>
+  	<input type="hidden"  name="merchantTransactionId"  value="<%=merchantTransactionId%>"/>
+  	<input type="hidden"  name="amount"  value="<%=amount%>"/>
+  	<input type="hidden"  name="TMPL_AMOUNT"  value="<%=TMPL_AMOUNT%>"/>
+  	<input type="hidden"  name="orderDescription"  value="<%=orderDescription%>"/>
+  	<input type="hidden"  name="merchantRedirectUrl"  value="<%=merchantRedirectUrl%>"/>
+  	<input type="hidden"  name="notificationUrl"  value="<%=notificationUrl%>"/>
+  	<input type="hidden"  name="country"  value="<%=country%>"/>
+  	<input type="hidden"  name="city"  value="<%=city%>"/>
+  	<input type="hidden"  name="state"  value="<%=state%>"/>
+  	<input type="hidden"  name="postcode"  value="<%=postcode%>"/>
+  	<input type="hidden"  name="street"  value="<%=street%>"/>
+  	<input type="hidden"  name="telnocc"  value="<%=telnocc%>"/>
+  	<input type="hidden"  name="phone"  value="<%=phone%>"/>
+  	<input type="hidden"  name="email"  value="<%=email%>"/>
+  	<input type="hidden"  name="ip"  value="<%=ip%>"/>
+  	<input type="hidden"  name="currency"  value="<%=currency%>"/>
+  	<input type="hidden"  name="TMPL_CURRENCY"  value="<%=TMPL_CURRENCY%>"/>
+  	<input type="hidden"  name="terminalid"  value="<%=terminalid%>"/>
+  	<input type="hidden"  name="reservedField1"  value="<%=reservedField1%>"/>
+  	<input type="hidden"  name="paymentMode"  value="<%=paymentMode%>"/>
+  	<input type="hidden"  name="paymentBrand"  value="<%=paymentBrand%>"/>
+  	//For Market Place
+  	<input type="hidden"  name="MP_Memberid[]"  value="<%=MP_Memberid_1%>"/>
+  	<input type="hidden"  name="MP_Amount[]"  value="<%=MP_Amount_1%>"/>
+  	<input type="hidden"  name="MP_Orderid[]"  value="<%=MP_Orderid_1%>"/>
+  	<input type="hidden"  name="MP_Order_Description[]"  value="<%=MP_Order_Description_1%>"/>
+  	<input type="hidden"  name="MP_Memberid[]"  value="<%=MP_Memberid_2%>"/>
+  	<input type="hidden"  name="MP_Amount[]"  value="<%=MP_Amount_2%>"/>
+  	<input type="hidden"  name="MP_Orderid[]"  value="<%=MP_Orderid_2%>"/>
+  	<input type="hidden"  name="MP_Order_Description[]"  value="<%=MP_Order_Description_2%>"/>
+  	<input type="hidden"  name="MP_Memberid[]"  value="<%=MP_Memberid_3%>"/>
+  	<input type="hidden"  name="MP_Amount[]"  value="<%=MP_Amount_3%>"/>
+  	<input type="hidden"  name="MP_Orderid[]"  value="<%=MP_Orderid_3%>"/>
+  	<input type="hidden"  name="MP_Order_Description[]"  value="<%=MP_Order_Description_3%>"/>
+  </form>
+  ```
+
+  ```javascript title="node.js"
+  var memberId="11344"
+  var checksum="85b7005f7956548a50520923a2d62b"
+  var totype="docspartner"
+  var merchantTransactionId="Transaction01"
+  var amount="1.00"
+  var TMPL_AMOUNT="1.00"
+  var orderDescription="Test Transaction"
+  var merchantRedirectUrl="https://www.merchantRedirectUrl.com"
+  var notificationUrl="https://www.merchantNotificationUrl.com"
+  var country="UK"
+  var city="Aston"
+  var state="NA"
+  var postcode="CH5 3LJ"
+  var street="19 Scrimshire Lane"
+  var telnocc="+44"
+  var phone="07730432996"
+  var email="john.d@domain.com"
+  var ip="192.168.0.1"
+  var currency="EUR"
+  var TMPL_CURRENCY="EUR"
+  var terminalid="1106"
+  var reservedField1=""
+  var paymentMode="CC"
+  var paymentBrand="VISA"
+  //For Market Place
+  var MP_Memberid_1="10958"
+  var MP_Amount_1="0.03"
+  var MP_Orderid_1="Transaction01-1"
+  var MP_Order_Description_1="Test Transaction"
+  var MP_Memberid_2="10961"
+  var MP_Amount_2="0.03"
+  var MP_Orderid_2="Transaction01-2"
+  var MP_Order_Description_2="Test Transaction"
+  var MP_Memberid_3="10962"
+  var MP_Amount_3="0.04"
+  var MP_Orderid_3="Transaction01-3"
+  var MP_Order_Description_3="Test Transaction"
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
+  	<fieldset>
+  	 	<input type="hidden" name="memberId" value="{{memberId}}" />
+  	 	<input type="hidden" name="checksum" value="{{checksum}}" />
+  	 	<input type="hidden" name="totype" value="{{totype}}" />
+  	 	<input type="hidden" name="merchantTransactionId" value="{{merchantTransactionId}}" />
+  	 	<input type="hidden" name="amount" value="{{amount}}" />
+  	 	<input type="hidden" name="TMPL_AMOUNT" value="{{TMPL_AMOUNT}}" />
+  	 	<input type="hidden" name="orderDescription" value="{{orderDescription}}" />
+  	 	<input type="hidden" name="merchantRedirectUrl" value="{{merchantRedirectUrl}}" />
+  	 	<input type="hidden" name="notificationUrl" value="{{notificationUrl}}" />
+  	 	<input type="hidden" name="country" value="{{country}}" />
+  	 	<input type="hidden" name="city" value="{{city}}" />
+  	 	<input type="hidden" name="state" value="{{state}}" />
+  	 	<input type="hidden" name="postcode" value="{{postcode}}" />
+  	 	<input type="hidden" name="street" value="{{street}}" />
+  	 	<input type="hidden" name="telnocc" value="{{telnocc}}" />
+  	 	<input type="hidden" name="phone" value="{{phone}}" />
+  	 	<input type="hidden" name="email" value="{{email}}" />
+  	 	<input type="hidden" name="ip" value="{{ip}}" />
+  	 	<input type="hidden" name="currency" value="{{currency}}" />
+  	 	<input type="hidden" name="TMPL_CURRENCY" value="{{TMPL_CURRENCY}}" />
+  	 	<input type="hidden" name="terminalid" value="{{terminalid}}" />
+  	 	<input type="hidden" name="reservedField1" value="{{reservedField1}}" />
+  	 	<input type="hidden" name="paymentMode" value="{{paymentMode}}" />
+  	 	<input type="hidden" name="paymentBrand" value="{{paymentBrand}}" />
+  	 	//For Market Place
+  	 	<input type="hidden" name="MP_Memberid[]" value="{{MP_Memberid_1}}" />
+  	 	<input type="hidden" name="MP_Amount[]" value="{{MP_Amount_1}}" />
+  	 	<input type="hidden" name="MP_Orderid[]" value="{{MP_Orderid_1}}" />
+  	 	<input type="hidden" name="MP_Order_Description[]" value="{{MP_Order_Description_1}}" />
+  	 	<input type="hidden" name="MP_Memberid[]" value="{{MP_Memberid_2}}" />
+  	 	<input type="hidden" name="MP_Amount[]" value="{{MP_Amount_2}}" />
+  	 	<input type="hidden" name="MP_Orderid[]" value="{{MP_Orderid_2}}" />
+  	 	<input type="hidden" name="MP_Order_Description[]" value="{{MP_Order_Description_2}}" />
+  	 	<input type="hidden" name="MP_Memberid[]" value="{{MP_Memberid_3}}" />
+  	 	<input type="hidden" name="MP_Amount[]" value="{{MP_Amount_3}}" />
+  	 	<input type="hidden" name="MP_Orderid[]" value="{{MP_Orderid_3}}" />
+  	 	<input type="hidden" name="MP_Order_Description[]" value="{{MP_Order_Description_3}}" />
+  	</fieldset>
+  </form>
+  ```
+
+  ```php title="php"
+  $memberId="11344";
+  $checksum="85b7005f7956548a50520923a2d62b";
+  $totype="docspartner";
+  $merchantTransactionId="Transaction01";
+  $amount="1.00";
+  $TMPL_AMOUNT="1.00";
+  $orderDescription="Test Transaction";
+  $merchantRedirectUrl="https://www.merchantRedirectUrl.com";
+  $notificationUrl="https://www.merchantNotificationUrl.com";
+  $country="UK";
+  $city="Aston";
+  $state="NA";
+  $postcode="CH5 3LJ";
+  $street="19 Scrimshire Lane";
+  $telnocc="+44";
+  $phone="07730432996";
+  $email="john.d@domain.com";
+  $ip="192.168.0.1";
+  $currency="EUR";
+  $TMPL_CURRENCY="EUR";
+  $terminalid="1106";
+  $reservedField1="";
+  $paymentMode="CC";
+  $paymentBrand="VISA";
+  //For Market Place
+  $MP_Memberid_1="10958";
+  $MP_Amount_1="0.03";
+  $MP_Orderid_1="Transaction01-1";
+  $MP_Order_Description_1="Test Transaction";
+  $MP_Memberid_2="10961";
+  $MP_Amount_2="0.03";
+  $MP_Orderid_2="Transaction01-2";
+  $MP_Order_Description_2="Test Transaction";
+  $MP_Memberid_3="10962";
+  $MP_Amount_3="0.04";
+  $MP_Orderid_3="Transaction01-3";
+  $MP_Order_Description_3="Test Transaction";
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
+  	<input type="hidden"  name="memberId"  value="<?php echo  $memberId;?>" />
+  	<input type="hidden"  name="checksum"  value="<?php echo  $checksum;?>" />
+  	<input type="hidden"  name="totype"  value="<?php echo  $totype;?>" />
+  	<input type="hidden"  name="merchantTransactionId"  value="<?php echo  $merchantTransactionId;?>" />
+  	<input type="hidden"  name="amount"  value="<?php echo  $amount;?>" />
+  	<input type="hidden"  name="TMPL_AMOUNT"  value="<?php echo  $TMPL_AMOUNT;?>" />
+  	<input type="hidden"  name="orderDescription"  value="<?php echo  $orderDescription;?>" />
+  	<input type="hidden"  name="merchantRedirectUrl"  value="<?php echo  $merchantRedirectUrl;?>" />
+  	<input type="hidden"  name="notificationUrl"  value="<?php echo  $notificationUrl;?>" />
+  	<input type="hidden"  name="country"  value="<?php echo  $country;?>" />
+  	<input type="hidden"  name="city"  value="<?php echo  $city;?>" />
+  	<input type="hidden"  name="state"  value="<?php echo  $state;?>" />
+  	<input type="hidden"  name="postcode"  value="<?php echo  $postcode;?>" />
+  	<input type="hidden"  name="street"  value="<?php echo  $street;?>" />
+  	<input type="hidden"  name="telnocc"  value="<?php echo  $telnocc;?>" />
+  	<input type="hidden"  name="phone"  value="<?php echo  $phone;?>" />
+  	<input type="hidden"  name="email"  value="<?php echo  $email;?>" />
+  	<input type="hidden"  name="ip"  value="<?php echo  $ip;?>" />
+  	<input type="hidden"  name="currency"  value="<?php echo  $currency;?>" />
+  	<input type="hidden"  name="TMPL_CURRENCY"  value="<?php echo  $TMPL_CURRENCY;?>" />
+  	<input type="hidden"  name="terminalid"  value="<?php echo  $terminalid;?>" />
+  	<input type="hidden"  name="reservedField1"  value="<?php echo  $reservedField1;?>" />
+  	<input type="hidden"  name="paymentMode"  value="<?php echo  $paymentMode;?>" />
+  	<input type="hidden"  name="paymentBrand"  value="<?php echo  $paymentBrand;?>" />
+  	//For Market Place
+  	<input type="hidden"  name="MP_Memberid[]"  value="<?php echo  $MP_Memberid_1;?>"/>
+  	<input type="hidden"  name="MP_Amount[]"  value="<?php echo  $MP_Amount_1;?>"/>
+  	<input type="hidden"  name="MP_Orderid[]"  value="<?php echo  $MP_Orderid_1;?>"/>
+  	<input type="hidden"  name="MP_Order_Description[]"  value="<?php echo  $MP_Order_Description_1;?>"/>
+  	<input type="hidden"  name="MP_Memberid[]"  value="<?php echo  $MP_Memberid_2;?>"/>
+  	<input type="hidden"  name="MP_Amount[]"  value="<?php echo  $MP_Amount_2;?>"/>
+  	<input type="hidden"  name="MP_Orderid[]"  value="<?php echo  $MP_Orderid_2;?>"/>
+  	<input type="hidden"  name="MP_Order_Description[]"  value="<?php echo  $MP_Order_Description_2;?>"/>
+  	<input type="hidden"  name="MP_Memberid[]"  value="<?php echo  $MP_Memberid_3;?>"/>
+  	<input type="hidden"  name="MP_Amount[]"  value="<?php echo  $MP_Amount_3;?>"/>
+  	<input type="hidden"  name="MP_Orderid[]"  value="<?php echo  $MP_Orderid_3;?>"/>
+  	<input type="hidden"  name="MP_Order_Description[]"  value="<?php echo  $MP_Order_Description_3;?>"/>
+  </form>
+  ```
+
+  ```python title="python"
+  memberId="11344"
+  checksum="85b7005f7956548a50520923a2d62b"
+  totype="docspartner"
+  merchantTransactionId="Transaction01"
+  amount="1.00"
+  TMPL_AMOUNT="1.00"
+  orderDescription="Test Transaction"
+  merchantRedirectUrl="https://www.merchantRedirectUrl.com"
+  notificationUrl="https://www.merchantNotificationUrl.com"
+  country="UK"
+  city="Aston"
+  state="NA"
+  postcode="CH5 3LJ"
+  street="19 Scrimshire Lane"
+  telnocc="+44"
+  phone="07730432996"
+  email="john.d@domain.com"
+  ip="192.168.0.1"
+  currency="EUR"
+  TMPL_CURRENCY="EUR"
+  terminalid="1106"
+  reservedField1=""
+  paymentMode="CC"
+  paymentBrand="VISA"
+  //For Market Place
+  MP_Memberid_1="10958"
+  MP_Amount_1="0.03"
+  MP_Orderid_1="Transaction01-1"
+  MP_Order_Description_1="Test Transaction"
+  MP_Memberid_2="10961"
+  MP_Amount_2="0.03"
+  MP_Orderid_2="Transaction01-2"
+  MP_Order_Description_2="Test Transaction"
+  MP_Memberid_3="10962"
+  MP_Amount_3="0.04"
+  MP_Orderid_3="Transaction01-3"
+  MP_Order_Description_3="Test Transaction"
+
+  <form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
+  	 <input type = "hidden" name = memberId value = %memberId />
+  	 <input type = "hidden" name = checksum value = %checksum />
+  	 <input type = "hidden" name = totype value = %totype />
+  	 <input type = "hidden" name = merchantTransactionId value = %merchantTransactionId />
+  	 <input type = "hidden" name = amount value = %amount />
+  	 <input type = "hidden" name = TMPL_AMOUNT value = %TMPL_AMOUNT />
+  	 <input type = "hidden" name = orderDescription value = %orderDescription />
+  	 <input type = "hidden" name = merchantRedirectUrl value = %merchantRedirectUrl />
+  	 <input type = "hidden" name = notificationUrl value = %notificationUrl />
+  	 <input type = "hidden" name = country value = %country />
+  	 <input type = "hidden" name = city value = %city />
+  	 <input type = "hidden" name = state value = %state />
+  	 <input type = "hidden" name = postcode value = %postcode />
+  	 <input type = "hidden" name = street value = %street />
+  	 <input type = "hidden" name = telnocc value = %telnocc />
+  	 <input type = "hidden" name = phone value = %phone />
+  	 <input type = "hidden" name = email value = %email />
+  	 <input type = "hidden" name = ip value = %ip />
+  	 <input type = "hidden" name = currency value = %currency />
+  	 <input type = "hidden" name = TMPL_CURRENCY value = %TMPL_CURRENCY />
+  	 <input type = "hidden" name = terminalid value = %terminalid />
+  	 <input type = "hidden" name = reservedField1 value = %reservedField1 />
+  	 <input type = "hidden" name = paymentMode value = %paymentMode />
+  	 <input type = "hidden" name = paymentBrand value = %paymentBrand />
+  	 //For Market Place
+  	 <input type="hidden"  name=MP_Memberid[]  value=%MP_Memberid_1/>
+  	 <input type="hidden"  name=MP_Amount[]  value=%MP_Amount_1/>
+  	 <input type="hidden"  name=MP_Orderid[]  value=%MP_Orderid_1/>
+  	 <input type="hidden"  name=MP_Order_Description[]  value=%MP_Order_Description_1/>
+  	 <input type="hidden"  name=MP_Memberid[]  value=%MP_Memberid_2/>
+  	 <input type="hidden"  name=MP_Amount[]  value=%MP_Amount_2/>
+  	 <input type="hidden"  name=MP_Orderid[]  value=%MP_Orderid_2/>
+  	 <input type="hidden"  name=MP_Order_Description[]  value=%MP_Order_Description_2/>
+  	 <input type="hidden"  name=MP_Memberid[]  value=%MP_Memberid_3/>
+  	 <input type="hidden"  name=MP_Amount[]  value=%MP_Amount_3/>
+  	 <input type="hidden"  name=MP_Orderid[]  value=%MP_Orderid_3/>
+  	 <input type="hidden"  name=MP_Order_Description[]  value=%MP_Order_Description_3/>
+  </form>
+  ```
+</CodeGroup>
+
+---
+
+The account holder will be redirected to TRANSACTWORLD hosted page, where the account holder can fill the card/account details. <br /> Once the payment has been processed, the customer will be redirected to your `merchantRedirectUrl` along with a POST parameters.
+
+---
+
+### Sample Response
+
+```jsp title="jsp"
+String trackingid= request.getParameter("trackingid");
+String paymentId= request.getParameter("paymentId");
+String token= request.getParameter("token");
+String registrationId= request.getParameter("registrationId");
+String desc= request.getParameter("desc");
+String merchantTransactionId= request.getParameter("merchantTransactionId");
+String paymentBrand= request.getParameter("paymentBrand");
+String paymentMode= request.getParameter("paymentMode");
+String amount= request.getParameter("amount");
+String currency= request.getParameter("currency");
+String status= request.getParameter("status");
+String splitTransaction= request.getParameter("splitTransaction");
+String checksum= request.getParameter("checksum");
+String descriptor= request.getParameter("descriptor");
+String mandateid= request.getParameter("mandateid");
+String tmpl_currency= request.getParameter("tmpl_currency");
+String tmpl_amount= request.getParameter("tmpl_amount");
+String resultCode= request.getParameter("resultCode");
+String resultDescription= request.getParameter("resultDescription");
+String cardBin= request.getParameter("cardBin");
+String cardLast4Digits= request.getParameter("cardLast4Digits");
+String custEmail= request.getParameter("custEmail");
+String custBankId= request.getParameter("custBankId");
+String custMerchantId= request.getParameter("custMerchantId");
+String firstName= request.getParameter("firstName");
+String lastName= request.getParameter("lastName");
+String eci= request.getParameter("eci");
+String timestamp= request.getParameter("timestamp");
+String[] MP_Trackingid= request.getParameterValues("MP_Trackingid[]");
+String[] MP_Orderid= request.getParameterValues("MP_Orderid[]");
+String[] MP_Amount= request.getParameterValues("MP_Amount[]");
+```
+
+Along with the response parameters, you will receive the Master\_Trackingid (trackingid), and child\_Trackingid for each vendor
+
+---
+
+5\. Standard Notification/Callback
+
+After the transaction has reached a conclusive status, "Transactworld" will send a notification on the MerchantNotificationURL. Here, Master\_Trackingid (paymentId), transaction status, and marketPlaceDetails are returned in the notification. <br /> marketPlaceDetails is an array of below information:
+
+1. child\_Trackingid,
+2. amount against the child transaction, and
+3. orderid against the child transaction.
+
+---
+
+### Sample Notification
+
+```
+{
+   "paymentId":"6579092",
+   "status":"capturesuccess",
+   "paymentBrand":"VISA",
+   "paymentMode":"CC",
+   "firstName":"s",
+   "lastName":"p",
+   "amount":"11.00",
+   "currency":"USD",
+   "descriptor":"Transactworld Test",
+   "result":{
+      "code":"00001",
+      "description":"Transaction succeeded"
+   },
+   "card":{
+      "bin":"411111",
+      "lastFourDigits":"1111",
+      "last4Digits":"1111",
+      "expiryMonth":"12",
+      "expiryYear":"2030"
+   },
+   "customer":{
+      "email":"john.doe@test.com",
+      "id":"12596"
+   },
+   "timestamp":"2021-01-18 13:34:13",
+   "merchantTransactionId":"Test172",
+   "remark":"Transaction authorised.",
+   "transactionStatus":"Y",
+   "tmpl_amount":"11.00",
+   "tmpl_currency":"USD",
+   "eci":"",
+   "checksum":"253d493476364a95558ed4df8f875b71",
+   "marketPlaceDetails":[
+      {
+         "trackingid":"6579093",
+         "amount":"1.00",
+         "orderid":"Order-12256-172"
+      },
+      {
+         "trackingid":"6579094",
+         "amount":"10.00",
+         "orderid":"Order-12258-172"
+      }
+   ]
+}
+```
+
+Checksum in the Notification can be calculated with the following combination. <br /> &lt;paymentId> | &lt;merchantTransactionId> | &lt;amount> | &lt;transactionStatus> | &lt;secret key for Master Merchant>
+
+Example : 6579092|Test172|11.00|Y| &lt;merchant secret key>
+
+---
+
+6\. Refund
+
+For a transaction that has been successfully paid, the customer can request the merchant/vendors for refunding as long as the refunding period is still valid. <br /> In order to refund your transaction, POST your request to endpoint: `/transactionServices/REST/v1/payments/Master_Trackingid` and pass the trackingids and refund amount for each vendor.
+
+---
+
+### Sample Request
+
+```
+{
+   "authentication":{
+      "memberId":"12251",
+      "checksum":"96b0ebc2ea14e1e01f062eb04b968fb8"
+   },
+   "amount":"0.02",
+   "paymentType":"RF",
+   "marketplace":[
+    {
+        "trackingid":"100222",
+        "amount":"0.01"
+    },
+    {
+        "trackingid":"100223",
+        "amount":"0.01"
+    }
+    ]
+}
+```
+
+---
+
+### Sample Response
+
+```
+{
+    "paymentId": "100221",
+    "result": {
+        "code": "00005",
+        "description": "Transaction refunded successfully"
+    },
+    "timestamp": "2019-05-07 15:16:06"
+}
+```
+
+---
+
+## Hashing Rule for Refund
+
+TRANSACTWORLD is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server. 
+
+Below is the description of fields used for generating checksum:
+
+- **memberId** \- Merchant ID as shared by TRANSACTWORLD
+- **secureKey** \- Secure Key that can be generated through TRANSACTWORLD's dashboard
+- **paymentId** \- TrackingId of the successfull transaction to be refunded
+- **amount** \- Amount of transaction
+
+How to generate Checksum?
+
+Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:<br />&lt;memberId>|&lt;secureKey>|&lt;paymentId>|&lt;amount>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|31387|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|31387|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```javascript title="node.js"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|31387|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```php title="php"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|31387|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```python title="python2.7"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|31387|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```python title="python3"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|31387|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```ruby title="ruby"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|31387|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+</CodeGroup>
+
+---
+
+GLOSSARY
+
+|  |  |
+| --- | --- |
+|  MARKETPLACE |  Online platform where products and services are exchanged by third parties. Transactions are processed by the platform. (You) |
+| MERCHANT  | User with multiple vendors selling products under merchant's name. |
+| VENDOR  | User selling a product or a service. |
+| CUSTOMER  | User buying a product or a service. |
+| REFUND  | Reimbursement to a user. |
+| MASTER TRACKING ID  | Tracking id received in the response of the purchase transaction for master merchant.  |
