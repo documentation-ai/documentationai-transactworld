@@ -1,0 +1,518 @@
+---
+title: Generate Invoice
+---
+
+A merchant can perform following Invoice operations using our REST API.
+
+- [Generate](#generate) an invoice
+
+Merchant can generate an invoice for the customer. Customer will be informed regarding the generated invoice for his order through email. Customer can pay his order using the link provided on the email.
+
+---
+
+<a id="capture"></a><a id="generate"></a>
+
+## How to Generate Invoice?
+
+Invoice generation request has to be sent to our REST endpoint i.e. `invoiceServices/REST/v1/generate` using POST method.
+
+In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+
+To generate invoice merchant first needs to generate authentication token and set it in header. To generate auth token please refer [Auth token API](/invoice-api/auth-api).
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/invoiceServices/REST/v1/generate \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11344" \
+  	-d "authentication.checksum=3d6008949ea8c37de15e1408ae244bf2" \
+  	-d "customer.customerId=12345" \
+  	-d "debtReferenceNo=123" \
+  	-d "universityName=Oxford university" \
+  	-d "customer.email=john.doe@abc.com" \
+  	-d "customer.givenName=John" \
+  	-d "telnocc=91" \
+  	-d "customer.mobile=532-2878" \
+  	-d "amount=50.00" \
+  	-d "merchantInvoiceId=Invoice01" \
+  	-d "merchantRedirectUrl=www.merchantRedirectUrl.com" \
+  	-d "currency=GBP" \
+  	-d "product.productDescription=shirt" \
+  	-d "product.productAmount=50.00" \
+  	-d "product.quantity=5" \
+  	-d "product.productTotal=250.00" \
+  	-d "invoiceExpirationPeriod=10" \
+  	-d "merchantOrderDescription=Invoice for Goods and Services" \
+  	-d "transactionType=PA"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11344" +
+      "&authentication.checksum=3d6008949ea8c37de15e1408ae244bf2" +
+      "&customer.customerId=12345" +
+      "&debtReferenceNo=123" +
+      "&universityName=Oxford university" +
+      "&customer.email=john.doe@abc.com" +
+      "&customer.givenName=John" +
+      "&telnocc=91" +
+      "&customer.mobile=532-2878" +
+      "&amount=50.00" +
+      "&merchantInvoiceId=Invoice01" +
+      "&merchantRedirectUrl=www.merchantRedirectUrl.com" +
+      "&currency=GBP" +
+      "&product.productDescription=shirt" +
+      "&product.productAmount=50.00" +
+      "&product.quantity=5" +
+      "&product.productTotal=250.00" +
+      "&invoiceExpirationPeriod=10" +
+      "&merchantOrderDescription=Invoice for Goods and Services" +
+      "&transactionType=PA"
+    def url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/generate".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/invoiceServices/REST/v1/generate");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11344"
+  		+ "&authentication.checksum=3d6008949ea8c37de15e1408ae244bf2"
+  		+ "&customer.customerId=12345"
+  		+ "&debtReferenceNo=123"
+  		+ "&universityName=Oxford university"
+  		+ "&customer.email=john.doe@abc.com"
+  		+ "&customer.givenName=John"
+  		+ "&telnocc=91"
+  		+ "&customer.mobile=532-2878"
+  		+ "&amount=50.00"
+  		+ "&merchantInvoiceId=Invoice01"
+  		+ "&merchantRedirectUrl=www.merchantRedirectUrl.com"
+  		+ "&currency=GBP"
+  		+ "&product.productDescription=shirt"
+  		+ "&product.productAmount=50.00"
+  		+ "&product.quantity=5"
+  		+ "&product.productTotal=250.00"
+  		+ "&invoiceExpirationPeriod=10"
+  		+ "&merchantOrderDescription=Invoice for Goods and Services"
+  		+ "&transactionType=PA";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/invoiceServices/REST/v1/generate';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : '3d6008949ea8c37de15e1408ae244bf2',
+  		'customer.customerId' : '12345',
+  		'debtReferenceNo' : '123',
+  		'universityName' : 'Oxford university',
+  		'customer.email' : 'john.doe@abc.com',
+  		'customer.givenName' : 'John',
+  		'telnocc' : '91',
+  		'customer.mobile' : '532-2878',
+  		'amount' : '50.00',
+  		'merchantInvoiceId' : 'Invoice01',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'currency' : 'GBP',
+  		'product.productDescription' : 'shirt',
+  		'product.productAmount' : '50.00',
+  		'product.quantity' : '5',
+  		'product.productTotal' : '250.00',
+  		'invoiceExpirationPeriod' : '10',
+  		'merchantOrderDescription' : 'Invoice for Goods and Services',
+  		'transactionType' : 'PA'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/generate";
+  	$data = "authentication.memberId=11344" .
+  		"&authentication.checksum=3d6008949ea8c37de15e1408ae244bf2" .
+  		"&customer.customerId=12345" .
+  		"&debtReferenceNo=123" .
+  		"&universityName=Oxford university" .
+  		"&customer.email=john.doe@abc.com" .
+  		"&customer.givenName=John" .
+  		"&telnocc=91" .
+  		"&customer.mobile=532-2878" .
+  		"&amount=50.00" .
+  		"&merchantInvoiceId=Invoice01" .
+  		"&merchantRedirectUrl=www.merchantRedirectUrl.com" .
+  		"&currency=GBP" .
+  		"&product.productDescription=shirt" .
+  		"&product.productAmount=50.00" .
+  		"&product.quantity=5" .
+  		"&product.productTotal=250.00" .
+  		"&invoiceExpirationPeriod=10" .
+  		"&merchantOrderDescription=Invoice for Goods and Services" .
+  		"&transactionType=PA";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/generate"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : '3d6008949ea8c37de15e1408ae244bf2',
+  		'customer.customerId' : '12345',
+  		'debtReferenceNo' : '123',
+  		'universityName' : 'Oxford university',
+  		'customer.email' : 'john.doe@abc.com',
+  		'customer.givenName' : 'John',
+  		'telnocc' : '91',
+  		'customer.mobile' : '532-2878',
+  		'amount' : '50.00',
+  		'merchantInvoiceId' : 'Invoice01',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'currency' : 'GBP',
+  		'product.productDescription' : 'shirt',
+  		'product.productAmount' : '50.00',
+  		'product.quantity' : '5',
+  		'product.productTotal' : '250.00',
+  		'invoiceExpirationPeriod' : '10',
+  		'merchantOrderDescription' : 'Invoice for Goods and Services',
+  		'transactionType' : 'PA'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/generate"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : '3d6008949ea8c37de15e1408ae244bf2',
+  		'customer.customerId' : '12345',
+  		'debtReferenceNo' : '123',
+  		'universityName' : 'Oxford university',
+  		'customer.email' : 'john.doe@abc.com',
+  		'customer.givenName' : 'John',
+  		'telnocc' : '91',
+  		'customer.mobile' : '532-2878',
+  		'amount' : '50.00',
+  		'merchantInvoiceId' : 'Invoice01',
+  		'merchantRedirectUrl' : 'www.merchantRedirectUrl.com',
+  		'currency' : 'GBP',
+  		'product.productDescription' : 'shirt',
+  		'product.productAmount' : '50.00',
+  		'product.quantity' : '5',
+  		'product.productTotal' : '250.00',
+  		'invoiceExpirationPeriod' : '10',
+  		'merchantOrderDescription' : 'Invoice for Goods and Services',
+  		'transactionType' : 'PA'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/invoiceServices/REST/v1/generate')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11344',
+  		'authentication.checksum' => '3d6008949ea8c37de15e1408ae244bf2',
+  		'customer.customerId' => '12345',
+  		'debtReferenceNo' => '123',
+  		'universityName' => 'Oxford university',
+  		'customer.email' => 'john.doe@abc.com',
+  		'customer.givenName' => 'John',
+  		'telnocc' => '91',
+  		'customer.mobile' => '532-2878',
+  		'amount' => '50.00',
+  		'merchantInvoiceId' => 'Invoice01',
+  		'merchantRedirectUrl' => 'www.merchantRedirectUrl.com',
+  		'currency' => 'GBP',
+  		'product.productDescription' => 'shirt',
+  		'product.productAmount' => '50.00',
+  		'product.quantity' => '5',
+  		'product.productTotal' => '250.00',
+  		'invoiceExpirationPeriod' => '10',
+  		'merchantOrderDescription' => 'Invoice for Goods and Services',
+  		'transactionType' => 'PA'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "memberId": "11344",
+      "checksum": "3d6008949ea8c37de15e1408ae244bf2"
+    },
+    "customer": {
+      "customerId": "12345",
+      "email": "john.doe@abc.com",
+      "givenName": "John",
+      "mobile": "532-2878"
+    },
+    "debtReferenceNo": "123",
+    "universityName": "Oxford university",
+    "telnocc": "91",
+    "amount": "50.00",
+    "merchantInvoiceId": "Invoice01",
+    "merchantRedirectUrl": "www.merchantRedirectUrl.com",
+    "currency": "GBP",
+    "product": {
+      "productDescription": "shirt",
+      "productAmount": "50.00",
+      "quantity": "5",
+      "productTotal": "250.00"
+    },
+    "invoiceExpirationPeriod": "10",
+    "merchantOrderDescription": "Invoice for Goods and Services",
+    "transactionType": "PA"
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "memberId": "11344",
+   "statusInvoiceResult": {
+    "code": "00010",
+    "description": "Invoice generated successfully"
+   },
+   "invoiceDetails": {
+    "amount": "250.00",
+    "currency": "GBP",
+    "expirationPeriod": "10",
+    "createdDate": "2017-02-08",
+    "createdTime": " 16:15:46.",
+    "merchantInvoiceId": "Invoice01",
+    "customerEmail": "john.doe@abc.com",
+    "merchantOrderDescription": "Invoice for Goods and Services",
+    "systemInvoiceId": "1746",
+    "transactionUrl": "https://sandbox.transactworld.com/transaction/PayInvoice?inv=2625&ct=wgdeHvcvppnoyjoH"
+   }
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<memberId>11344</memberId>	
+  	<statusInvoiceResult>	
+  		<code>00010</code>	
+  		<description>Invoice generated successfully</description>	
+  	</statusInvoiceResult>
+  	<invoiceDetails>	
+  		<amount>250.00</amount>	
+  		<currency>GBP</currency>	
+  		<expirationPeriod>10</expirationPeriod>	
+  		<createdDate>2017-02-08</createdDate>	
+  		<createdTime> 16:15:46.</createdTime>	
+  		<merchantInvoiceId>Invoice01</merchantInvoiceId>	
+  		<customerEmail>john.doe@abc.com</customerEmail>	
+  		<merchantOrderDescription>Invoice for Goods and Services</merchantOrderDescription>	
+  		<systemInvoiceId>1746</systemInvoiceId>	
+  		<transactionUrl>https://sandbox.transactworld.com/transaction/PayInvoice?inv=2625&ct=wgdeHvcvppnoyjoH</transactionUrl>	
+  	</invoiceDetails>
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+Below is the description of fields use for generating checksum.
+
+- memberId &lt;Merchant ID as shared by Transactworld >
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- merchantInvoiceId &lt;Unique invoice ID provided by merchant>
+- amount &lt;Amount of transaction>
+- merchantRedirectUrl &lt;Redirect URL which is given by merchant in request>
+
+How to generate Checksum ?
+
+Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:
+
+Generate Invoice: <br />&lt;memberId>|&lt;memberSecureKey>|&lt;merchantInvoiceId>|&lt;amount>|&lt;merchantRedirectUrl>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|invoice01|250.00|www.merchantRedirectUrl.com";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|secureKey|invoice01|250.00|www.merchantRedirectUrl.com";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|secureKey|invoice01|250.00|www.merchantRedirectUrl.com";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|secureKey|invoice01|250.00|www.merchantRedirectUrl.com";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|secureKey|invoice01|250.00|www.merchantRedirectUrl.com";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|secureKey|invoice01|250.00|www.merchantRedirectUrl.com";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|secureKey|invoice01|250.00|www.merchantRedirectUrl.com";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---

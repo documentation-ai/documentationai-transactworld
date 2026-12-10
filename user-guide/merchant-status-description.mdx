@@ -1,0 +1,36 @@
+---
+title: Status Description
+---
+
+Status description is the information about each transaction status. Various statuses and their status description are listed below.
+
+---
+
+| Status | Status Description | Intermediate or Final |
+| --- | --- | --- |
+|  3D Authstarted | 3DAuthentication Started (PENDING). |  Intermediate  |
+|  Auth Started | Auth Started are pending transactions. <br /> Transaction is placed in auth started status when preauth/sale request has been sent and response from bank is awaited. |  Intermediate  |
+|  Auth Failed | Transaction gets declined by the bank. |  Final  |
+|  Authorisation Cancelled | Transaction is placed in auth cancelled status when successful preauth transaction is cancelled by merchant. |  Final  |
+|  Auth Successful | Transaction is placed in auth succesful status when preauth transaction is marked as successful. | Final  |
+|  Begun Processing | Transaction is initiated using standard checkout and data is awaited. <br /> From the customer for further processing. |  Intermediate  |
+|  Cancelled Transactions | When the order is cancelled by the customer then the transaction is placed in cancelled state. |  Final  |
+|  Cancel Initiated | Cancel authorization request is sent by the merchant. |  Intermediate  |
+|  Capture Failed | Capture operation is failed. |  Final  |
+|  Capture Started | Capture operation started. |  Intermediate  |
+|  Capture Successful | Capture operation is successful. |  Final  |
+|  Chargeback | Transaction is marked as chargeback transaction. |  Final  |
+|  Failed | Transaction is failed. |  Final  |
+|  Reversal Request Sent | Refund request is sent to bank and response is awaited. |  Intermediate  |
+|  Partially Reversed | Partial Amount of transaction is refunded. |  Final  |
+|  Payout Cancel Failed | Cancel operation for payout is failed. |  Final  |
+|  Payout Cancel Started | Payout cancel request is initiated and response is awaited. |  Intermediate  |
+|  Payout Cancel Successful | Cancel operation for payout is successful. |  Final  |
+|  Payout Failed | Payout operation is failed. | Final  |
+|  Payout Started | Payout operation is started and response is awaited. |  Intermediate  |
+| Payout Successful | Payout operation is successful. |  Final  |
+| Reversed | Transaction is refunded successfully. |  Final  |
+| Settled | Transaction has been Settled. |  Final  |
+| POD (Proof Of Delivery) | POD has been submited to bank prior to capture. |  Intermediate  |
+
+---
