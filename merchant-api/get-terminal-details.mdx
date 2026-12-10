@@ -1,0 +1,400 @@
+---
+title: Get Terminal Details
+---
+
+---
+
+<a id="merchantSampleRequest"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "paymentBrand=" \
+  	-d "paymentMode=" \
+  	-d "authentication.memberId=11388"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "paymentBrand=" +
+      "&paymentMode=" +
+      "&authentication.memberId=11388"
+    def url = "https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "paymentBrand="
+  		+ "&paymentMode="
+  		+ "&authentication.memberId=11388";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/merchantServices/api/v1/getMemberAllTerminalFlags';
+  	var data = querystring.stringify( {
+  		'paymentBrand' : '',
+  		'paymentMode' : '',
+  		'authentication.memberId' : '11388'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags";
+  	$data = "paymentBrand=" .
+  		"&paymentMode=" .
+  		"&authentication.memberId=11388";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags"
+  	data = {
+  		'paymentBrand' : '',
+  		'paymentMode' : '',
+  		'authentication.memberId' : '11388'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags"
+  	data = {
+  		'paymentBrand' : '',
+  		'paymentMode' : '',
+  		'authentication.memberId' : '11388'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'paymentBrand' => '',
+  		'paymentMode' => '',
+  		'authentication.memberId' => '11388'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "paymentBrand": "",
+    "paymentMode": "",
+    "authentication": {
+      "memberId": "11388"
+    }
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "result": {
+    "code": "00026",
+    "description": "Your record found successfully",
+    "memberTerminalList": [
+     {
+      "accountStatus": "TEST",
+      "addressDetails": "N",
+      "addressValidation": "N",
+      "amountLimitCheckTerminalLevel": "N",
+      "autoRedirectRequest": "N",
+      "cardAmountLimitCheck": "N",
+      "cardDetailRequired": "Y",
+      "cardLimitCheck": "N",
+      "cardTypeId": "VISA",
+      "conversionRate": "0.0",
+      "currency": "EUR",
+      "daily_amount_limit_check": "N",
+      "displayName": "Paynetics EUR",
+      "isActive": "Y",
+      "isCardEncryptionEnable": "N",
+      "isCardWhitelisted": "N",
+      "isEmailWhitelisted": "N",
+      "isEmi_support": "Y",
+      "isManualRecurring": "Y",
+      "isPSTTerminal": "N",
+      "isRecurring": "N",
+      "isRestrictedTicketActive": "N",
+      "isTest": "Y",
+      "isTokenizationActive": "Y",
+      "isbin_routing": "N",
+      "max_transaction_amount": "1000.0",
+      "memberId": "11388",
+      "min_transaction_amount": "1.0",
+      "monthly_amount_limit_check": "N",
+      "paymodeId": "CC",
+      "payoutActivation": "Y",
+      "payout_priority": "1",
+      "priority": "1",
+      "riskRuleActivation": "N",
+      "settlementCurrency": "USD",
+      "terminalId": "1167",
+      "weekly_amount_limit_check": "N"
+     },
+     {
+      "accountStatus": "TEST",
+      "addressDetails": "N",
+      "addressValidation": "N",
+      "amountLimitCheckTerminalLevel": "N",
+      "autoRedirectRequest": "N",
+      "cardAmountLimitCheck": "N",
+      "cardDetailRequired": "Y",
+      "cardLimitCheck": "N",
+      "cardTypeId": "MC",
+      "conversionRate": "0.0",
+      "currency": "EUR",
+      "daily_amount_limit_check": "N",
+      "displayName": "Paynetics EUR",
+      "isActive": "Y",
+      "isCardEncryptionEnable": "N",
+      "isCardWhitelisted": "N",
+      "isEmailWhitelisted": "N",
+      "isEmi_support": "N",
+      "isManualRecurring": "N",
+      "isPSTTerminal": "N",
+      "isRecurring": "N",
+      "isRestrictedTicketActive": "N",
+      "isTest": "Y",
+      "isTokenizationActive": "N",
+      "isbin_routing": "N",
+      "max_transaction_amount": "1000.0",
+      "memberId": "11388",
+      "min_transaction_amount": "1.0",
+      "monthly_amount_limit_check": "N",
+      "paymodeId": "CC",
+      "payoutActivation": "Y",
+      "payout_priority": "1",
+      "priority": "1",
+      "riskRuleActivation": "N",
+      "settlementCurrency": "USD",
+      "terminalId": "1168",
+      "weekly_amount_limit_check": "N"
+     }
+    ]
+   },
+   "timestamp": "2023-01-20 12:49:04"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<result>	
+  		<code>00026</code>	
+  		<description>Your record found successfully</description>	
+  					<memberTerminalList>	
+  				<accountStatus>TEST</accountStatus>	
+  				<addressDetails>N</addressDetails>	
+  				<addressValidation>N</addressValidation>	
+  				<amountLimitCheckTerminalLevel>N</amountLimitCheckTerminalLevel>	
+  				<autoRedirectRequest>N</autoRedirectRequest>	
+  				<cardAmountLimitCheck>N</cardAmountLimitCheck>	
+  				<cardDetailRequired>Y</cardDetailRequired>	
+  				<cardLimitCheck>N</cardLimitCheck>	
+  				<cardTypeId>VISA</cardTypeId>	
+  				<conversionRate>0.0</conversionRate>	
+  				<currency>EUR</currency>	
+  				<daily_amount_limit_check>N</daily_amount_limit_check>	
+  				<displayName>Paynetics EUR</displayName>	
+  				<isActive>Y</isActive>	
+  				<isCardEncryptionEnable>N</isCardEncryptionEnable>	
+  				<isCardWhitelisted>N</isCardWhitelisted>	
+  				<isEmailWhitelisted>N</isEmailWhitelisted>	
+  				<isEmi_support>Y</isEmi_support>	
+  				<isManualRecurring>Y</isManualRecurring>	
+  				<isPSTTerminal>N</isPSTTerminal>	
+  				<isRecurring>N</isRecurring>	
+  				<isRestrictedTicketActive>N</isRestrictedTicketActive>	
+  				<isTest>Y</isTest>	
+  				<isTokenizationActive>Y</isTokenizationActive>	
+  				<isbin_routing>N</isbin_routing>	
+  				<max_transaction_amount>1000.0</max_transaction_amount>	
+  				<memberId>11388</memberId>	
+  				<min_transaction_amount>1.0</min_transaction_amount>	
+  				<monthly_amount_limit_check>N</monthly_amount_limit_check>	
+  				<paymodeId>CC</paymodeId>	
+  				<payoutActivation>Y</payoutActivation>	
+  				<payout_priority>1</payout_priority>	
+  				<priority>1</priority>	
+  				<riskRuleActivation>N</riskRuleActivation>	
+  				<settlementCurrency>USD</settlementCurrency>	
+  				<terminalId>1167</terminalId>	
+  				<weekly_amount_limit_check>N</weekly_amount_limit_check>	
+  			</memberTerminalList>
+
+  				<memberTerminalList>	
+  				<accountStatus>TEST</accountStatus>	
+  				<addressDetails>N</addressDetails>	
+  				<addressValidation>N</addressValidation>	
+  				<amountLimitCheckTerminalLevel>N</amountLimitCheckTerminalLevel>	
+  				<autoRedirectRequest>N</autoRedirectRequest>	
+  				<cardAmountLimitCheck>N</cardAmountLimitCheck>	
+  				<cardDetailRequired>Y</cardDetailRequired>	
+  				<cardLimitCheck>N</cardLimitCheck>	
+  				<cardTypeId>MC</cardTypeId>	
+  				<conversionRate>0.0</conversionRate>	
+  				<currency>EUR</currency>	
+  				<daily_amount_limit_check>N</daily_amount_limit_check>	
+  				<displayName>Paynetics EUR</displayName>	
+  				<isActive>Y</isActive>	
+  				<isCardEncryptionEnable>N</isCardEncryptionEnable>	
+  				<isCardWhitelisted>N</isCardWhitelisted>	
+  				<isEmailWhitelisted>N</isEmailWhitelisted>	
+  				<isEmi_support>N</isEmi_support>	
+  				<isManualRecurring>N</isManualRecurring>	
+  				<isPSTTerminal>N</isPSTTerminal>	
+  				<isRecurring>N</isRecurring>	
+  				<isRestrictedTicketActive>N</isRestrictedTicketActive>	
+  				<isTest>Y</isTest>	
+  				<isTokenizationActive>N</isTokenizationActive>	
+  				<isbin_routing>N</isbin_routing>	
+  				<max_transaction_amount>1000.0</max_transaction_amount>	
+  				<memberId>11388</memberId>	
+  				<min_transaction_amount>1.0</min_transaction_amount>	
+  				<monthly_amount_limit_check>N</monthly_amount_limit_check>	
+  				<paymodeId>CC</paymodeId>	
+  				<payoutActivation>Y</payoutActivation>	
+  				<payout_priority>1</payout_priority>	
+  				<priority>1</priority>	
+  				<riskRuleActivation>N</riskRuleActivation>	
+  				<settlementCurrency>USD</settlementCurrency>	
+  				<terminalId>1168</terminalId>	
+  				<weekly_amount_limit_check>N</weekly_amount_limit_check>	
+  			</memberTerminalList>
+
+  	</result>
+  	<timestamp>2023-01-20 12:49:04</timestamp>	
+  </response>
+  ```
+</CodeGroup>
+
+---
