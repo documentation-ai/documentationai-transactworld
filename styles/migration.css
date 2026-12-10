@@ -74,6 +74,7 @@ figure.dai-mig-frame img {
 
 /* The site's look, from plan/site.yaml */
 @media (min-width: 640px) { .dai-article [data-component="Columns"]:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.dai-background-decoration-gradient { opacity: 0.5; }
 .dai-article { overflow-wrap: break-word; }
 .dai-article hr { border-color: transparent !important; }
 .dark img[alt="logo"][src*="transactworldLogo"] { filter: invert(1) hue-rotate(180deg) brightness(1.15); }
