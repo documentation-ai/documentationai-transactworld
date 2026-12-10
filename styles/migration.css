@@ -94,4 +94,7 @@ body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] ul {
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] + [data-component="Columns"] { margin-top: 36px; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a { border-bottom-color: transparent !important; text-decoration: none !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a:hover { border-bottom-color: currentColor !important; }
-body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 16px !important; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 > span[class*="cursor-pointer"] { display: none; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] ul { margin-top: 0; margin-bottom: 0; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li { margin: 0 0 4px; }
