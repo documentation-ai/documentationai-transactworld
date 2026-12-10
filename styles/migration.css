@@ -80,9 +80,13 @@ figure.dai-mig-frame img {
 .dai-article li:empty { display: none; }
 .dai-article [data-component="Image"] + h5 { text-align: center; margin-top: -12px; }
 body:not(:has(.dai-sidebar-column)) .dai-article .dai-breadcrumbs { display: none; }
-body:not(:has(.dai-sidebar-column)) .dai-article { padding-top: 56px; }
+body:not(:has(.dai-sidebar-column)) .dai-article { padding-top: 56px; max-width: 920px; }
+body:not(:has(.dai-sidebar-column)) .dai-article h1.page-title { font-size: 1.75rem !important; line-height: 1.25 !important; }
+body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container { margin-top: 12px; }
+body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p:first-child { max-width: 560px; margin: 0 auto; font-size: 15px; color: rgb(113 113 122); }
+.dark body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p:first-child { color: rgb(161 161 170); }
 body:not(:has(.dai-sidebar-column)) .dai-article h1.page-title, body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p { text-align: center; }
 body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p br { display: none; }
-body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p > a:only-child { display: inline-block; margin-top: 4px; padding: 9px 22px; border-radius: 999px; background: #18181b; color: #fff !important; border: 0 !important; font-weight: 600; }
+body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p > a:only-child { display: inline-block; margin-top: 12px; padding: 9px 22px; border-radius: 999px; background: #18181b; color: #fff !important; border: 0 !important; font-weight: 600; }
 .dark body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p > a:only-child { background: #f4f4f5; color: #18181b !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article h4 { margin-top: 40px; }
