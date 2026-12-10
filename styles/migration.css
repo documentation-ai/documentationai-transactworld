@@ -97,7 +97,6 @@ body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] + [d
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li svg { width: 16px; height: 16px; flex: none; color: rgb(113 113 122); }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a { border-bottom-color: transparent !important; text-decoration: none !important; font-weight: 400 !important; color: #18181b !important; }
 .dark body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a { color: #f4f4f5 !important; }
-body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a:hover { border-bottom-color: currentColor !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 { margin: 0 0 14px !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 > span[class*="cursor-pointer"] { display: none; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] ul { margin-top: 0; margin-bottom: 0; }
@@ -106,6 +105,9 @@ body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] ul {
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li { margin: 0; padding: 10px 14px; display: flex; align-items: center; gap: 8px; border-top: 1px solid rgb(228 228 231); }
 .dark body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li { border-top-color: rgb(39 39 42); }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li:first-child { border-top: 0; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li { position: relative; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li::after { content: ""; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; border-right: 1.5px solid rgb(113 113 122); border-top: 1.5px solid rgb(113 113 122); transform: translateY(-50%) rotate(45deg); opacity: 0; transition: opacity .15s ease; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li:hover::after { opacity: 1; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li:hover { background: rgb(244 244 245); }
 .dark body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li:hover { background: rgb(39 39 42); }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a { font-size: 15px !important; }
