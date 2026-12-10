@@ -90,3 +90,5 @@ body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p br { display
 body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p > a:only-child { display: inline-block; margin-top: 12px; padding: 9px 22px; border-radius: 999px; background: #18181b; color: #fff !important; border: 0 !important; font-weight: 600; }
 .dark body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p > a:only-child { background: #f4f4f5; color: #18181b !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article h4 { margin-top: 40px; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] ul { list-style: none; padding-left: 0; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
