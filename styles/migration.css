@@ -93,6 +93,7 @@ figure.dai-mig-frame img {
 .dark .dai-article [data-component="Card"] { background: #17140f !important; border-color: rgba(236,135,32,.28) !important; }
 .dark .dai-article [data-component="Card"] .dai-card-title { color: #f5f1ea !important; }
 .dai-article li:empty { display: none; }
+.dai-article [data-component="Image"] + h5 { text-align: center; margin-top: -12px; }
 .dai-article [data-component="Card"] li a { color: var(--tw-orange) !important; border-bottom-color: transparent !important; }
 .dai-article [data-component="Card"] li a:hover { border-bottom-color: var(--tw-orange) !important; }
 .dai-article:has([data-component="Card"] li) .dai-breadcrumbs { display: none; }
