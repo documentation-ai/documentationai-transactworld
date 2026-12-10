@@ -97,8 +97,7 @@ body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] + [d
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a { border-bottom-color: transparent !important; text-decoration: none !important; font-weight: 400 !important; color: #18181b !important; }
 .dark body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a { color: #f4f4f5 !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a:hover { border-bottom-color: currentColor !important; }
-body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 { margin: 0 0 14px !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: .04em; text-transform: uppercase; color: rgb(113 113 122) !important; }
-.dark body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 { color: rgb(161 161 170) !important; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 { margin: 0 0 14px !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 > span[class*="cursor-pointer"] { display: none; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] ul { margin-top: 0; margin-bottom: 0; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
