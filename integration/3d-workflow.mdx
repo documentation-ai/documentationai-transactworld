@@ -1,0 +1,2233 @@
+---
+title: 3D Flow
+---
+
+Merchant needs to be PCI compliant in order to perform synchronous payment.
+
+In a 3D workflow the account holder has to verify the payment. Once the account holder verifies the payment he/she is redirected back to the merchantRedirectUrl. The merchant then can query the status of payment.
+
+The initial request must contain all the required information:
+
+- \- authentication credentials
+- \- mode, brand , type and amount of transaction
+- \- merchantRedirectUrl
+
+You can perform the following types of initial payments using our Asynchronous Workflow REST API.
+
+- [Preauthorization (PA)](#preauth)
+- [Debit (DB)](#debit)
+
+---
+
+<a id="preauth"></a>
+
+## Preauthorization (PA):
+
+Preauthorization request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
+
+The `paymentType` for this request will be `PA`.
+
+You can also place a capture transaction request against a successful PA using our [Backoffice](/integration/backoffice) APIs.
+
+<a id="debit"></a>
+
+## Debit (DB):
+
+With the DB request a successfully authorized transaction gets captured immediately.
+
+Debit request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
+
+The `paymentType` for this request will be `DB`.
+
+In our [ API Specifications ](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request.
+
+Merchant needs to set Authentication token in header while posting request. To generate authentication token, please refer [Auth token API](/integration/transaction-AuthToken).
+
+---
+
+## Workflow
+
+## [1\. Send a 3D Payment](#Step1)
+
+After you send the request parameters server-to-server you receive the redirected information with all the parameters for ACS check.
+
+## [2\. Redirect the customer](#Step2)
+
+Redirect the consumer to the ACS page with provided parameters.
+
+## [3\. Get the payment status](#Step3)
+
+Now you can check if the payment was successful.
+
+---
+
+<a id="Step1"></a>
+
+## 1\. Send a 3D Payment
+
+To start the process, the merchant has to send a server-to-server initial payment request. Here `merchantRedirectUrl` has to be url-encoded.
+
+---
+
+## Sample Request
+
+<Tabs>
+  <Tab title="VISA">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=d05be538a5e4a771a644a50f9f3c6103" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=01234" \
+      	-d "amount=1.00" \
+      	-d "currency=USD" \
+      	-d "orderDescriptor=Test Transaction" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.email=john.doe@xyz.com" \
+      	-d "customer.givenName=John" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "customer.birthDate=19890202" \
+      	-d "card.number=40000000000000002" \
+      	-d "card.expiryMonth=12" \
+      	-d "card.expiryYear=2022" \
+      	-d "card.cvv=237" \
+      	-d "paymentBrand=VISA" \
+      	-d "paymentMode=CC" \
+      	-d "paymentType=DB" \
+      	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+      	-d "notificationUrl=www.merchantNotificationUrl.com" \
+      	-d "tmpl_amount=1.00" \
+      	-d "tmpl_currency=USD" \
+      	-d "customer.customerId=12345" \
+      	-d "attemptThreeD=Only3D" \
+      	-d "deviceDetails.user_Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0" \
+      	-d "deviceDetails.browserLanguage=en-US" \
+      	-d "deviceDetails.browserTimezoneOffset=-330" \
+      	-d "deviceDetails.browserColorDepth=24" \
+      	-d "deviceDetails.browserAcceptHeader=text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8" \
+      	-d "deviceDetails.browserScreenHeight=654" \
+      	-d "deviceDetails.browserScreenWidth=1366" \
+      	-d "deviceDetails.browserJavaEnabled=true" \
+      	-d "threeDSecure.eci=05" \
+      	-d "threeDSecure.xid=some-xid-value" \
+      	-d "threeDSecure.verificationId=3ds-token" \
+      	-d "threeDSecure.threeDsVersion=2.1.0" \
+      	-d "threeDSecure.threeDsAuthStatus=Y" \
+      	-d "merchant_website_url=https://www.abc.com"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=d05be538a5e4a771a644a50f9f3c6103" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=01234" +
+          "&amount=1.00" +
+          "&currency=USD" +
+          "&orderDescriptor=Test Transaction" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&customer.telnocc=+44" +
+          "&customer.phone=07730432996" +
+          "&customer.email=john.doe@xyz.com" +
+          "&customer.givenName=John" +
+          "&customer.surname=Doe" +
+          "&customer.ip=192.168.0.1" +
+          "&customer.birthDate=19890202" +
+          "&card.number=40000000000000002" +
+          "&card.expiryMonth=12" +
+          "&card.expiryYear=2022" +
+          "&card.cvv=237" +
+          "&paymentBrand=VISA" +
+          "&paymentMode=CC" +
+          "&paymentType=DB" +
+          "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+          "&notificationUrl=www.merchantNotificationUrl.com" +
+          "&tmpl_amount=1.00" +
+          "&tmpl_currency=USD" +
+          "&customer.customerId=12345" +
+          "&attemptThreeD=Only3D" +
+          "&deviceDetails.user_Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0" +
+          "&deviceDetails.browserLanguage=en-US" +
+          "&deviceDetails.browserTimezoneOffset=-330" +
+          "&deviceDetails.browserColorDepth=24" +
+          "&deviceDetails.browserAcceptHeader=text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8" +
+          "&deviceDetails.browserScreenHeight=654" +
+          "&deviceDetails.browserScreenWidth=1366" +
+          "&deviceDetails.browserJavaEnabled=true" +
+          "&threeDSecure.eci=05" +
+          "&threeDSecure.xid=some-xid-value" +
+          "&threeDSecure.verificationId=3ds-token" +
+          "&threeDSecure.threeDsVersion=2.1.0" +
+          "&threeDSecure.threeDsAuthStatus=Y" +
+          "&merchant_website_url=https://www.abc.com"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=d05be538a5e4a771a644a50f9f3c6103"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=01234"
+      		+ "&amount=1.00"
+      		+ "&currency=USD"
+      		+ "&orderDescriptor=Test Transaction"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.email=john.doe@xyz.com"
+      		+ "&customer.givenName=John"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&customer.birthDate=19890202"
+      		+ "&card.number=40000000000000002"
+      		+ "&card.expiryMonth=12"
+      		+ "&card.expiryYear=2022"
+      		+ "&card.cvv=237"
+      		+ "&paymentBrand=VISA"
+      		+ "&paymentMode=CC"
+      		+ "&paymentType=DB"
+      		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+      		+ "&notificationUrl=www.merchantNotificationUrl.com"
+      		+ "&tmpl_amount=1.00"
+      		+ "&tmpl_currency=USD"
+      		+ "&customer.customerId=12345"
+      		+ "&attemptThreeD=Only3D"
+      		+ "&deviceDetails.user_Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0"
+      		+ "&deviceDetails.browserLanguage=en-US"
+      		+ "&deviceDetails.browserTimezoneOffset=-330"
+      		+ "&deviceDetails.browserColorDepth=24"
+      		+ "&deviceDetails.browserAcceptHeader=text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
+      		+ "&deviceDetails.browserScreenHeight=654"
+      		+ "&deviceDetails.browserScreenWidth=1366"
+      		+ "&deviceDetails.browserJavaEnabled=true"
+      		+ "&threeDSecure.eci=05"
+      		+ "&threeDSecure.xid=some-xid-value"
+      		+ "&threeDSecure.verificationId=3ds-token"
+      		+ "&threeDSecure.threeDsVersion=2.1.0"
+      		+ "&threeDSecure.threeDsAuthStatus=Y"
+      		+ "&merchant_website_url=https://www.abc.com";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'd05be538a5e4a771a644a50f9f3c6103',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '1.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '40000000000000002',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : '2022',
+      		'card.cvv' : '237',
+      		'paymentBrand' : 'VISA',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '1.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '12345',
+      		'attemptThreeD' : 'Only3D',
+      		'deviceDetails.user_Agent' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0',
+      		'deviceDetails.browserLanguage' : 'en-US',
+      		'deviceDetails.browserTimezoneOffset' : '-330',
+      		'deviceDetails.browserColorDepth' : '24',
+      		'deviceDetails.browserAcceptHeader' : 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+      		'deviceDetails.browserScreenHeight' : '654',
+      		'deviceDetails.browserScreenWidth' : '1366',
+      		'deviceDetails.browserJavaEnabled' : 'true',
+      		'threeDSecure.eci' : '05',
+      		'threeDSecure.xid' : 'some-xid-value',
+      		'threeDSecure.verificationId' : '3ds-token',
+      		'threeDSecure.threeDsVersion' : '2.1.0',
+      		'threeDSecure.threeDsAuthStatus' : 'Y',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=d05be538a5e4a771a644a50f9f3c6103" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=01234" .
+      		"&amount=1.00" .
+      		"&currency=USD" .
+      		"&orderDescriptor=Test Transaction" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&customer.telnocc=+44" .
+      		"&customer.phone=07730432996" .
+      		"&customer.email=john.doe@xyz.com" .
+      		"&customer.givenName=John" .
+      		"&customer.surname=Doe" .
+      		"&customer.ip=192.168.0.1" .
+      		"&customer.birthDate=19890202" .
+      		"&card.number=40000000000000002" .
+      		"&card.expiryMonth=12" .
+      		"&card.expiryYear=2022" .
+      		"&card.cvv=237" .
+      		"&paymentBrand=VISA" .
+      		"&paymentMode=CC" .
+      		"&paymentType=DB" .
+      		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+      		"&notificationUrl=www.merchantNotificationUrl.com" .
+      		"&tmpl_amount=1.00" .
+      		"&tmpl_currency=USD" .
+      		"&customer.customerId=12345" .
+      		"&attemptThreeD=Only3D" .
+      		"&deviceDetails.user_Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0" .
+      		"&deviceDetails.browserLanguage=en-US" .
+      		"&deviceDetails.browserTimezoneOffset=-330" .
+      		"&deviceDetails.browserColorDepth=24" .
+      		"&deviceDetails.browserAcceptHeader=text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8" .
+      		"&deviceDetails.browserScreenHeight=654" .
+      		"&deviceDetails.browserScreenWidth=1366" .
+      		"&deviceDetails.browserJavaEnabled=true" .
+      		"&threeDSecure.eci=05" .
+      		"&threeDSecure.xid=some-xid-value" .
+      		"&threeDSecure.verificationId=3ds-token" .
+      		"&threeDSecure.threeDsVersion=2.1.0" .
+      		"&threeDSecure.threeDsAuthStatus=Y" .
+      		"&merchant_website_url=https://www.abc.com";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'd05be538a5e4a771a644a50f9f3c6103',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '1.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '40000000000000002',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : '2022',
+      		'card.cvv' : '237',
+      		'paymentBrand' : 'VISA',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '1.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '12345',
+      		'attemptThreeD' : 'Only3D',
+      		'deviceDetails.user_Agent' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0',
+      		'deviceDetails.browserLanguage' : 'en-US',
+      		'deviceDetails.browserTimezoneOffset' : '-330',
+      		'deviceDetails.browserColorDepth' : '24',
+      		'deviceDetails.browserAcceptHeader' : 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+      		'deviceDetails.browserScreenHeight' : '654',
+      		'deviceDetails.browserScreenWidth' : '1366',
+      		'deviceDetails.browserJavaEnabled' : 'true',
+      		'threeDSecure.eci' : '05',
+      		'threeDSecure.xid' : 'some-xid-value',
+      		'threeDSecure.verificationId' : '3ds-token',
+      		'threeDSecure.threeDsVersion' : '2.1.0',
+      		'threeDSecure.threeDsAuthStatus' : 'Y',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'd05be538a5e4a771a644a50f9f3c6103',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '1.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '40000000000000002',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : '2022',
+      		'card.cvv' : '237',
+      		'paymentBrand' : 'VISA',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '1.00',
+      		'tmpl_currency' : 'USD',
+      		'customer.customerId' : '12345',
+      		'attemptThreeD' : 'Only3D',
+      		'deviceDetails.user_Agent' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0',
+      		'deviceDetails.browserLanguage' : 'en-US',
+      		'deviceDetails.browserTimezoneOffset' : '-330',
+      		'deviceDetails.browserColorDepth' : '24',
+      		'deviceDetails.browserAcceptHeader' : 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+      		'deviceDetails.browserScreenHeight' : '654',
+      		'deviceDetails.browserScreenWidth' : '1366',
+      		'deviceDetails.browserJavaEnabled' : 'true',
+      		'threeDSecure.eci' : '05',
+      		'threeDSecure.xid' : 'some-xid-value',
+      		'threeDSecure.verificationId' : '3ds-token',
+      		'threeDSecure.threeDsVersion' : '2.1.0',
+      		'threeDSecure.threeDsAuthStatus' : 'Y',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'd05be538a5e4a771a644a50f9f3c6103',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '01234',
+      		'amount' => '1.00',
+      		'currency' => 'USD',
+      		'orderDescriptor' => 'Test Transaction',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'customer.telnocc' => '+44',
+      		'customer.phone' => '07730432996',
+      		'customer.email' => 'john.doe@xyz.com',
+      		'customer.givenName' => 'John',
+      		'customer.surname' => 'Doe',
+      		'customer.ip' => '192.168.0.1',
+      		'customer.birthDate' => '19890202',
+      		'card.number' => '40000000000000002',
+      		'card.expiryMonth' => '12',
+      		'card.expiryYear' => '2022',
+      		'card.cvv' => '237',
+      		'paymentBrand' => 'VISA',
+      		'paymentMode' => 'CC',
+      		'paymentType' => 'DB',
+      		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' => 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' => '1.00',
+      		'tmpl_currency' => 'USD',
+      		'customer.customerId' => '12345',
+      		'attemptThreeD' => 'Only3D',
+      		'deviceDetails.user_Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0',
+      		'deviceDetails.browserLanguage' => 'en-US',
+      		'deviceDetails.browserTimezoneOffset' => '-330',
+      		'deviceDetails.browserColorDepth' => '24',
+      		'deviceDetails.browserAcceptHeader' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+      		'deviceDetails.browserScreenHeight' => '654',
+      		'deviceDetails.browserScreenWidth' => '1366',
+      		'deviceDetails.browserJavaEnabled' => 'true',
+      		'threeDSecure.eci' => '05',
+      		'threeDSecure.xid' => 'some-xid-value',
+      		'threeDSecure.verificationId' => '3ds-token',
+      		'threeDSecure.threeDsVersion' => '2.1.0',
+      		'threeDSecure.threeDsAuthStatus' => 'Y',
+      		'merchant_website_url' => 'https://www.abc.com'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "d05be538a5e4a771a644a50f9f3c6103",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "01234",
+        "amount": "1.00",
+        "currency": "USD",
+        "orderDescriptor": "Test Transaction",
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "customer": {
+          "telnocc": "+44",
+          "phone": "07730432996",
+          "email": "john.doe@xyz.com",
+          "givenName": "John",
+          "surname": "Doe",
+          "ip": "192.168.0.1",
+          "birthDate": "19890202",
+          "customerId": "12345"
+        },
+        "card": {
+          "number": "40000000000000002",
+          "expiryMonth": "12",
+          "expiryYear": "2022",
+          "cvv": "237"
+        },
+        "paymentBrand": "VISA",
+        "paymentMode": "CC",
+        "paymentType": "DB",
+        "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+        "notificationUrl": "www.merchantNotificationUrl.com",
+        "tmpl_amount": "1.00",
+        "tmpl_currency": "USD",
+        "attemptThreeD": "Only3D",
+        "deviceDetails": {
+          "user_Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0",
+          "browserLanguage": "en-US",
+          "browserTimezoneOffset": "-330",
+          "browserColorDepth": "24",
+          "browserAcceptHeader": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+          "browserScreenHeight": "654",
+          "browserScreenWidth": "1366",
+          "browserJavaEnabled": "true"
+        },
+        "threeDSecure": {
+          "eci": "05",
+          "xid": "some-xid-value",
+          "verificationId": "3ds-token",
+          "threeDsVersion": "2.1.0",
+          "threeDsAuthStatus": "Y"
+        },
+        "merchant_website_url": "https://www.abc.com"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="MC">
+    <CodeGroup>
+      ```bash title="curl"
+      curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
+      curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+      	-d "authentication.memberId=11344" \
+      	-d "authentication.checksum=efac101d0b30bc51771567f9957cec58" \
+      	-d "authentication.terminalId=1106" \
+      	-d "merchantTransactionId=01234" \
+      	-d "amount=50.00" \
+      	-d "currency=USD" \
+      	-d "orderDescriptor=Test Transaction" \
+      	-d "shipping.country=UK" \
+      	-d "shipping.city=Aston" \
+      	-d "shipping.state=NA" \
+      	-d "shipping.postcode=CH5 3LJ" \
+      	-d "shipping.street1=19 Scrimshire Lane" \
+      	-d "customer.telnocc=+44" \
+      	-d "customer.phone=07730432996" \
+      	-d "customer.email=john.doe@xyz.com" \
+      	-d "customer.givenName=John" \
+      	-d "customer.surname=Doe" \
+      	-d "customer.ip=192.168.0.1" \
+      	-d "customer.birthDate=19890202" \
+      	-d "card.number=5549110920049586" \
+      	-d "card.expiryMonth=12" \
+      	-d "card.expiryYear=2018" \
+      	-d "card.cvv=123" \
+      	-d "paymentBrand=MC" \
+      	-d "paymentMode=CC" \
+      	-d "paymentType=DB" \
+      	-d "merchantRedirectUrl=https://www.merchantRedirectUrl.com" \
+      	-d "notificationUrl=www.merchantNotificationUrl.com" \
+      	-d "tmpl_amount=50.00" \
+      	-d "tmpl_currency=USD" \
+      	-d "recurringType=INITIAL" \
+      	-d "createRegistration=true" \
+      	-d "customer.customerId=12345" \
+      	-d "attemptThreeD=Only3D" \
+      	-d "deviceDetails.user_Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0" \
+      	-d "deviceDetails.browserLanguage=en-US" \
+      	-d "deviceDetails.browserTimezoneOffset=-330" \
+      	-d "deviceDetails.browserColorDepth=24" \
+      	-d "deviceDetails.browserAcceptHeader=text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8" \
+      	-d "deviceDetails.browserScreenHeight=654" \
+      	-d "deviceDetails.browserScreenWidth=1366" \
+      	-d "deviceDetails.browserJavaEnabled=true" \
+      	-d "threeDSecure.eci=05" \
+      	-d "threeDSecure.xid=some-xid-value" \
+      	-d "threeDSecure.verificationId=3ds-token" \
+      	-d "threeDSecure.threeDsVersion=2.1.0" \
+      	-d "threeDSecure.threeDsAuthStatus=Y" \
+      	-d "merchant_website_url=https://www.abc.com"
+      ```
+
+      ```groovy title="groovy"
+      import groovy.json.JsonSlurper
+
+      public static String request() {
+        def data = "authentication.memberId=11344" +
+          "&authentication.checksum=efac101d0b30bc51771567f9957cec58" +
+          "&authentication.terminalId=1106" +
+          "&merchantTransactionId=01234" +
+          "&amount=50.00" +
+          "&currency=USD" +
+          "&orderDescriptor=Test Transaction" +
+          "&shipping.country=UK" +
+          "&shipping.city=Aston" +
+          "&shipping.state=NA" +
+          "&shipping.postcode=CH5 3LJ" +
+          "&shipping.street1=19 Scrimshire Lane" +
+          "&customer.telnocc=+44" +
+          "&customer.phone=07730432996" +
+          "&customer.email=john.doe@xyz.com" +
+          "&customer.givenName=John" +
+          "&customer.surname=Doe" +
+          "&customer.ip=192.168.0.1" +
+          "&customer.birthDate=19890202" +
+          "&card.number=5549110920049586" +
+          "&card.expiryMonth=12" +
+          "&card.expiryYear=2018" +
+          "&card.cvv=123" +
+          "&paymentBrand=MC" +
+          "&paymentMode=CC" +
+          "&paymentType=DB" +
+          "&merchantRedirectUrl=https://www.merchantRedirectUrl.com" +
+          "&notificationUrl=www.merchantNotificationUrl.com" +
+          "&tmpl_amount=50.00" +
+          "&tmpl_currency=USD" +
+          "&recurringType=INITIAL" +
+          "&createRegistration=true" +
+          "&customer.customerId=12345" +
+          "&attemptThreeD=Only3D" +
+          "&deviceDetails.user_Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0" +
+          "&deviceDetails.browserLanguage=en-US" +
+          "&deviceDetails.browserTimezoneOffset=-330" +
+          "&deviceDetails.browserColorDepth=24" +
+          "&deviceDetails.browserAcceptHeader=text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8" +
+          "&deviceDetails.browserScreenHeight=654" +
+          "&deviceDetails.browserScreenWidth=1366" +
+          "&deviceDetails.browserJavaEnabled=true" +
+          "&threeDSecure.eci=05" +
+          "&threeDSecure.xid=some-xid-value" +
+          "&threeDSecure.verificationId=3ds-token" +
+          "&threeDSecure.threeDsVersion=2.1.0" +
+          "&threeDSecure.threeDsAuthStatus=Y" +
+          "&merchant_website_url=https://www.abc.com"
+        def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments".toURL()
+        def connection = url.openConnection()
+        connection.setRequestMethod("POST")
+        connection.doOutput = true
+        connection.outputStream << data
+        connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+        def json = new JsonSlurper().parseText(connection.inputStream.text)
+        json
+      }
+      println request()
+      ```
+
+      ```java title="java"
+      private String request() throws IOException {
+      	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
+
+      	httpURLConnection conn = (httpURLConnection) url.openConnection();
+      	conn.setRequestMethod("POST");
+      	conn.setDoInput(true);
+      	conn.setDoOutput(true);
+      	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+      	String data = ""
+      		+ "authentication.memberId=11344"
+      		+ "&authentication.checksum=efac101d0b30bc51771567f9957cec58"
+      		+ "&authentication.terminalId=1106"
+      		+ "&merchantTransactionId=01234"
+      		+ "&amount=50.00"
+      		+ "&currency=USD"
+      		+ "&orderDescriptor=Test Transaction"
+      		+ "&shipping.country=UK"
+      		+ "&shipping.city=Aston"
+      		+ "&shipping.state=NA"
+      		+ "&shipping.postcode=CH5 3LJ"
+      		+ "&shipping.street1=19 Scrimshire Lane"
+      		+ "&customer.telnocc=+44"
+      		+ "&customer.phone=07730432996"
+      		+ "&customer.email=john.doe@xyz.com"
+      		+ "&customer.givenName=John"
+      		+ "&customer.surname=Doe"
+      		+ "&customer.ip=192.168.0.1"
+      		+ "&customer.birthDate=19890202"
+      		+ "&card.number=5549110920049586"
+      		+ "&card.expiryMonth=12"
+      		+ "&card.expiryYear=2018"
+      		+ "&card.cvv=123"
+      		+ "&paymentBrand=MC"
+      		+ "&paymentMode=CC"
+      		+ "&paymentType=DB"
+      		+ "&merchantRedirectUrl=https://www.merchantRedirectUrl.com"
+      		+ "&notificationUrl=www.merchantNotificationUrl.com"
+      		+ "&tmpl_amount=50.00"
+      		+ "&tmpl_currency=USD"
+      		+ "&recurringType=INITIAL"
+      		+ "&createRegistration=true"
+      		+ "&customer.customerId=12345"
+      		+ "&attemptThreeD=Only3D"
+      		+ "&deviceDetails.user_Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0"
+      		+ "&deviceDetails.browserLanguage=en-US"
+      		+ "&deviceDetails.browserTimezoneOffset=-330"
+      		+ "&deviceDetails.browserColorDepth=24"
+      		+ "&deviceDetails.browserAcceptHeader=text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
+      		+ "&deviceDetails.browserScreenHeight=654"
+      		+ "&deviceDetails.browserScreenWidth=1366"
+      		+ "&deviceDetails.browserJavaEnabled=true"
+      		+ "&threeDSecure.eci=05"
+      		+ "&threeDSecure.xid=some-xid-value"
+      		+ "&threeDSecure.verificationId=3ds-token"
+      		+ "&threeDSecure.threeDsVersion=2.1.0"
+      		+ "&threeDSecure.threeDsAuthStatus=Y"
+      		+ "&merchant_website_url=https://www.abc.com";
+
+      	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+      	wr.writeBytes(data);
+      	wr.flush();
+      	wr.close();
+      	int responseCode = conn.getResponseCode();
+      	InputStream is;
+
+      	if (responseCode >= 400) is = conn.getErrorStream();
+      	else is = conn.getInputStream();
+
+      	return IOUtils.toString(is);
+      }
+      ```
+
+      ```javascript title="node.js"
+      var http = require('https');
+      var querystring = require('querystring');
+
+      function request(callback) {
+      	var path='/transactionServices/REST/v1/payments';
+      	var data = querystring.stringify( {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '5549110920049586',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : '2018',
+      		'card.cvv' : '123',
+      		'paymentBrand' : 'MC',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true',
+      		'customer.customerId' : '12345',
+      		'attemptThreeD' : 'Only3D',
+      		'deviceDetails.user_Agent' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0',
+      		'deviceDetails.browserLanguage' : 'en-US',
+      		'deviceDetails.browserTimezoneOffset' : '-330',
+      		'deviceDetails.browserColorDepth' : '24',
+      		'deviceDetails.browserAcceptHeader' : 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+      		'deviceDetails.browserScreenHeight' : '654',
+      		'deviceDetails.browserScreenWidth' : '1366',
+      		'deviceDetails.browserJavaEnabled' : 'true',
+      		'threeDSecure.eci' : '05',
+      		'threeDSecure.xid' : 'some-xid-value',
+      		'threeDSecure.verificationId' : '3ds-token',
+      		'threeDSecure.threeDsVersion' : '2.1.0',
+      		'threeDSecure.threeDsAuthStatus' : 'Y',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	});
+      	var options = {
+      		port: 443,
+      		host: 'sandbox.transactworld.com',
+      		path: path,
+      		method: 'POST',
+      		headers: {
+      			'Content-Type': 'application/x-www-form-urlencoded',
+      			'Content-Length': data.length
+      			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+      		}
+      	};
+      	var postRequest = http.request(options, function(res) {
+      		res.setEncoding('utf8');
+      		res.on('data', function (chunk) {
+      			jsonRes = JSON.parse(chunk);
+      			return callback(jsonRes);
+      		});
+      	});
+      	postRequest.write(data);
+      	postRequest.end();
+      }
+      	
+      request(function(responseData) {
+      	console.log(responseData);
+      });
+      ```
+
+      ```php title="php"
+      function request() {
+      	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
+      	$data = "authentication.memberId=11344" .
+      		"&authentication.checksum=efac101d0b30bc51771567f9957cec58" .
+      		"&authentication.terminalId=1106" .
+      		"&merchantTransactionId=01234" .
+      		"&amount=50.00" .
+      		"&currency=USD" .
+      		"&orderDescriptor=Test Transaction" .
+      		"&shipping.country=UK" .
+      		"&shipping.city=Aston" .
+      		"&shipping.state=NA" .
+      		"&shipping.postcode=CH5 3LJ" .
+      		"&shipping.street1=19 Scrimshire Lane" .
+      		"&customer.telnocc=+44" .
+      		"&customer.phone=07730432996" .
+      		"&customer.email=john.doe@xyz.com" .
+      		"&customer.givenName=John" .
+      		"&customer.surname=Doe" .
+      		"&customer.ip=192.168.0.1" .
+      		"&customer.birthDate=19890202" .
+      		"&card.number=5549110920049586" .
+      		"&card.expiryMonth=12" .
+      		"&card.expiryYear=2018" .
+      		"&card.cvv=123" .
+      		"&paymentBrand=MC" .
+      		"&paymentMode=CC" .
+      		"&paymentType=DB" .
+      		"&merchantRedirectUrl=https://www.merchantRedirectUrl.com" .
+      		"&notificationUrl=www.merchantNotificationUrl.com" .
+      		"&tmpl_amount=50.00" .
+      		"&tmpl_currency=USD" .
+      		"&recurringType=INITIAL" .
+      		"&createRegistration=true" .
+      		"&customer.customerId=12345" .
+      		"&attemptThreeD=Only3D" .
+      		"&deviceDetails.user_Agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0" .
+      		"&deviceDetails.browserLanguage=en-US" .
+      		"&deviceDetails.browserTimezoneOffset=-330" .
+      		"&deviceDetails.browserColorDepth=24" .
+      		"&deviceDetails.browserAcceptHeader=text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8" .
+      		"&deviceDetails.browserScreenHeight=654" .
+      		"&deviceDetails.browserScreenWidth=1366" .
+      		"&deviceDetails.browserJavaEnabled=true" .
+      		"&threeDSecure.eci=05" .
+      		"&threeDSecure.xid=some-xid-value" .
+      		"&threeDSecure.verificationId=3ds-token" .
+      		"&threeDSecure.threeDsVersion=2.1.0" .
+      		"&threeDSecure.threeDsAuthStatus=Y" .
+      		"&merchant_website_url=https://www.abc.com";
+
+      	$ch = curl_init();
+      	curl_setopt($ch, CURLOPT_URL, $url);
+      	curl_setopt($ch, CURLOPT_POST, 1);
+      	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+      	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+      	$responseData = curl_exec($ch);
+      	if(curl_errno($ch)) {
+      		return curl_error($ch);
+      	}
+      	curl_close($ch);
+      	return $responseData;
+      }
+      $responseData = request();
+      ```
+
+      ```python title="python2.7"
+      import urllib, urllib2, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '5549110920049586',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : '2018',
+      		'card.cvv' : '123',
+      		'paymentBrand' : 'MC',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true',
+      		'customer.customerId' : '12345',
+      		'attemptThreeD' : 'Only3D',
+      		'deviceDetails.user_Agent' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0',
+      		'deviceDetails.browserLanguage' : 'en-US',
+      		'deviceDetails.browserTimezoneOffset' : '-330',
+      		'deviceDetails.browserColorDepth' : '24',
+      		'deviceDetails.browserAcceptHeader' : 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+      		'deviceDetails.browserScreenHeight' : '654',
+      		'deviceDetails.browserScreenWidth' : '1366',
+      		'deviceDetails.browserJavaEnabled' : 'true',
+      		'threeDSecure.eci' : '05',
+      		'threeDSecure.xid' : 'some-xid-value',
+      		'threeDSecure.verificationId' : '3ds-token',
+      		'threeDSecure.threeDsVersion' : '2.1.0',
+      		'threeDSecure.threeDsAuthStatus' : 'Y',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib2.build_opener(urllib2.HTTPHandler)
+      		request = urllib2.Request(url, data=urllib.urlencode(data))
+      		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib2.HTTPError, e:
+      		return e.code;
+
+      responseData = request();
+      print responseData;
+      ```
+
+      ```python title="python3"
+      import urllib.request, urllib.parse, urllib.error, json
+
+      def request():
+      	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments"
+      	data = {
+      		'authentication.memberId' : '11344',
+      		'authentication.checksum' : 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' : '1106',
+      		'merchantTransactionId' : '01234',
+      		'amount' : '50.00',
+      		'currency' : 'USD',
+      		'orderDescriptor' : 'Test Transaction',
+      		'shipping.country' : 'UK',
+      		'shipping.city' : 'Aston',
+      		'shipping.state' : 'NA',
+      		'shipping.postcode' : 'CH5 3LJ',
+      		'shipping.street1' : '19 Scrimshire Lane',
+      		'customer.telnocc' : '+44',
+      		'customer.phone' : '07730432996',
+      		'customer.email' : 'john.doe@xyz.com',
+      		'customer.givenName' : 'John',
+      		'customer.surname' : 'Doe',
+      		'customer.ip' : '192.168.0.1',
+      		'customer.birthDate' : '19890202',
+      		'card.number' : '5549110920049586',
+      		'card.expiryMonth' : '12',
+      		'card.expiryYear' : '2018',
+      		'card.cvv' : '123',
+      		'paymentBrand' : 'MC',
+      		'paymentMode' : 'CC',
+      		'paymentType' : 'DB',
+      		'merchantRedirectUrl' : 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' : 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' : '50.00',
+      		'tmpl_currency' : 'USD',
+      		'recurringType' : 'INITIAL',
+      		'createRegistration' : 'true',
+      		'customer.customerId' : '12345',
+      		'attemptThreeD' : 'Only3D',
+      		'deviceDetails.user_Agent' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0',
+      		'deviceDetails.browserLanguage' : 'en-US',
+      		'deviceDetails.browserTimezoneOffset' : '-330',
+      		'deviceDetails.browserColorDepth' : '24',
+      		'deviceDetails.browserAcceptHeader' : 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+      		'deviceDetails.browserScreenHeight' : '654',
+      		'deviceDetails.browserScreenWidth' : '1366',
+      		'deviceDetails.browserJavaEnabled' : 'true',
+      		'threeDSecure.eci' : '05',
+      		'threeDSecure.xid' : 'some-xid-value',
+      		'threeDSecure.verificationId' : '3ds-token',
+      		'threeDSecure.threeDsVersion' : '2.1.0',
+      		'threeDSecure.threeDsAuthStatus' : 'Y',
+      		'merchant_website_url' : 'https://www.abc.com'
+      	}
+      	try:
+      		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+      		data = urllib.parse.urlencode(data)
+      		data = data.encode('utf-8')
+      		request = urllib.request.Request(url, data)
+      		request.get_method = lambda: 'POST'
+      		response = opener.open(request)
+      		return json.loads(response.read());
+      	except urllib.error.HTTPError as e:
+      		return e.code;
+
+      responseData = request();
+      print (responseData)
+      ```
+
+      ```ruby title="ruby"
+      require 'net/https'
+      require 'uri'
+      require 'json'
+
+      def request()
+      	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/payments')
+      	https = Net::HTTP.new(uri.host, uri.port)
+      	http.use_ssl = true
+      	req = Net::HTTP::Post.new(uri.path)
+      	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+      	req.set_form_data({
+      		'authentication.memberId' => '11344',
+      		'authentication.checksum' => 'efac101d0b30bc51771567f9957cec58',
+      		'authentication.terminalId' => '1106',
+      		'merchantTransactionId' => '01234',
+      		'amount' => '50.00',
+      		'currency' => 'USD',
+      		'orderDescriptor' => 'Test Transaction',
+      		'shipping.country' => 'UK',
+      		'shipping.city' => 'Aston',
+      		'shipping.state' => 'NA',
+      		'shipping.postcode' => 'CH5 3LJ',
+      		'shipping.street1' => '19 Scrimshire Lane',
+      		'customer.telnocc' => '+44',
+      		'customer.phone' => '07730432996',
+      		'customer.email' => 'john.doe@xyz.com',
+      		'customer.givenName' => 'John',
+      		'customer.surname' => 'Doe',
+      		'customer.ip' => '192.168.0.1',
+      		'customer.birthDate' => '19890202',
+      		'card.number' => '5549110920049586',
+      		'card.expiryMonth' => '12',
+      		'card.expiryYear' => '2018',
+      		'card.cvv' => '123',
+      		'paymentBrand' => 'MC',
+      		'paymentMode' => 'CC',
+      		'paymentType' => 'DB',
+      		'merchantRedirectUrl' => 'https://www.merchantRedirectUrl.com',
+      		'notificationUrl' => 'www.merchantNotificationUrl.com',
+      		'tmpl_amount' => '50.00',
+      		'tmpl_currency' => 'USD',
+      		'recurringType' => 'INITIAL',
+      		'createRegistration' => 'true',
+      		'customer.customerId' => '12345',
+      		'attemptThreeD' => 'Only3D',
+      		'deviceDetails.user_Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0',
+      		'deviceDetails.browserLanguage' => 'en-US',
+      		'deviceDetails.browserTimezoneOffset' => '-330',
+      		'deviceDetails.browserColorDepth' => '24',
+      		'deviceDetails.browserAcceptHeader' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+      		'deviceDetails.browserScreenHeight' => '654',
+      		'deviceDetails.browserScreenWidth' => '1366',
+      		'deviceDetails.browserJavaEnabled' => 'true',
+      		'threeDSecure.eci' => '05',
+      		'threeDSecure.xid' => 'some-xid-value',
+      		'threeDSecure.verificationId' => '3ds-token',
+      		'threeDSecure.threeDsVersion' => '2.1.0',
+      		'threeDSecure.threeDsAuthStatus' => 'Y',
+      		'merchant_website_url' => 'https://www.abc.com'
+      	})
+      	res = https.request(req)
+      	return JSON.parse(res.body)
+      end
+
+      puts request()
+      ```
+
+      ```json title="json"
+      {
+        "authentication": {
+          "memberId": "11344",
+          "checksum": "efac101d0b30bc51771567f9957cec58",
+          "terminalId": "1106"
+        },
+        "merchantTransactionId": "01234",
+        "amount": "50.00",
+        "currency": "USD",
+        "orderDescriptor": "Test Transaction",
+        "shipping": {
+          "country": "UK",
+          "city": "Aston",
+          "state": "NA",
+          "postcode": "CH5 3LJ",
+          "street1": "19 Scrimshire Lane"
+        },
+        "customer": {
+          "telnocc": "+44",
+          "phone": "07730432996",
+          "email": "john.doe@xyz.com",
+          "givenName": "John",
+          "surname": "Doe",
+          "ip": "192.168.0.1",
+          "birthDate": "19890202",
+          "customerId": "12345"
+        },
+        "card": {
+          "number": "5549110920049586",
+          "expiryMonth": "12",
+          "expiryYear": "2018",
+          "cvv": "123"
+        },
+        "paymentBrand": "MC",
+        "paymentMode": "CC",
+        "paymentType": "DB",
+        "merchantRedirectUrl": "https://www.merchantRedirectUrl.com",
+        "notificationUrl": "www.merchantNotificationUrl.com",
+        "tmpl_amount": "50.00",
+        "tmpl_currency": "USD",
+        "recurringType": "INITIAL",
+        "createRegistration": "true",
+        "attemptThreeD": "Only3D",
+        "deviceDetails": {
+          "user_Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:80.0) Gecko/20100101 Firefox/80.0",
+          "browserLanguage": "en-US",
+          "browserTimezoneOffset": "-330",
+          "browserColorDepth": "24",
+          "browserAcceptHeader": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+          "browserScreenHeight": "654",
+          "browserScreenWidth": "1366",
+          "browserJavaEnabled": "true"
+        },
+        "threeDSecure": {
+          "eci": "05",
+          "xid": "some-xid-value",
+          "verificationId": "3ds-token",
+          "threeDsVersion": "2.1.0",
+          "threeDsAuthStatus": "Y"
+        },
+        "merchant_website_url": "https://www.abc.com"
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+## Sample Response
+
+<Tabs>
+  <Tab title="VISA">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "54288",
+       "paymentType": "DB",
+       "paymentBrand": "VISA",
+       "paymentMode": "CC",
+       "amount": "1.00",
+       "currency": "GBP",
+       "result": {
+        "code": "90026",
+        "description": "ThreeD Authentication Pending"
+       },
+       "card": {
+        "bin": "400000",
+        "last4Digits": "0002",
+        "holder": "John Doe",
+        "expiryMonth": "12",
+        "expiryYear": "2022"
+       },
+       "timestamp": "2018-04-02 13:57:24",
+       "transactionStatus": "3D",
+       "tmpl_currency": "GBP",
+       "tmpl_amount": "1.00",
+       "redirect": {
+        "url": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect",
+        "method": "POST",
+        "target": "blank",
+        "parameters": [
+         {
+          "name": "PaReq",
+          "value": "P.2d9582a044da8bed6368e5b80fbc7f286776c6d0d411d4e80134b15cb1d01645ccfca9b921eefb53bc91c10dd87056c4930f67799fe2c045e95aec40a3b633bac8db7f71911a89c702dfc709f2b9c5d4"
+         },
+         {
+          "name": "launch3D",
+          "value": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect"
+         },
+         {
+          "name": "TermUrl",
+          "value": "https://sandbox.transactworld.com/transaction/PVFrontEndServlet?referenceNo=54288-ETLbewAAAWKFd9ByABRBRVMvQ0JDL1BLQ1M1UGFkZGluZwEAABAAEDbfCLaGsUF0tIb9k5sSbGQAAAAQJQ8k50/iWnb38Ch8ZERu1AAUhc2tKQomHvfhLahnxMENub3xq4I="
+         },
+         {
+          "name": "MD",
+          "value": "8a829449603181160160359779187ff0"
+         },
+         {
+          "name": "creq",
+          "value": "eyJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwibWVzc2FnZVR5cGUiOiJDUmVxIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiJjOTZhODI5Ny04MGZmLTQ3NjItODA4Yi1jNTFmZTJmNTNlZTQiLCJhY3NUcmFuc0lEIjoiOGZjNDhhZWYtMTcyYS00MDg0LWIzYjUtOTQ0ZDAxZmYwMzBhIiwiY2hhbGxlbmdlV2luZG93U2l6ZSI6IjA0In0="
+         }
+        ]
+       }
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>54288</paymentId>	
+      	<paymentType>DB</paymentType>	
+      	<paymentBrand>VISA</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<amount>1.00</amount>	
+      	<currency>GBP</currency>	
+      	<result>	
+      		<code>90026</code>	
+      		<description>ThreeD Authentication Pending</description>	
+      	</result>
+      	<card>	
+      		<bin>400000</bin>	
+      		<last4Digits>0002</last4Digits>	
+      		<holder>John Doe</holder>	
+      		<expiryMonth>12</expiryMonth>	
+      		<expiryYear>2022</expiryYear>	
+      	</card>
+      	<timestamp>2018-04-02 13:57:24</timestamp>	
+      	<transactionStatus>3D</transactionStatus>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<tmpl_amount>1.00</tmpl_amount>	
+      	<redirect>	
+      		<url>https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect</url>	
+      		<method>POST</method>	
+      		<target>blank</target>	
+      					<parameters>	
+      				<name>PaReq</name>	
+      				<value>P.2d9582a044da8bed6368e5b80fbc7f286776c6d0d411d4e80134b15cb1d01645ccfca9b921eefb53bc91c10dd87056c4930f67799fe2c045e95aec40a3b633bac8db7f71911a89c702dfc709f2b9c5d4</value>	
+      			</parameters>
+
+      				<parameters>	
+      				<name>launch3D</name>	
+      				<value>https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect</value>	
+      			</parameters>
+
+      				<parameters>	
+      				<name>TermUrl</name>	
+      				<value>https://sandbox.transactworld.com/transaction/PVFrontEndServlet?referenceNo=54288-ETLbewAAAWKFd9ByABRBRVMvQ0JDL1BLQ1M1UGFkZGluZwEAABAAEDbfCLaGsUF0tIb9k5sSbGQAAAAQJQ8k50/iWnb38Ch8ZERu1AAUhc2tKQomHvfhLahnxMENub3xq4I=</value>	
+      			</parameters>
+
+      				<parameters>	
+      				<name>MD</name>	
+      				<value>8a829449603181160160359779187ff0</value>	
+      			</parameters>
+
+      				<parameters>	
+      				<name>creq</name>	
+      				<value>eyJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwibWVzc2FnZVR5cGUiOiJDUmVxIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiJjOTZhODI5Ny04MGZmLTQ3NjItODA4Yi1jNTFmZTJmNTNlZTQiLCJhY3NUcmFuc0lEIjoiOGZjNDhhZWYtMTcyYS00MDg0LWIzYjUtOTQ0ZDAxZmYwMzBhIiwiY2hhbGxlbmdlV2luZG93U2l6ZSI6IjA0In0=</value>	
+      			</parameters>
+
+      	</redirect>
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="MC">
+    <CodeGroup>
+      ```json title="JSON"
+      {
+       "paymentId": "54288",
+       "paymentType": "DB",
+       "paymentBrand": "VISA",
+       "paymentMode": "CC",
+       "amount": "1.00",
+       "currency": "GBP",
+       "result": {
+        "code": "90026",
+        "description": "ThreeD Authentication Pending"
+       },
+       "card": {
+        "bin": "400000",
+        "last4Digits": "0002",
+        "holder": "John Doe",
+        "expiryMonth": "12",
+        "expiryYear": "2022"
+       },
+       "timestamp": "2018-04-02 13:57:24",
+       "transactionStatus": "3D",
+       "tmpl_currency": "GBP",
+       "tmpl_amount": "1.00",
+       "redirect": {
+        "url": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect",
+        "method": "POST",
+        "target": "blank",
+        "parameters": [
+         {
+          "name": "PaReq",
+          "value": "P.2d9582a044da8bed6368e5b80fbc7f286776c6d0d411d4e80134b15cb1d01645ccfca9b921eefb53bc91c10dd87056c4930f67799fe2c045e95aec40a3b633bac8db7f71911a89c702dfc709f2b9c5d4"
+         },
+         {
+          "name": "launch3D",
+          "value": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect"
+         },
+         {
+          "name": "TermUrl",
+          "value": "https://sandbox.transactworld.com/transaction/PVFrontEndServlet?referenceNo=54288-ETLbewAAAWKFd9ByABRBRVMvQ0JDL1BLQ1M1UGFkZGluZwEAABAAEDbfCLaGsUF0tIb9k5sSbGQAAAAQJQ8k50/iWnb38Ch8ZERu1AAUhc2tKQomHvfhLahnxMENub3xq4I="
+         },
+         {
+          "name": "MD",
+          "value": "8a829449603181160160359779187ff0"
+         },
+         {
+          "name": "creq",
+          "value": "eyJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwibWVzc2FnZVR5cGUiOiJDUmVxIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiJjOTZhODI5Ny04MGZmLTQ3NjItODA4Yi1jNTFmZTJmNTNlZTQiLCJhY3NUcmFuc0lEIjoiOGZjNDhhZWYtMTcyYS00MDg0LWIzYjUtOTQ0ZDAxZmYwMzBhIiwiY2hhbGxlbmdlV2luZG93U2l6ZSI6IjA0In0="
+         }
+        ]
+       }
+      }
+      ```
+
+      ```xml title="XML"
+      <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+      <response>
+      	<paymentId>54288</paymentId>	
+      	<paymentType>DB</paymentType>	
+      	<paymentBrand>VISA</paymentBrand>	
+      	<paymentMode>CC</paymentMode>	
+      	<amount>1.00</amount>	
+      	<currency>GBP</currency>	
+      	<result>	
+      		<code>90026</code>	
+      		<description>ThreeD Authentication Pending</description>	
+      	</result>
+      	<card>	
+      		<bin>400000</bin>	
+      		<last4Digits>0002</last4Digits>	
+      		<holder>John Doe</holder>	
+      		<expiryMonth>12</expiryMonth>	
+      		<expiryYear>2022</expiryYear>	
+      	</card>
+      	<timestamp>2018-04-02 13:57:24</timestamp>	
+      	<transactionStatus>3D</transactionStatus>	
+      	<tmpl_currency>GBP</tmpl_currency>	
+      	<tmpl_amount>1.00</tmpl_amount>	
+      	<redirect>	
+      		<url>https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect</url>	
+      		<method>POST</method>	
+      		<target>blank</target>	
+      					<parameters>	
+      				<name>PaReq</name>	
+      				<value>P.2d9582a044da8bed6368e5b80fbc7f286776c6d0d411d4e80134b15cb1d01645ccfca9b921eefb53bc91c10dd87056c4930f67799fe2c045e95aec40a3b633bac8db7f71911a89c702dfc709f2b9c5d4</value>	
+      			</parameters>
+
+      				<parameters>	
+      				<name>launch3D</name>	
+      				<value>https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect</value>	
+      			</parameters>
+
+      				<parameters>	
+      				<name>TermUrl</name>	
+      				<value>https://sandbox.transactworld.com/transaction/PVFrontEndServlet?referenceNo=54288-ETLbewAAAWKFd9ByABRBRVMvQ0JDL1BLQ1M1UGFkZGluZwEAABAAEDbfCLaGsUF0tIb9k5sSbGQAAAAQJQ8k50/iWnb38Ch8ZERu1AAUhc2tKQomHvfhLahnxMENub3xq4I=</value>	
+      			</parameters>
+
+      				<parameters>	
+      				<name>MD</name>	
+      				<value>8a829449603181160160359779187ff0</value>	
+      			</parameters>
+
+      				<parameters>	
+      				<name>creq</name>	
+      				<value>eyJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwibWVzc2FnZVR5cGUiOiJDUmVxIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiJjOTZhODI5Ny04MGZmLTQ3NjItODA4Yi1jNTFmZTJmNTNlZTQiLCJhY3NUcmFuc0lEIjoiOGZjNDhhZWYtMTcyYS00MDg0LWIzYjUtOTQ0ZDAxZmYwMzBhIiwiY2hhbGxlbmdlV2luZG93U2l6ZSI6IjA0In0=</value>	
+      			</parameters>
+
+      	</redirect>
+      </response>
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+Below is the description of fields used for generating checksum:
+
+- memberId &lt;Merchant ID as shared by Transactworld>
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- merchantTransactionId &lt;Unique transaction ID provided by merchant>
+- amount &lt;Amount of transaction>
+
+How to generate Checksum?
+
+Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:<br />&lt;memberId>|&lt;secureKey>|&lt;merchantTransactionId>|&lt;amount>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|RestTransaction01|50.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|secureKey|RestTransaction01|50.00";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|secureKey|RestTransaction01|50.00";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|secureKey|RestTransaction01|50.00";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---
+
+<a id="Step2"></a>
+
+## 2\. Redirect the Customer
+
+The account holder has to be redirected to `redirect.url` received in the initial payment response. If any parameters are present in the initial payment response than they should be POST in the redirect. If not, it’s enough to forward it straight to the `redirect.url`.
+
+Once the payment has been processed, the customer is redirected to your `merchantRedirectUrl` along with a POST parameter `resourcePath`.
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+```
+<form action="<redirectUrl>">  <input type="hidden" name=<name1> value=<value1> >  <input type="hidden" name=<name2> value=<value1> >  ...  <input type="hidden" name=<nameN> value=<valueN> ></form>
+```
+
+<a id="formdiv"></a>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```groovy title="groovy"
+  def response = {
+  	 def trackingid = params.trackingid
+  	 def paymentId = params.paymentId
+  	 def token = params.token
+  	 def registrationId = params.registrationId
+  	 def desc = params.desc
+  	 def merchantTransactionId = params.merchantTransactionId
+  	 def paymentBrand = params.paymentBrand
+  	 def paymentMode = params.paymentMode
+  	 def amount = params.amount
+  	 def currency = params.currency
+  	 def status = params.status
+  	 def splitTransaction = params.splitTransaction
+  	 def checksum = params.checksum
+  	 def descriptor = params.descriptor
+  	 def mandateid = params.mandateid
+  	 def tmpl_currency = params.tmpl_currency
+  	 def tmpl_amount = params.tmpl_amount
+  	 def resultCode = params.resultCode
+  	 def resultDescription = params.resultDescription
+  	 def cardBin = params.cardBin
+  	 def cardLast4Digits = params.cardLast4Digits
+  	 def custEmail = params.custEmail
+  	 def custBankId = params.custBankId
+  	 def custMerchantId = params.custMerchantId
+  	 def firstName = params.firstName
+  	 def lastName = params.lastName
+  	 def eci = params.eci
+  	 def timestamp = params.timestamp
+  }
+  ```
+
+  ```jsp title="jsp"
+  String trackingid= request.getParameter("trackingid");
+  String paymentId= request.getParameter("paymentId");
+  String token= request.getParameter("token");
+  String registrationId= request.getParameter("registrationId");
+  String desc= request.getParameter("desc");
+  String merchantTransactionId= request.getParameter("merchantTransactionId");
+  String paymentBrand= request.getParameter("paymentBrand");
+  String paymentMode= request.getParameter("paymentMode");
+  String amount= request.getParameter("amount");
+  String currency= request.getParameter("currency");
+  String status= request.getParameter("status");
+  String splitTransaction= request.getParameter("splitTransaction");
+  String checksum= request.getParameter("checksum");
+  String descriptor= request.getParameter("descriptor");
+  String mandateid= request.getParameter("mandateid");
+  String tmpl_currency= request.getParameter("tmpl_currency");
+  String tmpl_amount= request.getParameter("tmpl_amount");
+  String resultCode= request.getParameter("resultCode");
+  String resultDescription= request.getParameter("resultDescription");
+  String cardBin= request.getParameter("cardBin");
+  String cardLast4Digits= request.getParameter("cardLast4Digits");
+  String custEmail= request.getParameter("custEmail");
+  String custBankId= request.getParameter("custBankId");
+  String custMerchantId= request.getParameter("custMerchantId");
+  String firstName= request.getParameter("firstName");
+  String lastName= request.getParameter("lastName");
+  String eci= request.getParameter("eci");
+  String timestamp= request.getParameter("timestamp");
+  ```
+
+  ```javascript title="node.js"
+  var trackingid= request.body.trackingid
+  var paymentId= request.body.paymentId
+  var token= request.body.token
+  var registrationId= request.body.registrationId
+  var desc= request.body.desc
+  var merchantTransactionId= request.body.merchantTransactionId
+  var paymentBrand= request.body.paymentBrand
+  var paymentMode= request.body.paymentMode
+  var amount= request.body.amount
+  var currency= request.body.currency
+  var status= request.body.status
+  var splitTransaction= request.body.splitTransaction
+  var checksum= request.body.checksum
+  var descriptor= request.body.descriptor
+  var mandateid= request.body.mandateid
+  var tmpl_currency= request.body.tmpl_currency
+  var tmpl_amount= request.body.tmpl_amount
+  var resultCode= request.body.resultCode
+  var resultDescription= request.body.resultDescription
+  var cardBin= request.body.cardBin
+  var cardLast4Digits= request.body.cardLast4Digits
+  var custEmail= request.body.custEmail
+  var custBankId= request.body.custBankId
+  var custMerchantId= request.body.custMerchantId
+  var firstName= request.body.firstName
+  var lastName= request.body.lastName
+  var eci= request.body.eci
+  var timestamp= request.body.timestamp
+  ```
+
+  ```php title="php"
+  $trackingid= $_REQUEST["trackingid"];
+  $paymentId= $_REQUEST["paymentId"];
+  $token= $_REQUEST["token"];
+  $registrationId= $_REQUEST["registrationId"];
+  $desc= $_REQUEST["desc"];
+  $merchantTransactionId= $_REQUEST["merchantTransactionId"];
+  $paymentBrand= $_REQUEST["paymentBrand"];
+  $paymentMode= $_REQUEST["paymentMode"];
+  $amount= $_REQUEST["amount"];
+  $currency= $_REQUEST["currency"];
+  $status= $_REQUEST["status"];
+  $splitTransaction= $_REQUEST["splitTransaction"];
+  $checksum= $_REQUEST["checksum"];
+  $descriptor= $_REQUEST["descriptor"];
+  $mandateid= $_REQUEST["mandateid"];
+  $tmpl_currency= $_REQUEST["tmpl_currency"];
+  $tmpl_amount= $_REQUEST["tmpl_amount"];
+  $resultCode= $_REQUEST["resultCode"];
+  $resultDescription= $_REQUEST["resultDescription"];
+  $cardBin= $_REQUEST["cardBin"];
+  $cardLast4Digits= $_REQUEST["cardLast4Digits"];
+  $custEmail= $_REQUEST["custEmail"];
+  $custBankId= $_REQUEST["custBankId"];
+  $custMerchantId= $_REQUEST["custMerchantId"];
+  $firstName= $_REQUEST["firstName"];
+  $lastName= $_REQUEST["lastName"];
+  $eci= $_REQUEST["eci"];
+  $timestamp= $_REQUEST["timestamp"];
+  ```
+
+  ```python title="python"
+  trackingid= form.getvalue('trackingid');
+  paymentId= form.getvalue('paymentId');
+  token= form.getvalue('token');
+  registrationId= form.getvalue('registrationId');
+  desc= form.getvalue('desc');
+  merchantTransactionId= form.getvalue('merchantTransactionId');
+  paymentBrand= form.getvalue('paymentBrand');
+  paymentMode= form.getvalue('paymentMode');
+  amount= form.getvalue('amount');
+  currency= form.getvalue('currency');
+  status= form.getvalue('status');
+  splitTransaction= form.getvalue('splitTransaction');
+  checksum= form.getvalue('checksum');
+  descriptor= form.getvalue('descriptor');
+  mandateid= form.getvalue('mandateid');
+  tmpl_currency= form.getvalue('tmpl_currency');
+  tmpl_amount= form.getvalue('tmpl_amount');
+  resultCode= form.getvalue('resultCode');
+  resultDescription= form.getvalue('resultDescription');
+  cardBin= form.getvalue('cardBin');
+  cardLast4Digits= form.getvalue('cardLast4Digits');
+  custEmail= form.getvalue('custEmail');
+  custBankId= form.getvalue('custBankId');
+  custMerchantId= form.getvalue('custMerchantId');
+  firstName= form.getvalue('firstName');
+  lastName= form.getvalue('lastName');
+  eci= form.getvalue('eci');
+  timestamp= form.getvalue('timestamp');
+  ```
+
+  ```ruby title="ruby"
+  def show_data
+  	@trackingid= params[:trackingid] || []
+  	@paymentId= params[:paymentId] || []
+  	@token= params[:token] || []
+  	@registrationId= params[:registrationId] || []
+  	@desc= params[:desc] || []
+  	@merchantTransactionId= params[:merchantTransactionId] || []
+  	@paymentBrand= params[:paymentBrand] || []
+  	@paymentMode= params[:paymentMode] || []
+  	@amount= params[:amount] || []
+  	@currency= params[:currency] || []
+  	@status= params[:status] || []
+  	@splitTransaction= params[:splitTransaction] || []
+  	@checksum= params[:checksum] || []
+  	@descriptor= params[:descriptor] || []
+  	@mandateid= params[:mandateid] || []
+  	@tmpl_currency= params[:tmpl_currency] || []
+  	@tmpl_amount= params[:tmpl_amount] || []
+  	@resultCode= params[:resultCode] || []
+  	@resultDescription= params[:resultDescription] || []
+  	@cardBin= params[:cardBin] || []
+  	@cardLast4Digits= params[:cardLast4Digits] || []
+  	@custEmail= params[:custEmail] || []
+  	@custBankId= params[:custBankId] || []
+  	@custMerchantId= params[:custMerchantId] || []
+  	@firstName= params[:firstName] || []
+  	@lastName= params[:lastName] || []
+  	@eci= params[:eci] || []
+  	@timestamp= params[:timestamp] || []
+  ```
+</CodeGroup>
+
+---
+
+<a id="Step3"></a>
+
+## 3\. Get Payment Status
+
+To get the status of the payment you have to use a GET request. The request goes to the baseUrl + resourcePath and includes the authentication parameters.
+
+resourcePath example:
+
+```
+resourcePath=/transactionServices/REST/v1/payments/{id}
+```
+
+---
+
+<a id="Checkit"></a>
+
+## Sample Request
+
+<CodeGroup>
+  ```bash title="curl"
+  curl https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry \
+  curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
+  	-d "authentication.memberId=11344" \
+  	-d "authentication.checksum=c6e1268421b9b79fffe855b15f256538" \
+  	-d "paymentType=IN" \
+  	-d "idType=MID" \
+  	-d "merchantTransactionId=#081756894916609"
+  ```
+
+  ```groovy title="groovy"
+  import groovy.json.JsonSlurper
+
+  public static String request() {
+    def data = "authentication.memberId=11344" +
+      "&authentication.checksum=c6e1268421b9b79fffe855b15f256538" +
+      "&paymentType=IN" +
+      "&idType=MID" +
+      "&merchantTransactionId=#081756894916609"
+    def url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}".toURL()
+    def connection = url.openConnection()
+    connection.setRequestMethod("POST")
+    connection.doOutput = true
+    connection.outputStream << data
+    connection.setRequestProperty("AuthToken", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+    def json = new JsonSlurper().parseText(connection.inputStream.text)
+    json
+  }
+  println request()
+  ```
+
+  ```java title="java"
+  private String request() throws IOException {
+  	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}");
+
+  	httpURLConnection conn = (httpURLConnection) url.openConnection();
+  	conn.setRequestMethod("POST");
+  	conn.setDoInput(true);
+  	conn.setDoOutput(true);
+  	conn.setRequestProperty("AuthToken","eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA");
+
+  	String data = ""
+  		+ "authentication.memberId=11344"
+  		+ "&authentication.checksum=c6e1268421b9b79fffe855b15f256538"
+  		+ "&paymentType=IN"
+  		+ "&idType=MID"
+  		+ "&merchantTransactionId=#081756894916609";
+
+  	DataOutputStream wr = new DataOutputStream(conn.getOutputStream());
+  	wr.writeBytes(data);
+  	wr.flush();
+  	wr.close();
+  	int responseCode = conn.getResponseCode();
+  	InputStream is;
+
+  	if (responseCode >= 400) is = conn.getErrorStream();
+  	else is = conn.getInputStream();
+
+  	return IOUtils.toString(is);
+  }
+  ```
+
+  ```javascript title="node.js"
+  var http = require('https');
+  var querystring = require('querystring');
+
+  function request(callback) {
+  	var path='/transactionServices/REST/v1/inquiry/{id}';
+  	var data = querystring.stringify( {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'c6e1268421b9b79fffe855b15f256538',
+  		'paymentType' : 'IN',
+  		'idType' : 'MID',
+  		'merchantTransactionId' : '#081756894916609'
+  	});
+  	var options = {
+  		port: 443,
+  		host: 'sandbox.transactworld.com',
+  		path: path,
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/x-www-form-urlencoded',
+  			'Content-Length': data.length
+  			'AuthToken':eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA
+  		}
+  	};
+  	var postRequest = http.request(options, function(res) {
+  		res.setEncoding('utf8');
+  		res.on('data', function (chunk) {
+  			jsonRes = JSON.parse(chunk);
+  			return callback(jsonRes);
+  		});
+  	});
+  	postRequest.write(data);
+  	postRequest.end();
+  }
+  	
+  request(function(responseData) {
+  	console.log(responseData);
+  });
+  ```
+
+  ```php title="php"
+  function request() {
+  	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}";
+  	$data = "authentication.memberId=11344" .
+  		"&authentication.checksum=c6e1268421b9b79fffe855b15f256538" .
+  		"&paymentType=IN" .
+  		"&idType=MID" .
+  		"&merchantTransactionId=#081756894916609";
+
+  	$ch = curl_init();
+  	curl_setopt($ch, CURLOPT_URL, $url);
+  	curl_setopt($ch, CURLOPT_POST, 1);
+  	curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+  	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+  	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  	curl_setopt($ch, CURLOPT_HTTPHEADER, array('AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA'));
+  	$responseData = curl_exec($ch);
+  	if(curl_errno($ch)) {
+  		return curl_error($ch);
+  	}
+  	curl_close($ch);
+  	return $responseData;
+  }
+  $responseData = request();
+  ```
+
+  ```python title="python2.7"
+  import urllib, urllib2, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}";"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'c6e1268421b9b79fffe855b15f256538',
+  		'paymentType' : 'IN',
+  		'idType' : 'MID',
+  		'merchantTransactionId' : '#081756894916609'
+  	}
+  	try:
+  		opener = urllib2.build_opener(urllib2.HTTPHandler)
+  		request = urllib2.Request(url, data=urllib.urlencode(data))
+  		request.add_header('AuthToken', 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA')
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib2.HTTPError, e:
+  		return e.code;
+
+  responseData = request();
+  print responseData;
+  ```
+
+  ```python title="python3"
+  import urllib.request, urllib.parse, urllib.error, json
+
+  def request():
+  	url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}"
+  	data = {
+  		'authentication.memberId' : '11344',
+  		'authentication.checksum' : 'c6e1268421b9b79fffe855b15f256538',
+  		'paymentType' : 'IN',
+  		'idType' : 'MID',
+  		'merchantTransactionId' : '#081756894916609'
+  	}
+  	try:
+  		opener = urllib.request.build_opener(urllib.request.HTTPHandler)
+  		data = urllib.parse.urlencode(data)
+  		data = data.encode('utf-8')
+  		request = urllib.request.Request(url, data)
+  		request.get_method = lambda: 'POST'
+  		response = opener.open(request)
+  		return json.loads(response.read());
+  	except urllib.error.HTTPError as e:
+  		return e.code;
+
+  responseData = request();
+  print (responseData)
+  ```
+
+  ```ruby title="ruby"
+  require 'net/https'
+  require 'uri'
+  require 'json'
+
+  def request()
+  	uri = URI('https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}')
+  	https = Net::HTTP.new(uri.host, uri.port)
+  	http.use_ssl = true
+  	req = Net::HTTP::Post.new(uri.path)
+  	req.add_field("AuthToken" , "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA")
+  	req.set_form_data({
+  		'authentication.memberId' => '11344',
+  		'authentication.checksum' => 'c6e1268421b9b79fffe855b15f256538',
+  		'paymentType' => 'IN',
+  		'idType' => 'MID',
+  		'merchantTransactionId' => '#081756894916609'
+  	})
+  	res = https.request(req)
+  	return JSON.parse(res.body)
+  end
+
+  puts request()
+  ```
+
+  ```json title="json"
+  {
+    "authentication": {
+      "memberId": "11344",
+      "checksum": "c6e1268421b9b79fffe855b15f256538"
+    },
+    "paymentType": "IN",
+    "idType": "MID",
+    "merchantTransactionId": "#081756894916609"
+  }
+  ```
+</CodeGroup>
+
+---
+
+## Sample Response
+
+<CodeGroup>
+  ```json title="JSON"
+  {
+   "paymentId": "34265",
+   "status": "capturesuccess",
+   "paymentBrand": "VISA",
+   "paymentMode": "CC",
+   "amount": "50.50",
+   "firstName": "John",
+   "lastName": "Doe",
+   "currency": "GBP",
+   "tmpl_amount": "50.50",
+   "tmpl_currency": "GBP",
+   "merchantTransactionId": "425845651",
+   "eci": "05",
+   "result": {
+    "code": "00001",
+    "description": "Your record is found"
+   },
+   "card": {
+    "bin": "411111",
+    "last4Digits": "1111",
+    "holder": "Jon Doe",
+    "expiryMonth": "12",
+    "expiryYear": "2018"
+   },
+   "customer": {
+    "email": "john.d@.com",
+    "bankId": "AD345345",
+    "id": "45345345"
+   },
+   "timestamp": "2016-06-24 23:15:15",
+   "remark": "Transaction succeeded | Approved or completed successfully",
+   "transactionStatus": "Y",
+   "descriptor": "TestBillingDescriptor"
+  }
+  ```
+
+  ```xml title="XML"
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<paymentId>34265</paymentId>	
+  	<status>capturesuccess</status>	
+  	<paymentBrand>VISA</paymentBrand>	
+  	<paymentMode>CC</paymentMode>	
+  	<amount>50.50</amount>	
+  	<firstName>John</firstName>	
+  	<lastName>Doe</lastName>	
+  	<currency>GBP</currency>	
+  	<tmpl_amount>50.50</tmpl_amount>	
+  	<tmpl_currency>GBP</tmpl_currency>	
+  	<merchantTransactionId>425845651</merchantTransactionId>	
+  	<eci>05</eci>	
+  	<result>	
+  		<code>00001</code>	
+  		<description>Your record is found</description>	
+  	</result>
+  	<card>	
+  		<bin>411111</bin>	
+  		<last4Digits>1111</last4Digits>	
+  		<holder>Jon Doe</holder>	
+  		<expiryMonth>12</expiryMonth>	
+  		<expiryYear>2018</expiryYear>	
+  	</card>
+  	<customer>	
+  		<email>john.d@.com</email>	
+  		<bankId>AD345345</bankId>	
+  		<id>45345345</id>	
+  	</customer>
+  	<timestamp>2016-06-24 23:15:15</timestamp>	
+  	<remark>Transaction succeeded | Approved or completed successfully</remark>	
+  	<transactionStatus>Y</transactionStatus>	
+  	<descriptor>TestBillingDescriptor</descriptor>	
+  </response>
+  ```
+</CodeGroup>
+
+---
+
+<a id="credit"></a>
+
+## Hashing Rule for Get Status
+
+Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payment request send to the server.
+
+Below are the description of fields used for generating checksum:
+
+- memberId &lt;Merchant ID as shared by Transactworld>
+- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- paymentId &lt;Id of previous transaction>
+
+How to generate Checksum?
+
+Checksum has to be calculated with following combination. <br />&lt;memberId>|&lt;secureKey>|&lt;paymentId>
+
+---
+
+Standard Notification/ Callback
+
+Checksum has to be calculated with following combination. <br />&lt;paymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;short status of transaction>|&lt;secret key>
+
+Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
+
+---
+
+### Sample Code
+
+<CodeGroup>
+  ```groovy title="groovy"
+  import java.security.MessageDigest
+  def generateMD5Checksum() {
+  String values= "11344|secureKey|54303|1.00";
+  MessageDigest digest = MessageDigest.getInstance(MD5)
+  digest.update(values.bytes);
+  new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
+  }
+  ```
+
+  ```java title="java"
+  public static String generateMD5Checksum()
+  {
+  String values= "11344|secureKey|54303|1.00";
+  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
+  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
+  return generatedCheckSum;
+  }
+  ```
+
+  ```javascript title="node.js"
+  var values= "11344|secureKey|54303|1.00";
+  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
+  ```
+
+  ```php title="php"
+  function generateMD5Checksum() {
+  $values= "11344|secureKey|54303|1.00";
+  $generatedCheckSum=md5($values);
+  return $generatedCheckSum;
+  }
+  ```
+
+  ```python title="python2.7"
+  import hashlib
+  values= "11344|secureKey|54303|1.00";
+  md5hash1 = hashlib.md5(values).hexdigest()
+  ```
+
+  ```python title="python3"
+  import hashlib
+  values= "11344|secureKey|54303|1.00";
+  md5hash1 = hashlib.md5(values.encode()).hexdigest()
+  ```
+
+  ```ruby title="ruby"
+  require 'digest/md5'
+  $values= "11344|secureKey|54303|1.00";
+  md5hash1 = Digest::MD5.hexdigest( values)
+  ```
+</CodeGroup>
+
+---
+
+### Payment Modes and Brands
+
+Below are the list of payment brands for asynchronous workflow which requires the payment data.
+
+<a id="showAllBrandsBtn"></a> Show all modes & brands
