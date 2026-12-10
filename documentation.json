@@ -396,10 +396,10 @@
               {
                 "title": "Sign Up and Login",
                 "path": "user-guide/merchant-signup",
-                "icon": "log-in"
+                "icon": "user-plus"
               }
             ],
-            "icon": "folder"
+            "icon": "user-plus"
           },
           {
             "group": "MERCHANT BACKOFFICE",
@@ -437,7 +437,7 @@
               {
                 "title": "Transaction Management",
                 "path": "user-guide/merchant-transactions",
-                "icon": "file-text"
+                "icon": "arrow-left-right"
               },
               {
                 "title": "PayByLink",
@@ -462,7 +462,7 @@
               {
                 "title": "Change Password",
                 "path": "user-guide/merchant-change-password",
-                "icon": "file-text"
+                "icon": "lock"
               },
               {
                 "title": "Status Description",
@@ -470,7 +470,7 @@
                 "icon": "activity"
               }
             ],
-            "icon": "folder"
+            "icon": "layout-dashboard"
           },
           {
             "group": "User Guide",
@@ -478,7 +478,7 @@
               {
                 "title": "Partner Sign-Up & Login",
                 "path": "user-guide/partner-login",
-                "icon": "handshake"
+                "icon": "user-plus"
               }
             ],
             "icon": "users"
@@ -501,7 +501,7 @@
               {
                 "title": "Regenerate Auth Token",
                 "path": "integration/regenerate-auth-token",
-                "icon": "key"
+                "icon": "refresh-cw"
               }
             ],
             "icon": "key"
@@ -540,7 +540,7 @@
                   {
                     "title": "Card Registration",
                     "path": "integration/card-registration-specifications",
-                    "icon": "file-text"
+                    "icon": "credit-card"
                   },
                   {
                     "title": "Bank Specific Parameters",
@@ -553,7 +553,7 @@
               {
                 "title": "Response Codes",
                 "path": "integration/standard-checkout-response-codes",
-                "icon": "file-text"
+                "icon": "list-ordered"
               },
               {
                 "title": "Status Description",
@@ -568,43 +568,53 @@
             "pages": [
               {
                 "title": "Overview",
-                "path": "integration/overview"
+                "path": "integration/overview",
+                "icon": "info"
               },
               {
                 "title": "Synchronous",
-                "path": "integration/synchronous-workflow"
+                "path": "integration/synchronous-workflow",
+                "icon": "arrow-right-left"
               },
               {
                 "title": "Asynchronous",
-                "path": "integration/asynchronous-workflow"
+                "path": "integration/asynchronous-workflow",
+                "icon": "timer"
               },
               {
                 "title": "Google Pay",
-                "path": "integration/googlepay"
+                "path": "integration/googlepay",
+                "icon": "file-text"
               },
               {
                 "title": "Apple Pay",
-                "path": "integration/applepay"
+                "path": "integration/applepay",
+                "icon": "file-text"
               },
               {
                 "title": "3D workflow",
-                "path": "integration/3d-workflow"
+                "path": "integration/3d-workflow",
+                "icon": "workflow"
               },
               {
                 "title": "BackOffice",
-                "path": "integration/backoffice"
+                "path": "integration/backoffice",
+                "icon": "layout-dashboard"
               },
               {
                 "title": "Payout",
-                "path": "integration/payout"
+                "path": "integration/payout",
+                "icon": "banknote"
               },
               {
                 "title": "Tokenization",
-                "path": "integration/tokenization"
+                "path": "integration/tokenization",
+                "icon": "key"
               },
               {
                 "title": "Recurring",
-                "path": "integration/recurring-payment"
+                "path": "integration/recurring-payment",
+                "icon": "repeat"
               },
               {
                 "group": "Notification/Callback",
@@ -618,19 +628,23 @@
               },
               {
                 "title": "API Specifications",
-                "path": "integration/rest-api-specifications"
+                "path": "integration/rest-api-specifications",
+                "icon": "code"
               },
               {
                 "title": "Response Codes",
-                "path": "integration/response-codes"
+                "path": "integration/response-codes",
+                "icon": "list-ordered"
               },
               {
                 "title": "Bank Specific Parameters",
-                "path": "integration/rest-integration-bank-specific-parameters"
+                "path": "integration/rest-integration-bank-specific-parameters",
+                "icon": "sliders-horizontal"
               },
               {
                 "title": "Status Description",
-                "path": "integration/status"
+                "path": "integration/status",
+                "icon": "activity"
               }
             ],
             "icon": "puzzle"
@@ -651,7 +665,7 @@
               {
                 "title": "Response Codes",
                 "path": "integration/response-codes-android",
-                "icon": "file-text"
+                "icon": "list-ordered"
               }
             ],
             "icon": "smartphone"
@@ -664,32 +678,32 @@
           {
             "title": "STANDARD KIT",
             "path": "integration/standard-kit",
-            "icon": "file-text"
+            "icon": "package"
           },
           {
             "title": "Card Registration",
             "path": "integration/card-registration",
-            "icon": "file-text"
+            "icon": "credit-card"
           },
           {
             "title": "Dynamic QR Checkout API",
             "path": "integration/dynamic-qr-checkout-api",
-            "icon": "shopping-cart"
+            "icon": "qr-code"
           },
           {
             "title": "Dynamic QR Checkout",
             "path": "integration/dynamic-qr-checkout",
-            "icon": "shopping-cart"
+            "icon": "qr-code"
           },
           {
             "title": "Inquiry Status",
             "path": "integration/qr-inquiry-status",
-            "icon": "activity"
+            "icon": "search"
           },
           {
             "title": "Verify Details",
             "path": "integration/verify-qr",
-            "icon": "file-text"
+            "icon": "badge-check"
           },
           {
             "title": "Status Confirmation",
@@ -699,17 +713,17 @@
           {
             "title": "QR Checkout API Specifications",
             "path": "integration/qr-checkout-api-specifications",
-            "icon": "shopping-cart"
+            "icon": "qr-code"
           },
           {
             "title": "Response Codes",
             "path": "integration/qr-response-codes",
-            "icon": "file-text"
+            "icon": "list-ordered"
           },
           {
             "title": "Marketplace",
             "path": "integration/marketplace",
-            "icon": "file-text"
+            "icon": "store"
           },
           {
             "title": "Apple Pay Integration Guide",
@@ -719,7 +733,7 @@
           {
             "title": "QR Checkout Specifications",
             "path": "integration/qr-checkout-specifications",
-            "icon": "shopping-cart"
+            "icon": "qr-code"
           }
         ],
         "icon": "puzzle"
@@ -743,7 +757,7 @@
               {
                 "title": "Regenerate Auth Token",
                 "path": "merchant-api/regenerate-auth-api",
-                "icon": "key"
+                "icon": "refresh-cw"
               }
             ],
             "icon": "key"
@@ -753,39 +767,48 @@
             "pages": [
               {
                 "title": "Merchant Sign-Up",
-                "path": "merchant-api/signup"
+                "path": "merchant-api/signup",
+                "icon": "user-plus"
               },
               {
                 "title": "Generate OTP",
-                "path": "merchant-api/generate-otp"
+                "path": "merchant-api/generate-otp",
+                "icon": "smartphone"
               },
               {
                 "title": "Verify OTP",
-                "path": "merchant-api/verify-otp"
+                "path": "merchant-api/verify-otp",
+                "icon": "badge-check"
               },
               {
                 "title": "Merchant Login",
-                "path": "merchant-api/merchant-login"
+                "path": "merchant-api/merchant-login",
+                "icon": "log-in"
               },
               {
                 "title": "Change Password",
-                "path": "merchant-api/change-password"
+                "path": "merchant-api/change-password",
+                "icon": "lock"
               },
               {
                 "title": "Update SSO Mechant Details",
-                "path": "merchant-api/update-sso-merchant-details"
+                "path": "merchant-api/update-sso-merchant-details",
+                "icon": "refresh-cw"
               },
               {
                 "title": "Update Merchant Password SSO Key",
-                "path": "merchant-api/update-merchant-password-sso-key"
+                "path": "merchant-api/update-merchant-password-sso-key",
+                "icon": "refresh-cw"
               },
               {
                 "title": "Merchant Forgot Password",
-                "path": "merchant-api/forgot-password"
+                "path": "merchant-api/forgot-password",
+                "icon": "lock"
               },
               {
                 "title": "Get Terminal Details",
-                "path": "merchant-api/get-terminal-details"
+                "path": "merchant-api/get-terminal-details",
+                "icon": "terminal"
               },
               {
                 "group": "API Specifications",
@@ -800,7 +823,8 @@
               },
               {
                 "title": "Merchant Response Codes",
-                "path": "merchant-api/response-codes"
+                "path": "merchant-api/response-codes",
+                "icon": "list-ordered"
               }
             ],
             "icon": "folder"
@@ -827,7 +851,7 @@
               {
                 "title": "Regenerate Auth Token",
                 "path": "invoice-api/regenerate-auth-api",
-                "icon": "key"
+                "icon": "refresh-cw"
               }
             ],
             "icon": "key"
@@ -843,17 +867,17 @@
               {
                 "title": "Cancel Invoice",
                 "path": "invoice-api/cancel-invoice",
-                "icon": "receipt"
+                "icon": "circle-x"
               },
               {
                 "title": "Regenerate Invoice",
                 "path": "invoice-api/regenerate-invoice",
-                "icon": "receipt"
+                "icon": "refresh-cw"
               },
               {
                 "title": "Remind Invoice",
                 "path": "invoice-api/remind-invoice",
-                "icon": "receipt"
+                "icon": "bell"
               },
               {
                 "title": "API Specifications",
@@ -863,7 +887,7 @@
               {
                 "title": "Response Codes",
                 "path": "invoice-api/response-codes",
-                "icon": "file-text"
+                "icon": "list-ordered"
               }
             ],
             "icon": "receipt"
@@ -899,7 +923,7 @@
               {
                 "title": "Get Transaction List",
                 "path": "invoice-api/get-transaction-list",
-                "icon": "file-text"
+                "icon": "arrow-left-right"
               },
               {
                 "title": "Invoice Status",
