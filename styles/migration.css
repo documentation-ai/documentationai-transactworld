@@ -93,7 +93,8 @@ body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p > a:only-chi
 body:not(:has(.dai-sidebar-column)) .dai-article h4 { margin-top: 40px; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] ul { list-style: none; padding-left: 0; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] { margin-top: 48px; row-gap: 36px; }
-body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a { border-bottom-color: transparent !important; text-decoration: none !important; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a { border-bottom-color: transparent !important; text-decoration: none !important; font-weight: 400 !important; color: #18181b !important; }
+.dark body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a { color: #f4f4f5 !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] li a:hover { border-bottom-color: currentColor !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 16px !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 > span[class*="cursor-pointer"] { display: none; }
