@@ -91,4 +91,5 @@ body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p > a:only-chi
 .dark body:not(:has(.dai-sidebar-column)) .dai-article .mdx-container > p > a:only-child { background: #f4f4f5; color: #18181b !important; }
 body:not(:has(.dai-sidebar-column)) .dai-article h4 { margin-top: 40px; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] ul { list-style: none; padding-left: 0; }
+body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] + [data-component="Columns"] { margin-top: 36px; }
 body:not(:has(.dai-sidebar-column)) .dai-article [data-component="Columns"] h4 { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
