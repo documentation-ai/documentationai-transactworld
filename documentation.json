@@ -681,11 +681,6 @@
             "icon": "package"
           },
           {
-            "title": "Card Registration",
-            "path": "integration/card-registration",
-            "icon": "credit-card"
-          },
-          {
             "title": "Dynamic QR Checkout API",
             "path": "integration/dynamic-qr-checkout-api",
             "icon": "qr-code"
@@ -935,6 +930,15 @@
           }
         ],
         "icon": "receipt"
+      }
+    ]
+  },
+  "hidden": {
+    "pages": [
+      {
+        "title": "Card Registration",
+        "path": "integration/card-registration",
+        "icon": "credit-card"
       }
     ]
   }
