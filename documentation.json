@@ -681,54 +681,14 @@
             "icon": "package"
           },
           {
-            "title": "Dynamic QR Checkout API",
-            "path": "integration/dynamic-qr-checkout-api",
-            "icon": "qr-code"
-          },
-          {
-            "title": "Dynamic QR Checkout",
-            "path": "integration/dynamic-qr-checkout",
-            "icon": "qr-code"
-          },
-          {
-            "title": "Inquiry Status",
-            "path": "integration/qr-inquiry-status",
-            "icon": "search"
-          },
-          {
-            "title": "Verify Details",
-            "path": "integration/verify-qr",
-            "icon": "badge-check"
-          },
-          {
-            "title": "Status Confirmation",
-            "path": "integration/confirm-qr",
-            "icon": "activity"
-          },
-          {
-            "title": "QR Checkout API Specifications",
-            "path": "integration/qr-checkout-api-specifications",
-            "icon": "qr-code"
-          },
-          {
             "title": "Response Codes",
             "path": "integration/qr-response-codes",
             "icon": "list-ordered"
           },
           {
-            "title": "Marketplace",
-            "path": "integration/marketplace",
-            "icon": "store"
-          },
-          {
             "title": "Apple Pay Integration Guide",
             "path": "integration/apple-pay-integration-guide",
             "icon": "puzzle"
-          },
-          {
-            "title": "QR Checkout Specifications",
-            "path": "integration/qr-checkout-specifications",
-            "icon": "qr-code"
           }
         ],
         "icon": "puzzle"
@@ -939,6 +899,46 @@
         "title": "Card Registration",
         "path": "integration/card-registration",
         "icon": "credit-card"
+      },
+      {
+        "title": "Dynamic QR Checkout API",
+        "path": "integration/dynamic-qr-checkout-api",
+        "icon": "qr-code"
+      },
+      {
+        "title": "Dynamic QR Checkout",
+        "path": "integration/dynamic-qr-checkout",
+        "icon": "qr-code"
+      },
+      {
+        "title": "Inquiry Status",
+        "path": "integration/qr-inquiry-status",
+        "icon": "search"
+      },
+      {
+        "title": "Verify Details",
+        "path": "integration/verify-qr",
+        "icon": "badge-check"
+      },
+      {
+        "title": "Status Confirmation",
+        "path": "integration/confirm-qr",
+        "icon": "activity"
+      },
+      {
+        "title": "QR Checkout API Specifications",
+        "path": "integration/qr-checkout-api-specifications",
+        "icon": "qr-code"
+      },
+      {
+        "title": "Marketplace",
+        "path": "integration/marketplace",
+        "icon": "store"
+      },
+      {
+        "title": "QR Checkout Specifications",
+        "path": "integration/qr-checkout-specifications",
+        "icon": "qr-code"
       }
     ]
   }
