@@ -1374,12 +1374,39 @@ To get transaction list merchant first needs to generate authentication token an
 <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
   ```json JSON
   {
-   "paymentId": "54303",
+   "paymentId": "54289",
+   "status": "capturesuccess",
+   "paymentBrand": "MC",
+   "paymentMode": "CC",
+   "amount": "1.00",
    "result": {
-    "code": "00006",
-    "description": "Transaction cancelled successfully"
+    "code": "00026",
+    "description": "Your record found successfully"
    },
-   "timestamp": "2018-04-02 15:29:34"
+   "card": {
+    "bin": "520000",
+    "last4Digits": "0023",
+    "holder": "John Doe",
+    "expiryMonth": "07",
+    "expiryYear": "2022"
+   },
+   "customer": {
+    "email": "john.d@xyz.com"
+   },
+   "timestamp": "2018-04-02 15:33:06",
+   "remark": "Approved",
+   "transactionStatus": "Y",
+   "eci": "5",
+   "descriptor": "merchantBillingDescriptor",
+   "firstName": "John",
+   "lastName": "Doe",
+   "merchantTransactionId": "Test Transaction01",
+   "tmpl_amount": "1.00",
+   "currency": "USD",
+   "tmpl_currency": "USD",
+   "orderDescription": "buying Cell Phone",
+   "companyName": "Company Name",
+   "merchantContact": "John Doe"
   }
   ```
 
