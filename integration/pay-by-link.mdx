@@ -1,14 +1,13 @@
 ---
 title: Pay By Link
 ---
-
 The PayByLink API allows merchants to generate a secure payment link that can be shared with customers for completing transactions. The API accepts payment and customer details and returns a unique payment URL.
 
 The merchant can perform transactions using our Pay By Link API.
 
 ---
 
-<a id="payout"></a>
+<a id="payout" />
 
 A POST request must be sent over HTTPS to the following endpoint: `merchantServices/api/v1/generatePayByLink`
 
@@ -18,7 +17,7 @@ Merchant needs to set authentication token in header for each request. To genera
 
 ## Sample Request
 
-```
+```typescript
 https://sandbox.transactworld.com/merchantServices/api/v1/generatePayByLink
 
 {
@@ -45,7 +44,7 @@ https://sandbox.transactworld.com/merchantServices/api/v1/generatePayByLink
 
 ## Sample Response
 
-```
+```typescript
 {
     "result": {
         "code": "00026",
@@ -58,7 +57,7 @@ https://sandbox.transactworld.com/merchantServices/api/v1/generatePayByLink
 
 ---
 
-<a id="credit"></a>
+<a id="credit" />
 
 ## Hashing Rule
 
@@ -66,13 +65,13 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below are the description of fields used for generating checksum:
 
-- memberId &lt;Merchant ID as shared by Transactworld>
-- orderid &lt;Unique transaction ID provided by Merchant>
-- amount &lt;Amount of transaction>
-- memberkey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- memberId \<Merchant ID as shared by Transactworld>
+- orderid \<Unique transaction ID provided by Merchant>
+- amount \<Amount of transaction>
+- memberkey \<Secure Key that can be generated through Transactworld's dashboard>
 
-How to generate Checksum?
+**How to generate Checksum?**
 
 Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:
 
-&lt;memberId>|&lt;orderid>|&lt;amount>|&lt;memberkey>
+\<memberId>|\<orderid>|\<amount>|\<memberkey>

@@ -52,7 +52,7 @@ To start the process, merchant has to send an initial payment request to the Ser
   <Tab title="CreditCards">
     <Tabs>
       <Tab title="VISA">
-        <CodeGroup default-tab="0" show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
           ```groovy groovy
           Params params = new Params(memberId:'11344',language:'ENG',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'GBP',TMPL_CURRENCY:'GBP',terminalid:'1106',reservedField1:'',paymentMode:'CC',paymentBrand:'VISA')
 
@@ -7170,7 +7170,7 @@ Below are the description of fields used for generating checksum.
 - merchantRedirectUrl \<Customer is redirected to this url >
 - secureKey \<Secure Key that can be generated through Transactworld's dashboard>
 
-How to generate Checksum for request ?
+**How to generate Checksum for request ?**
 
 Checksum can be calculated with the following combination and needs to be send along with the authentication parameters in each server-to-server request: \<memberId>|\<totype>|\<amount>|\<merchantTransactionId>|\<merchantRedirectUrl>|\<secureKey>
 
@@ -7245,13 +7245,13 @@ Below are the description of fields used for generating checksum.
 - status \<Status of the transaction>
 - secureKey \<Secure Key that can be generated through Transactworld's dashboard>
 
-How to generate Checksum for response ?
+**How to generate Checksum for response ?**
 
 Checksum can be calculated with the following combination. \<PaymentId>|\<merchantTransactionId>|\<amount>|\<status>|\<secureKey>
 
 ---
 
-Standard Notification/ Callback
+**Standard Notification/ Callback**
 
 Checksum can be calculated with the following combination. \<paymentId>|\<merchantTransactionId>|\<amount>|\<short status of transaction>|\<secret key>
 
