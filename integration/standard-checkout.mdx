@@ -1,8 +1,7 @@
 ---
 title: Standard Checkout
 ---
-
-In a standard checkout merchant needs to post the intial request to Transactworld hosted checkout page where customer will provide card/account details. Once the payment is verified customer is redirected back to the `merchantRedirectUrl` along with the payment status. 
+In a standard checkout merchant needs to post the intial request to Transactworld hosted checkout page where customer will provide card/account details. Once the payment is verified customer is redirected back to the `merchantRedirectUrl` along with the payment status.
 
 The initial request must contain all the required information:
 
@@ -13,7 +12,7 @@ The initial request must contain all the required information:
 
 Standard checkout request has to be sent to our endpoint i.e. `/transaction/Checkout` using POST method.
 
-In our [API Specifications](/integration/standard-checkout-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/integration/standard-checkout-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 ## Google Pay as hosted checkout
 
@@ -25,23 +24,23 @@ In order to use [Google Pay](/integration/googlepay) hosted checkout option you 
 
 ## Workflow
 
-## [1\. Post an Initial Payment](#Step1)
+## [1. Post an Initial Payment](#Step1)
 
 Merchant needs to post the intial request to Transactworld hosted checkout page.
 
-## [2\. Redirect to Transactworld hosted page](#Step2)
+## [2. Redirect to Transactworld hosted page](#Step2)
 
 Customer will provide his/her card/account details on Transactworld hosted checkout page.
 
-## [3\. Return to Merchant's Website](#Step3)
+## [3. Return to Merchant's Website](#Step3)
 
 After payment confirmation, customer will be redirected to merchant's website.
 
 ---
 
-<a id="Step1"></a>
+<a id="Step1" />
 
-## 1\. Post an Initial Payment
+## 1. Post an Initial Payment
 
 To start the process, merchant has to send an initial payment request to the Server for the Hosted Payment Page. Here `merchantRedirectUrl` has to be url-encoded.
 
@@ -53,8 +52,8 @@ To start the process, merchant has to send an initial payment request to the Ser
   <Tab title="CreditCards">
     <Tabs>
       <Tab title="VISA">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup default-tab="0" show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',language:'ENG',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'GBP',TMPL_CURRENCY:'GBP',terminalid:'1106',reservedField1:'',paymentMode:'CC',paymentBrand:'VISA')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -86,7 +85,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String language="ENG";
           String checksum="85b7005f7956548a50520923a2d62b";
@@ -168,7 +167,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```node.js node.js
           var memberId="11344"
           var language="ENG"
           var checksum="85b7005f7956548a50520923a2d62b"
@@ -252,7 +251,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $language="ENG";
           $checksum="85b7005f7956548a50520923a2d62b";
@@ -334,7 +333,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           language="ENG"
           checksum="85b7005f7956548a50520923a2d62b"
@@ -416,7 +415,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @language="ENG"
           @checksum="85b7005f7956548a50520923a2d62b"
@@ -475,8 +474,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="MC">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'8704fe2bb7cb0b8a17edfd2a6e83790a',totype:'docspartner',merchantTransactionId:'Transaction 03',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@xyz.com',ip:'192.168.0.1',currency:'GBP',TMPL_CURRENCY:'GBP',terminalid:'1106',reservedField1:'',paymentMode:'CC',paymentBrand:'MC')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -507,7 +506,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="8704fe2bb7cb0b8a17edfd2a6e83790a";
           String totype="docspartner";
@@ -587,7 +586,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="8704fe2bb7cb0b8a17edfd2a6e83790a"
           var totype="docspartner"
@@ -669,7 +668,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="8704fe2bb7cb0b8a17edfd2a6e83790a";
           $totype="docspartner";
@@ -749,7 +748,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="8704fe2bb7cb0b8a17edfd2a6e83790a"
           totype="docspartner"
@@ -829,7 +828,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="8704fe2bb7cb0b8a17edfd2a6e83790a"
           @totype="docspartner"
@@ -890,8 +889,8 @@ To start the process, merchant has to send an initial payment request to the Ser
   <Tab title="EWallet">
     <Tabs>
       <Tab title="PERFECTMONEY">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'004998c3074588062bad5e49b328f461',totype:'docspartner',merchantTransactionId:'Transaction 13',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.notificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@xyz.com',ip:'192.168.0.1',currency:'EUR',TMPL_CURRENCY:'EUR',terminalid:'1106',reservedField1:'',paymentMode:'EW',paymentBrand:'PERFECTMONEY')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -922,7 +921,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="004998c3074588062bad5e49b328f461";
           String totype="docspartner";
@@ -976,7 +975,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="004998c3074588062bad5e49b328f461"
           var totype="docspartner"
@@ -1032,7 +1031,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="004998c3074588062bad5e49b328f461";
           $totype="docspartner";
@@ -1086,7 +1085,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="004998c3074588062bad5e49b328f461"
           totype="docspartner"
@@ -1140,7 +1139,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="004998c3074588062bad5e49b328f461"
           @totype="docspartner"
@@ -1197,8 +1196,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="MANDATO">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'004998c3074588062bad5e49b328f461',totype:'docspartner',merchantTransactionId:'Transaction 13',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.notificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@xyz.com',ip:'192.168.0.1',currency:'EUR',TMPL_CURRENCY:'EUR',terminalid:'1106',reservedField1:'',paymentMode:'EW',paymentBrand:'MANDATO')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -1229,7 +1228,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="004998c3074588062bad5e49b328f461";
           String totype="docspartner";
@@ -1283,7 +1282,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="004998c3074588062bad5e49b328f461"
           var totype="docspartner"
@@ -1339,7 +1338,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="004998c3074588062bad5e49b328f461";
           $totype="docspartner";
@@ -1393,7 +1392,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="004998c3074588062bad5e49b328f461"
           totype="docspartner"
@@ -1447,7 +1446,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="004998c3074588062bad5e49b328f461"
           @totype="docspartner"
@@ -1504,8 +1503,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="SKRILL">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'a24d9ab29d4c0301ca502a3e09e59d13',totype:'docspartner',merchantTransactionId:'Transaction 15',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.notificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@xyz.com',ip:'192.168.0.1',currency:'EUR',TMPL_CURRENCY:'EUR',terminalid:'1106',reservedField1:'',paymentMode:'EW',paymentBrand:'SKRILL')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -1536,7 +1535,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="a24d9ab29d4c0301ca502a3e09e59d13";
           String totype="docspartner";
@@ -1590,7 +1589,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="a24d9ab29d4c0301ca502a3e09e59d13"
           var totype="docspartner"
@@ -1646,7 +1645,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="a24d9ab29d4c0301ca502a3e09e59d13";
           $totype="docspartner";
@@ -1700,7 +1699,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="a24d9ab29d4c0301ca502a3e09e59d13"
           totype="docspartner"
@@ -1754,7 +1753,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="a24d9ab29d4c0301ca502a3e09e59d13"
           @totype="docspartner"
@@ -1811,8 +1810,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="NETELLER">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'cca3a3576a3f254af01c9c6c969b8034',totype:'docspartner',merchantTransactionId:'Transaction 17',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.notificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@xyz.com',ip:'192.168.0.1',currency:'EUR',TMPL_CURRENCY:'EUR',terminalid:'1106',reservedField1:'',paymentMode:'EW',paymentBrand:'NETELLER')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -1843,7 +1842,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="cca3a3576a3f254af01c9c6c969b8034";
           String totype="docspartner";
@@ -1897,7 +1896,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="cca3a3576a3f254af01c9c6c969b8034"
           var totype="docspartner"
@@ -1953,7 +1952,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="cca3a3576a3f254af01c9c6c969b8034";
           $totype="docspartner";
@@ -2007,7 +2006,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="cca3a3576a3f254af01c9c6c969b8034"
           totype="docspartner"
@@ -2061,7 +2060,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="cca3a3576a3f254af01c9c6c969b8034"
           @totype="docspartner"
@@ -2118,8 +2117,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="EPAY">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'6bae4daeb577ab6f1c2d84f48a280869',totype:'docspartner',merchantTransactionId:'Transaction 20',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.notificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@xyz.com',ip:'192.168.0.1',currency:'EUR',TMPL_CURRENCY:'EUR',terminalid:'1106',reservedField1:'',paymentMode:'EW',paymentBrand:'EPAY')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -2150,7 +2149,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="6bae4daeb577ab6f1c2d84f48a280869";
           String totype="docspartner";
@@ -2204,7 +2203,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="6bae4daeb577ab6f1c2d84f48a280869"
           var totype="docspartner"
@@ -2260,7 +2259,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="6bae4daeb577ab6f1c2d84f48a280869";
           $totype="docspartner";
@@ -2314,7 +2313,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="6bae4daeb577ab6f1c2d84f48a280869"
           totype="docspartner"
@@ -2368,7 +2367,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="6bae4daeb577ab6f1c2d84f48a280869"
           @totype="docspartner"
@@ -2425,8 +2424,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="GOOGLEPAY">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',firstName:'John',lastName:'Doe',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'GBP',TMPL_CURRENCY:'GBP',terminalid:'1106',paymentMode:'EW',paymentBrand:'GOOGLEPAY')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -2458,7 +2457,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="85b7005f7956548a50520923a2d62b";
           String totype="docspartner";
@@ -2540,7 +2539,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="85b7005f7956548a50520923a2d62b"
           var totype="docspartner"
@@ -2624,7 +2623,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="85b7005f7956548a50520923a2d62b";
           $totype="docspartner";
@@ -2706,7 +2705,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="85b7005f7956548a50520923a2d62b"
           totype="docspartner"
@@ -2788,7 +2787,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="85b7005f7956548a50520923a2d62b"
           @totype="docspartner"
@@ -2847,8 +2846,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="APPLEPAY">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',firstName:'John',lastName:'Doe',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'GBP',TMPL_CURRENCY:'GBP',terminalid:'1106',paymentMode:'EW',paymentBrand:'APPLEPAY')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -2880,7 +2879,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="85b7005f7956548a50520923a2d62b";
           String totype="docspartner";
@@ -2962,7 +2961,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="85b7005f7956548a50520923a2d62b"
           var totype="docspartner"
@@ -3046,7 +3045,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="85b7005f7956548a50520923a2d62b";
           $totype="docspartner";
@@ -3128,7 +3127,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="85b7005f7956548a50520923a2d62b"
           totype="docspartner"
@@ -3210,7 +3209,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="85b7005f7956548a50520923a2d62b"
           @totype="docspartner"
@@ -3269,8 +3268,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="BLIK">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',firstName:'John',lastName:'Doe',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'TRY',TMPL_CURRENCY:'TRY',terminalid:'1106',paymentMode:'EW',paymentBrand:'BLIK')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -3302,7 +3301,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="85b7005f7956548a50520923a2d62b";
           String totype="docspartner";
@@ -3384,7 +3383,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="85b7005f7956548a50520923a2d62b"
           var totype="docspartner"
@@ -3468,7 +3467,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="85b7005f7956548a50520923a2d62b";
           $totype="docspartner";
@@ -3550,7 +3549,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="85b7005f7956548a50520923a2d62b"
           totype="docspartner"
@@ -3632,7 +3631,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="85b7005f7956548a50520923a2d62b"
           @totype="docspartner"
@@ -3691,8 +3690,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="MBWAY">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',firstName:'John',lastName:'Doe',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'TRY',TMPL_CURRENCY:'TRY',terminalid:'1106',paymentMode:'EW',paymentBrand:'MBWAY')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -3724,7 +3723,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="85b7005f7956548a50520923a2d62b";
           String totype="docspartner";
@@ -3806,7 +3805,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="85b7005f7956548a50520923a2d62b"
           var totype="docspartner"
@@ -3890,7 +3889,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="85b7005f7956548a50520923a2d62b";
           $totype="docspartner";
@@ -3972,7 +3971,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="85b7005f7956548a50520923a2d62b"
           totype="docspartner"
@@ -4054,7 +4053,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="85b7005f7956548a50520923a2d62b"
           @totype="docspartner"
@@ -4117,8 +4116,8 @@ To start the process, merchant has to send an initial payment request to the Ser
   <Tab title="Bank Transfer">
     <Tabs>
       <Tab title="EFT">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'ZAR',TMPL_CURRENCY:'ZAR',terminalid:'1106',paymentMode:'BT',paymentBrand:'EFT')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -4148,7 +4147,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="85b7005f7956548a50520923a2d62b";
           String totype="docspartner";
@@ -4226,7 +4225,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="85b7005f7956548a50520923a2d62b"
           var totype="docspartner"
@@ -4306,7 +4305,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="85b7005f7956548a50520923a2d62b";
           $totype="docspartner";
@@ -4384,7 +4383,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="85b7005f7956548a50520923a2d62b"
           totype="docspartner"
@@ -4462,7 +4461,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="85b7005f7956548a50520923a2d62b"
           @totype="docspartner"
@@ -4517,8 +4516,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="VFD">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'NGN',TMPL_CURRENCY:'NGN',terminalid:'1106',paymentMode:'BT',paymentBrand:'VFD')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -4548,7 +4547,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="85b7005f7956548a50520923a2d62b";
           String totype="docspartner";
@@ -4626,7 +4625,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="85b7005f7956548a50520923a2d62b"
           var totype="docspartner"
@@ -4706,7 +4705,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="85b7005f7956548a50520923a2d62b";
           $totype="docspartner";
@@ -4784,7 +4783,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="85b7005f7956548a50520923a2d62b"
           totype="docspartner"
@@ -4862,7 +4861,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="85b7005f7956548a50520923a2d62b"
           @totype="docspartner"
@@ -4917,8 +4916,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="DepositExpress">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'BRL',TMPL_CURRENCY:'BRL',terminalid:'1106',paymentMode:'BT',paymentBrand:'DepositExpress')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -4948,7 +4947,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="85b7005f7956548a50520923a2d62b";
           String totype="docspartner";
@@ -5026,7 +5025,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="85b7005f7956548a50520923a2d62b"
           var totype="docspartner"
@@ -5106,7 +5105,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="85b7005f7956548a50520923a2d62b";
           $totype="docspartner";
@@ -5184,7 +5183,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="85b7005f7956548a50520923a2d62b"
           totype="docspartner"
@@ -5262,7 +5261,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="85b7005f7956548a50520923a2d62b"
           @totype="docspartner"
@@ -5317,8 +5316,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="OPENBANKING">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'GBP',TMPL_CURRENCY:'GBP',terminalid:'1106',paymentMode:'BT',paymentBrand:'OPENBANKING')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -5348,7 +5347,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="85b7005f7956548a50520923a2d62b";
           String totype="docspartner";
@@ -5426,7 +5425,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="85b7005f7956548a50520923a2d62b"
           var totype="docspartner"
@@ -5506,7 +5505,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="85b7005f7956548a50520923a2d62b";
           $totype="docspartner";
@@ -5584,7 +5583,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="85b7005f7956548a50520923a2d62b"
           totype="docspartner"
@@ -5662,7 +5661,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="85b7005f7956548a50520923a2d62b"
           @totype="docspartner"
@@ -5717,8 +5716,8 @@ To start the process, merchant has to send an initial payment request to the Ser
       </Tab>
 
       <Tab title="PSBANK">
-        <CodeGroup>
-          ```groovy title="groovy"
+        <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+          ```groovy groovy
           Params params = new Params(memberId:'11344',checksum:'85b7005f7956548a50520923a2d62b',totype:'docspartner',merchantTransactionId:'Transaction01',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@domain.com',ip:'192.168.0.1',currency:'AUD',TMPL_CURRENCY:'USD',terminalid:'1106',paymentMode:'BT',paymentBrand:'PSBANK')
 
           <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -5748,7 +5747,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </g:form>
           ```
 
-          ```jsp title="jsp"
+          ```jsp jsp
           String memberId="11344";
           String checksum="85b7005f7956548a50520923a2d62b";
           String totype="docspartner";
@@ -5826,7 +5825,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var memberId="11344"
           var checksum="85b7005f7956548a50520923a2d62b"
           var totype="docspartner"
@@ -5906,7 +5905,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```php title="php"
+          ```php php
           $memberId="11344";
           $checksum="85b7005f7956548a50520923a2d62b";
           $totype="docspartner";
@@ -5984,7 +5983,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```python title="python"
+          ```python python
           memberId="11344"
           checksum="85b7005f7956548a50520923a2d62b"
           totype="docspartner"
@@ -6062,7 +6061,7 @@ To start the process, merchant has to send an initial payment request to the Ser
           </form>
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           @memberId="11344"
           @checksum="85b7005f7956548a50520923a2d62b"
           @totype="docspartner"
@@ -6119,8 +6118,8 @@ To start the process, merchant has to send an initial payment request to the Ser
   </Tab>
 
   <Tab title="GPAY">
-    <CodeGroup>
-      ```groovy title="groovy"
+    <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+      ```groovy groovy
       Params params = new Params(memberId:'11344',checksum:'8704fe2bb7cb0b8a17edfd2a6e83790a',totype:'docspartner',merchantTransactionId:'Transaction 03',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@xyz.com',ip:'192.168.0.1',currency:'GBP',TMPL_CURRENCY:'GBP',terminalid:'1106',reservedField1:'',paymentMode:'GPAY',paymentBrand:'Googlepay')
 
       <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -6151,7 +6150,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </g:form>
       ```
 
-      ```jsp title="jsp"
+      ```jsp jsp
       String memberId="11344";
       String checksum="8704fe2bb7cb0b8a17edfd2a6e83790a";
       String totype="docspartner";
@@ -6231,7 +6230,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </form>
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var memberId="11344"
       var checksum="8704fe2bb7cb0b8a17edfd2a6e83790a"
       var totype="docspartner"
@@ -6313,7 +6312,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </form>
       ```
 
-      ```php title="php"
+      ```php php
       $memberId="11344";
       $checksum="8704fe2bb7cb0b8a17edfd2a6e83790a";
       $totype="docspartner";
@@ -6393,7 +6392,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </form>
       ```
 
-      ```python title="python"
+      ```python python
       memberId="11344"
       checksum="8704fe2bb7cb0b8a17edfd2a6e83790a"
       totype="docspartner"
@@ -6473,7 +6472,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </form>
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       @memberId="11344"
       @checksum="8704fe2bb7cb0b8a17edfd2a6e83790a"
       @totype="docspartner"
@@ -6530,8 +6529,8 @@ To start the process, merchant has to send an initial payment request to the Ser
   </Tab>
 
   <Tab title="APAY">
-    <CodeGroup>
-      ```groovy title="groovy"
+    <CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+      ```groovy groovy
       Params params = new Params(memberId:'11344',checksum:'8704fe2bb7cb0b8a17edfd2a6e83790a',totype:'docspartner',merchantTransactionId:'Transaction 03',amount:'1.00',TMPL_AMOUNT:'1.00',orderDescription:'Test Transaction',merchantRedirectUrl:'https://www.merchantRedirectUrl.com',notificationUrl:'https://www.merchantNotificationUrl.com',country:'UK',city:'Aston',state:'NA',postcode:'CH5 3LJ',street:'19 Scrimshire Lane',telnocc:'+44',phone:'07730432996',email:'john.d@xyz.com',ip:'192.168.0.1',currency:'GBP',TMPL_CURRENCY:'GBP',terminalid:'1106',reservedField1:'',paymentMode:'APAY',paymentBrand:'Applepay')
 
       <g:form method="POST" action="https://sandbox.transactworld.com/transaction/Checkout">
@@ -6562,7 +6561,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </g:form>
       ```
 
-      ```jsp title="jsp"
+      ```jsp jsp
       String memberId="11344";
       String checksum="8704fe2bb7cb0b8a17edfd2a6e83790a";
       String totype="docspartner";
@@ -6642,7 +6641,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </form>
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var memberId="11344"
       var checksum="8704fe2bb7cb0b8a17edfd2a6e83790a"
       var totype="docspartner"
@@ -6724,7 +6723,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </form>
       ```
 
-      ```php title="php"
+      ```php php
       $memberId="11344";
       $checksum="8704fe2bb7cb0b8a17edfd2a6e83790a";
       $totype="docspartner";
@@ -6804,7 +6803,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </form>
       ```
 
-      ```python title="python"
+      ```python python
       memberId="11344"
       checksum="8704fe2bb7cb0b8a17edfd2a6e83790a"
       totype="docspartner"
@@ -6884,7 +6883,7 @@ To start the process, merchant has to send an initial payment request to the Ser
       </form>
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       @memberId="11344"
       @checksum="8704fe2bb7cb0b8a17edfd2a6e83790a"
       @totype="docspartner"
@@ -6943,17 +6942,17 @@ To start the process, merchant has to send an initial payment request to the Ser
 
 ---
 
-<a id="Step2"></a>
+<a id="Step2" />
 
-## 2\. Redirect to Transactworld hosted page
+## 2. Redirect to Transactworld hosted page
 
 The account holder will be redirected to Transactworld hosted page, where the account holder can fill the card/account details.
 
 ---
 
-<a id="Step3"></a>
+<a id="Step3" />
 
-## 3\. Return to Merchant's Website
+## 3. Return to Merchant's Website
 
 Once the payment has been processed, the customer will be redirected to your `merchantRedirectUrl` along with a POST parameters.
 
@@ -6963,8 +6962,8 @@ You can also check the payment confirmation with our [Backoffice Inquiry](/integ
 
 ## Sample code for reading the response
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+  ```groovy groovy
   def response = {
   	 def trackingid = params.trackingid
   	 def paymentId = params.paymentId
@@ -6997,7 +6996,7 @@ You can also check the payment confirmation with our [Backoffice Inquiry](/integ
   }
   ```
 
-  ```jsp title="jsp"
+  ```jsp jsp
   String trackingid= request.getParameter("trackingid");
   String paymentId= request.getParameter("paymentId");
   String token= request.getParameter("token");
@@ -7028,7 +7027,7 @@ You can also check the payment confirmation with our [Backoffice Inquiry](/integ
   String timestamp= request.getParameter("timestamp");
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var trackingid= request.body.trackingid
   var paymentId= request.body.paymentId
   var token= request.body.token
@@ -7059,7 +7058,7 @@ You can also check the payment confirmation with our [Backoffice Inquiry](/integ
   var timestamp= request.body.timestamp
   ```
 
-  ```php title="php"
+  ```php php
   $trackingid= $_REQUEST["trackingid"];
   $paymentId= $_REQUEST["paymentId"];
   $token= $_REQUEST["token"];
@@ -7090,7 +7089,7 @@ You can also check the payment confirmation with our [Backoffice Inquiry](/integ
   $timestamp= $_REQUEST["timestamp"];
   ```
 
-  ```python title="python"
+  ```python python
   trackingid= form.getvalue('trackingid');
   paymentId= form.getvalue('paymentId');
   token= form.getvalue('token');
@@ -7121,7 +7120,7 @@ You can also check the payment confirmation with our [Backoffice Inquiry](/integ
   timestamp= form.getvalue('timestamp');
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   def show_data
   	@trackingid= params[:trackingid] || []
   	@paymentId= params[:paymentId] || []
@@ -7156,7 +7155,7 @@ You can also check the payment confirmation with our [Backoffice Inquiry](/integ
 
 ---
 
-<a id="credit"></a>
+<a id="credit" />
 
 ## Hashing Rule For Request
 
@@ -7164,23 +7163,23 @@ Transactworld supports MD5 Cryptographic Hash for the authenticity of payment re
 
 Below are the description of fields used for generating checksum.
 
-- memberId &lt;Merchant ID as shared by Transactworld>
-- totype &lt;Name of PSP>
-- amount &lt;Amount of transaction>
-- merchantTransactionId &lt;Unique transaction ID provided by merchant>
-- merchantRedirectUrl &lt;Customer is redirected to this url >
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- memberId \<Merchant ID as shared by Transactworld>
+- totype \<Name of PSP>
+- amount \<Amount of transaction>
+- merchantTransactionId \<Unique transaction ID provided by merchant>
+- merchantRedirectUrl \<Customer is redirected to this url >
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
 
 How to generate Checksum for request ?
 
-Checksum can be calculated with the following combination and needs to be send along with the authentication parameters in each server-to-server request: <br />&lt;memberId>|&lt;totype>|&lt;amount>|&lt;merchantTransactionId>|&lt;merchantRedirectUrl>|&lt;secureKey>
+Checksum can be calculated with the following combination and needs to be send along with the authentication parameters in each server-to-server request: \<memberId>|\<totype>|\<amount>|\<merchantTransactionId>|\<merchantRedirectUrl>|\<secureKey>
 
 ---
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
@@ -7190,7 +7189,7 @@ Checksum can be calculated with the following combination and needs to be send a
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
@@ -7200,12 +7199,12 @@ Checksum can be calculated with the following combination and needs to be send a
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
   $generatedCheckSum=md5($values);
@@ -7213,19 +7212,19 @@ Checksum can be calculated with the following combination and needs to be send a
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "11344|docspartner|1.00|Transaction01|https://www.merchantRedirectUrl.com|secureKey";
   md5hash1 = Digest::MD5.hexdigest( values)
@@ -7240,23 +7239,23 @@ Transactworld supports MD5 Cryptographic Hash for the authenticity of payment re
 
 Below are the description of fields used for generating checksum.
 
-- PaymentId &lt;Payment ID of the transaction>
-- merchantTransactionId &lt;Unique transaction ID provided by merchant>
-- amount &lt;Amount of transaction>
-- status &lt;Status of the transaction>
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- PaymentId \<Payment ID of the transaction>
+- merchantTransactionId \<Unique transaction ID provided by merchant>
+- amount \<Amount of transaction>
+- status \<Status of the transaction>
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
 
 How to generate Checksum for response ?
 
-Checksum can be calculated with the following combination. <br />&lt;PaymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;status>|&lt;secureKey>
+Checksum can be calculated with the following combination. \<PaymentId>|\<merchantTransactionId>|\<amount>|\<status>|\<secureKey>
 
 ---
 
 Standard Notification/ Callback
 
-Checksum can be calculated with the following combination. <br />&lt;paymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;short status of transaction>|&lt;secret key>
+Checksum can be calculated with the following combination. \<paymentId>|\<merchantTransactionId>|\<amount>|\<short status of transaction>|\<secret key>
 
-Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
+Example :  77251|011E1D8A5C034|156.00|N|\<merchant secret key>
 
 ---
 
@@ -7264,4 +7263,4 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
 
 Find below the list of payment modes and brands for standard checkout.
 
-<a id="showAllBrandsBtn"></a> Show all modes and brands
+&#x20;Show all modes and brands
