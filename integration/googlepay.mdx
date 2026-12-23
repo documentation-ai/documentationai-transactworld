@@ -18,8 +18,6 @@ Your merchant ID can be found on the dashboard on the Google pay Developer tab.
 ### Hosts
 
 - Test: [https://sandbox.transactworld.com/](https://sandbox.transactworld.com/)
-
-
 - Live: Kindly contact to our support team
 
 ---
@@ -105,7 +103,7 @@ Merchant needs to set Authentication token in header while posting request. To g
     <Tabs>
       <Tab title="Pan only">
         <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
-          ```bash curl
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -643,7 +641,7 @@ Merchant needs to set Authentication token in header while posting request. To g
 
       <Tab title="Cryptogram 3ds">
         <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
-          ```bash curl
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -1210,7 +1208,7 @@ Merchant needs to set Authentication token in header while posting request. To g
 
   <Tab title="Googlepay Encrypted">
     <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
-      ```bash curl
+      ```curl curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -1673,7 +1671,7 @@ Merchant needs to set Authentication token in header while posting request. To g
 
   <Tab title="Googlepay Redirect">
     <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
-      ```bash curl
+      ```curl curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
