@@ -1,14 +1,15 @@
 ---
 title: Set Invoice Configuration Details
 ---
-
 A merchant can perform following Invoice operations using our REST API.
 
 - [Set Configuration Details](#generate) an invoice
 
 ---
 
-<a id="capture"></a><a id="generate"></a>
+<a id="capture" />
+
+<a id="generate" />
 
 ## How to set Invoice Configuration Details?
 
@@ -16,18 +17,18 @@ Invoice configuration setting request has to be sent to our REST endpoint i.e. `
 
 Merchant requires Auth Token to set Invoice Configuration Details
 
-In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 To set invoice configuration details merchant first needs to generate authentication token and set it in header. To generate auth token please refer [Auth token API](/invoice-api/auth-api).
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```curl
   curl https://sandbox.transactworld.com/invoiceServices/REST/v1/updateInvoiceConfig \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "authentication.memberId=11344" \
@@ -40,7 +41,7 @@ To set invoice configuration details merchant first needs to generate authentica
   	-d "actionType=SET"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -64,7 +65,7 @@ To set invoice configuration details merchant first needs to generate authentica
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/invoiceServices/REST/v1/updateInvoiceConfig");
 
@@ -98,7 +99,7 @@ To set invoice configuration details merchant first needs to generate authentica
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -141,7 +142,7 @@ To set invoice configuration details merchant first needs to generate authentica
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/updateInvoiceConfig";
   	$data = "authentication.memberId=11344" .
@@ -170,7 +171,7 @@ To set invoice configuration details merchant first needs to generate authentica
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -199,7 +200,7 @@ To set invoice configuration details merchant first needs to generate authentica
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -229,7 +230,7 @@ To set invoice configuration details merchant first needs to generate authentica
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -257,7 +258,7 @@ To set invoice configuration details merchant first needs to generate authentica
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "memberId": "11344",
@@ -277,8 +278,8 @@ To set invoice configuration details merchant first needs to generate authentica
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "memberId": "11344",
    "statusInvoiceResult": {
@@ -288,7 +289,7 @@ To set invoice configuration details merchant first needs to generate authentica
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<memberId>11344</memberId>	
@@ -308,21 +309,21 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below is the description of fields use for generating checksum.
 
-- memberId &lt;Merchant ID as shared by Transactworld >
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- memberId \<Merchant ID as shared by Transactworld >
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
 
 How to generate Checksum ?
 
 Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:
 
-Generate Invoice: <br />&lt;memberId>|&lt;membersecurekey>|&lt;merchantRedirectUrl>
+Generate Invoice: \<memberId>|\<membersecurekey>|\<merchantRedirectUrl>
 
 ---
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "11344|secureKey";
@@ -332,7 +333,7 @@ Generate Invoice: <br />&lt;memberId>|&lt;membersecurekey>|&lt;merchantRedirectU
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "11344|secureKey";
@@ -342,12 +343,12 @@ Generate Invoice: <br />&lt;memberId>|&lt;membersecurekey>|&lt;merchantRedirectU
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "11344|secureKey";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "11344|secureKey";
   $generatedCheckSum=md5($values);
@@ -355,19 +356,19 @@ Generate Invoice: <br />&lt;memberId>|&lt;membersecurekey>|&lt;merchantRedirectU
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "11344|secureKey";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "11344|secureKey";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "11344|secureKey";
   md5hash1 = Digest::MD5.hexdigest( values)
