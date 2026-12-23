@@ -1,7 +1,6 @@
 ---
 title: Synchronous
 ---
-
 Merchant needs to be PCI compliant in order to perform synchronous payment.
 
 In a synchronous workflow the payment data are directly sent to the server with initial payment request. That means that the transaction can be processed straight away.
@@ -19,7 +18,7 @@ For our Synchronous Workflow REST API you can use the following types of initial
 
 ---
 
-<a id="preauth"></a>
+<a id="preauth" />
 
 ## Preauthorization (PA):
 
@@ -29,7 +28,7 @@ The `paymentType` for this request will be `PA`.
 
 You can also place a capture transaction request against a successful PA using our [Backoffice](/integration/backoffice) APIs.
 
-<a id="debit"></a>
+<a id="debit" />
 
 ## Debit (DB):
 
@@ -37,22 +36,22 @@ Debit request has to be sent to our REST endpoint i.e. `/transactionServices/RES
 
 With a DB request a successfully authorized transaction gets captured immediately.
 
-The `paymentType` for this request will be `DB`. 
+The `paymentType` for this request will be `DB`.
 
-In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 Merchant needs to set Authentication token in header while posting request. To generate authentication token, please refer [Auth token API](/integration/transaction-AuthToken).
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```curl curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -97,7 +96,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       	-d "merchant_website_url=https://www.abc.com"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -153,7 +152,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -219,7 +218,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -294,7 +293,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
       	$data = "authentication.memberId=11344" .
@@ -355,7 +354,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -416,7 +415,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -478,7 +477,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -538,7 +537,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -596,8 +595,8 @@ Merchant needs to set Authentication token in header while posting request. To g
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -640,7 +639,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       	-d "merchant_website_url=https://www.abc.com"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -694,7 +693,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -758,7 +757,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -831,7 +830,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
       	$data = "authentication.memberId=11344" .
@@ -890,7 +889,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -949,7 +948,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -1009,7 +1008,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -1067,7 +1066,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -1129,8 +1128,8 @@ Merchant needs to set Authentication token in header while posting request. To g
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "54279",
        "paymentBrand": "VISA",
@@ -1159,7 +1158,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>54279</paymentId>	
@@ -1192,8 +1191,8 @@ Merchant needs to set Authentication token in header while posting request. To g
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "54279",
        "paymentBrand": "VISA",
@@ -1222,7 +1221,7 @@ Merchant needs to set Authentication token in header while posting request. To g
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>54279</paymentId>	
@@ -1257,7 +1256,7 @@ Merchant needs to set Authentication token in header while posting request. To g
 
 ---
 
-<a id="credit"></a>
+<a id="credit" />
 
 ## Hashing Rule
 
@@ -1265,29 +1264,29 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below is the description of fields use for generating checksum.
 
-- memberId &lt;Merchant ID as shared by Transactworld >
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
-- merchantTransactionId &lt;Unique transaction ID prived by merchant>
-- amount &lt;Amount of transaction>
+- memberId \<Merchant ID as shared by Transactworld >
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
+- merchantTransactionId \<Unique transaction ID prived by merchant>
+- amount \<Amount of transaction>
 
 How to generate Checksum ?
 
-Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:<br />&lt;memberId>|&lt;secureKey>|&lt;merchantTransactionId>|&lt;amount>
+Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:\<memberId>|\<secureKey>|\<merchantTransactionId>|\<amount>
 
 ---
 
 Standard Notification/ Callback
 
-Checksum has to be calculated with following combination. <br />&lt;paymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;short status of transaction>|&lt;secret key>
+Checksum has to be calculated with following combination. \<paymentId>|\<merchantTransactionId>|\<amount>|\<short status of transaction>|\<secret key>
 
-Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
+Example :  77251|011E1D8A5C034|156.00|N|\<merchant secret key>
 
 ---
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "11344|secureKey|RestTransaction01|50.00";
@@ -1297,7 +1296,7 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "11344|secureKey|RestTransaction01|50.00";
@@ -1307,12 +1306,12 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "11344|secureKey|RestTransaction01|50.00";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "11344|secureKey|RestTransaction01|50.00";
   $generatedCheckSum=md5($values);
@@ -1320,19 +1319,19 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "11344|secureKey|RestTransaction01|50.00";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "11344|secureKey|RestTransaction01|50.00";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "11344|secureKey|RestTransaction01|50.00";
   md5hash1 = Digest::MD5.hexdigest( values)
@@ -1345,4 +1344,4 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
 
 Find below the list of payment modes and brands for synchronous workflow.
 
-<a id="showAllBrandsBtn"></a> Show all modes & brands
+&#x20;Show all modes & brands
