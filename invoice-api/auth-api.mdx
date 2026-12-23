@@ -1,31 +1,32 @@
 ---
 title: Auth API
 ---
-
 A merchant has to get an authentication token before process any API.
 
 - [Auth API](#generate)
 
-Merchant can generate an authentication token. He can use that token to authenticate all the other apis.<br /> This Authentication token will be valid for 1 hour.
+Merchant can generate an authentication token. He can use that token to authenticate all the other apis. This Authentication token will be valid for 1 hour.
 
 ---
 
-<a id="capture"></a><a id="generate"></a>
+<a id="capture" />
+
+<a id="generate" />
 
 ## How to Generate Authentication token?
 
 Auth token generation request has to be sent to our REST endpoint i.e. `invoiceServices/REST/v1/authToken` using POST method.
 
-In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```curl curl
   curl https://sandbox.transactworld.com/invoiceServices/REST/v1/authToken \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "authentication.partnerId=489" \
@@ -33,7 +34,7 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
   	-d "authentication.sKey=secureKey"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -52,7 +53,7 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/invoiceServices/REST/v1/authToken");
 
@@ -81,7 +82,7 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -119,7 +120,7 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/authToken";
   	$data = "authentication.partnerId=489" .
@@ -143,7 +144,7 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -167,7 +168,7 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -192,7 +193,7 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -215,7 +216,7 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "partnerId": "489",
@@ -232,8 +233,8 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "partnerId": "489",
    "memberId": "11344",
@@ -247,7 +248,7 @@ In our [API Specifications](/invoice-api/invoice-api-specifications) you can fin
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<partnerId>489</partnerId>	
