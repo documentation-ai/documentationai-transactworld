@@ -1,15 +1,14 @@
 ---
 title: Get Terminal Details
 ---
-
 ---
 
-<a id="merchantSampleRequest"></a>
+<a id="merchantSampleRequest" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```curl curl
   curl https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "paymentBrand=" \
@@ -17,7 +16,7 @@ title: Get Terminal Details
   	-d "authentication.memberId=11388"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -36,7 +35,7 @@ title: Get Terminal Details
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags");
 
@@ -65,7 +64,7 @@ title: Get Terminal Details
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -103,7 +102,7 @@ title: Get Terminal Details
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/getMemberAllTerminalFlags";
   	$data = "paymentBrand=" .
@@ -127,7 +126,7 @@ title: Get Terminal Details
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -151,7 +150,7 @@ title: Get Terminal Details
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -176,7 +175,7 @@ title: Get Terminal Details
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -199,7 +198,7 @@ title: Get Terminal Details
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "paymentBrand": "",
     "paymentMode": "",
@@ -214,8 +213,8 @@ title: Get Terminal Details
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "result": {
     "code": "00026",
@@ -305,7 +304,7 @@ title: Get Terminal Details
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<result>	

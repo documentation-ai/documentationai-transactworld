@@ -1,21 +1,20 @@
 ---
 title: Merchant Sign Up
 ---
-
 Partner can register a Merchant with Transactworld using this API.
 
 Merchant sign up request is send over HTTPS to the `/merchantServices/api/v1/merchantSignup` resource using POST method.
 
-In our [API Specifications](/merchant-api/api-specifications) you can find a full list of parameters that can be sent in the request. Also number of parameters varies you can see in our [Sample Request](#merchantSampleRequest) given below. 
+In our [API Specifications](/merchant-api/api-specifications) you can find a full list of parameters that can be sent in the request. Also number of parameters varies you can see in our [Sample Request](#merchantSampleRequest) given below.
 
 ---
 
-<a id="merchantSampleRequest"></a>
+<a id="merchantSampleRequest" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```curl curl
   curl https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "authentication.partnerId=489" \
@@ -32,7 +31,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
   	-d "merchant.website=http://www.abc.com"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -60,7 +59,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup");
 
@@ -98,7 +97,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -145,7 +144,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/merchantSignup";
   	$data = "authentication.partnerId=489" .
@@ -178,7 +177,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -211,7 +210,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -245,7 +244,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -277,7 +276,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "partnerId": "489",
@@ -303,8 +302,8 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "partnerId": "489",
    "memberId": "13249",
@@ -317,7 +316,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<partnerId>489</partnerId>	
@@ -334,7 +333,7 @@ In our [API Specifications](/merchant-api/api-specifications) you can find a ful
 
 ---
 
-<a id="credit"></a>
+<a id="credit" />
 
 ## Hashing Rule
 
@@ -342,23 +341,23 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 The Merchant sign up API requires below details to be passed along with the request for authentication and authorization:
 
-- login &lt;Login name of a Merchant>
-- partner's secureKey &lt;Partner secure key that can be generated through Transactworld's dashboard >
-- Merchant's password &lt;Merchant's password >
-- partnerId &lt;ID of a Partner who is going to send a request>
+- login \<Login name of a Merchant>
+- partner's secureKey \<Partner secure key that can be generated through Transactworld's dashboard >
+- Merchant's password \<Merchant's password >
+- partnerId \<ID of a Partner who is going to send a request>
 
 How to generate Checksum?
 
-A checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:<br /> 
+A checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:
 
-Merchant sign up by Partner:<br /> &lt;username>|&lt;partner's secureKey>|&lt;password>|&lt;partnerId>
+Merchant sign up by Partner: \<username>|\<partner's secureKey>|\<password>|\<partnerId>
 
 ---
 
 ## Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "testMerchant|secureKey|test@1234|195";
@@ -368,7 +367,7 @@ Merchant sign up by Partner:<br /> &lt;username>|&lt;partner's secureKey>|&lt;pa
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "testMerchant|secureKey|test@1234|195";
@@ -378,12 +377,12 @@ Merchant sign up by Partner:<br /> &lt;username>|&lt;partner's secureKey>|&lt;pa
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "testMerchant|secureKey|test@1234|195";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "testMerchant|secureKey|test@1234|195";
   $generatedCheckSum=md5($values);
@@ -391,19 +390,19 @@ Merchant sign up by Partner:<br /> &lt;username>|&lt;partner's secureKey>|&lt;pa
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "testMerchant|secureKey|test@1234|195";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "testMerchant|secureKey|test@1234|195";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "testMerchant|secureKey|test@1234|195";
   md5hash1 = Digest::MD5.hexdigest( values)
