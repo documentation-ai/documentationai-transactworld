@@ -1,7 +1,6 @@
 ---
 title: Invoice Status
 ---
-
 A merchant can perform following Invoice operations using our REST API.
 
 - [Status](#inquiry) of invoice
@@ -10,24 +9,26 @@ Merchant can get the status of the customer's invoice.
 
 ---
 
-<a id="capture"></a><a id="inquiry"></a>
+<a id="capture" />
+
+<a id="inquiry" />
 
 ## Status of the Invoice?
 
 The `merchantInvoiceId` will be referred and a POST request will be send over HTTPS to the `invoiceServices/REST/v1/inquiry` endpoint.
 
-In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 To get invoice status merchant first needs to generate authentication token and set it in header. To generate auth token please refer [Auth token API](/invoice-api/auth-api).
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```curl curl
   curl https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "merchantInvoiceId=Invoice01" \
@@ -35,7 +36,7 @@ To get invoice status merchant first needs to generate authentication token and 
   	-d "authentication.memberId=11344"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -54,7 +55,7 @@ To get invoice status merchant first needs to generate authentication token and 
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry");
 
@@ -83,7 +84,7 @@ To get invoice status merchant first needs to generate authentication token and 
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -121,7 +122,7 @@ To get invoice status merchant first needs to generate authentication token and 
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/inquiry";
   	$data = "merchantInvoiceId=Invoice01" .
@@ -145,7 +146,7 @@ To get invoice status merchant first needs to generate authentication token and 
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -169,7 +170,7 @@ To get invoice status merchant first needs to generate authentication token and 
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -194,7 +195,7 @@ To get invoice status merchant first needs to generate authentication token and 
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -217,7 +218,7 @@ To get invoice status merchant first needs to generate authentication token and 
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "merchantInvoiceId": "Invoice01",
     "invoiceId": "1746",
@@ -232,8 +233,8 @@ To get invoice status merchant first needs to generate authentication token and 
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "memberId": "11344",
    "statusInvoiceResult": {
@@ -250,7 +251,7 @@ To get invoice status merchant first needs to generate authentication token and 
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<memberId>11344</memberId>	
