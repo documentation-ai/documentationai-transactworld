@@ -1,7 +1,6 @@
 ---
 title: Asynchronous
 ---
-
 Merchant needs to be PCI compliant in order to perform synchronous payment.
 
 In an asynchronous workflow the account holder has to verify the payment. Once the account holder verifies the account he/she is redirected back to the merchantRedirectUrl. The merchant than can query the status of payment.
@@ -19,23 +18,23 @@ You can perform the following types of initial payments using our Asynchronous W
 
 ---
 
-<a id="preauth"></a>
+<a id="preauth" />
 
 ## Preauthorization (PA):
 
-Preauthorization request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method. 
+Preauthorization request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
 
 The `paymentType` for this request will be `PA`.
 
 You can also place a capture transaction request against a successful PA using our [Backoffice](/integration/backoffice) APIs.
 
-<a id="debit"></a>
+<a id="debit" />
 
 ## Debit (DB):
 
 With the DB request a successfully authorized transaction gets captured immediately.
 
-Debit request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method. 
+Debit request has to be sent to our REST endpoint i.e. `/transactionServices/REST/v1/payments` using POST method.
 
 The `paymentType` for this request will be `DB`.
 
@@ -47,23 +46,23 @@ Merchant needs to set Authentication token in header while posting request. To g
 
 ## Workflow
 
-## [1\. Send an Initial Payment](#Step1)
+## [1. Send an Initial Payment](#Step1)
 
 After you send the request parameters server-to-server you receive the redirected information.
 
-## [2\. Redirect the customer](#Step2)
+## [2. Redirect the customer](#Step2)
 
 Redirect the consumer to the checkout page.
 
-## [3\. Get the payment status](#Step3)
+## [3. Get the payment status](#Step3)
 
 Now you can check if the payment was successful.
 
 ---
 
-<a id="Step1"></a>
+<a id="Step1" />
 
-## 1\. Send an Initial Payment
+## 1. Send an Initial Payment
 
 To start the process, the merchant has to send a server-to-server initial payment request. Here `merchantRedirectUrl` has to be url-encoded.
 
@@ -75,8 +74,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
   <Tab title="CreditCards">
     <Tabs>
       <Tab title="VISA">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -105,7 +104,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -145,7 +144,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -195,7 +194,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -254,7 +253,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -299,7 +298,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -344,7 +343,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -390,7 +389,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -434,7 +433,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -472,8 +471,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="MC">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -502,7 +501,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -542,7 +541,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -592,7 +591,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -651,7 +650,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -696,7 +695,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -741,7 +740,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -787,7 +786,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -831,7 +830,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -873,8 +872,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
   <Tab title="EWallet">
     <Tabs>
       <Tab title="SKRILL">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -901,7 +900,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -939,7 +938,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -987,7 +986,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -1044,7 +1043,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -1087,7 +1086,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -1130,7 +1129,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -1174,7 +1173,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -1216,7 +1215,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -1252,8 +1251,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="NETELLER">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -1280,7 +1279,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -1318,7 +1317,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -1366,7 +1365,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -1423,7 +1422,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -1466,7 +1465,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -1509,7 +1508,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -1553,7 +1552,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -1595,7 +1594,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -1631,8 +1630,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="PERFECTMONEY">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -1659,7 +1658,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -1697,7 +1696,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -1745,7 +1744,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -1802,7 +1801,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -1845,7 +1844,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -1888,7 +1887,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -1932,7 +1931,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -1974,7 +1973,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -2010,8 +2009,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="JETON">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -2038,7 +2037,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -2076,7 +2075,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -2124,7 +2123,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -2181,7 +2180,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -2224,7 +2223,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -2267,7 +2266,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -2311,7 +2310,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -2353,7 +2352,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -2389,8 +2388,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="EPAY">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -2417,7 +2416,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -2455,7 +2454,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -2503,7 +2502,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -2560,7 +2559,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -2603,7 +2602,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -2646,7 +2645,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -2690,7 +2689,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -2732,7 +2731,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -2768,8 +2767,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="QIWI">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -2795,7 +2794,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -2832,7 +2831,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -2879,7 +2878,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -2935,7 +2934,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -2977,7 +2976,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -3019,7 +3018,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -3062,7 +3061,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -3103,7 +3102,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -3138,8 +3137,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="YANDEX">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -3165,7 +3164,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -3202,7 +3201,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -3249,7 +3248,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -3305,7 +3304,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -3347,7 +3346,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -3389,7 +3388,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -3432,7 +3431,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -3473,7 +3472,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -3508,8 +3507,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="APPLEPAY">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -3535,7 +3534,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -3572,7 +3571,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -3619,7 +3618,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -3675,7 +3674,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -3717,7 +3716,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -3759,7 +3758,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -3802,7 +3801,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -3843,7 +3842,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -3878,8 +3877,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="GOOGLEPAY">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -3905,7 +3904,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -3942,7 +3941,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -3989,7 +3988,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -4045,7 +4044,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -4087,7 +4086,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -4129,7 +4128,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -4172,7 +4171,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -4213,7 +4212,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -4248,8 +4247,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="IDEAL">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -4275,7 +4274,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -4312,7 +4311,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -4359,7 +4358,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -4415,7 +4414,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -4457,7 +4456,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -4499,7 +4498,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -4542,7 +4541,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -4583,7 +4582,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -4618,8 +4617,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="MBWAY">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -4645,7 +4644,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -4682,7 +4681,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -4729,7 +4728,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -4785,7 +4784,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -4827,7 +4826,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -4869,7 +4868,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -4912,7 +4911,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -4953,7 +4952,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -4988,8 +4987,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="PAYBOL">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -5015,7 +5014,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -5052,7 +5051,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -5099,7 +5098,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -5155,7 +5154,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -5197,7 +5196,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -5239,7 +5238,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -5282,7 +5281,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -5323,7 +5322,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -5358,8 +5357,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="MANDATO">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -5385,7 +5384,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -5422,7 +5421,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -5469,7 +5468,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -5525,7 +5524,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -5567,7 +5566,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -5609,7 +5608,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -5652,7 +5651,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -5693,7 +5692,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -5728,8 +5727,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="BLIK">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -5755,7 +5754,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -5792,7 +5791,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -5839,7 +5838,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -5895,7 +5894,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -5937,7 +5936,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -5979,7 +5978,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -6022,7 +6021,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -6063,7 +6062,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -6102,8 +6101,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
   <Tab title="Bank Transfer">
     <Tabs>
       <Tab title="BANCONTACT">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -6132,7 +6131,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -6172,7 +6171,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -6222,7 +6221,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -6281,7 +6280,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -6326,7 +6325,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -6371,7 +6370,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -6417,7 +6416,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -6461,7 +6460,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -6499,8 +6498,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="VFD">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -6529,7 +6528,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -6569,7 +6568,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -6619,7 +6618,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -6678,7 +6677,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -6723,7 +6722,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -6768,7 +6767,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -6814,7 +6813,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -6858,7 +6857,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -6896,8 +6895,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="TRUSTY">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -6926,7 +6925,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -6966,7 +6965,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -7016,7 +7015,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -7075,7 +7074,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -7120,7 +7119,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -7165,7 +7164,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -7211,7 +7210,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -7255,7 +7254,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -7293,8 +7292,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="EPS">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -7323,7 +7322,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -7363,7 +7362,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -7413,7 +7412,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -7472,7 +7471,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -7517,7 +7516,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -7562,7 +7561,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -7608,7 +7607,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -7652,7 +7651,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -7690,8 +7689,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="MULTIBANCO">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -7720,7 +7719,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -7760,7 +7759,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -7810,7 +7809,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -7869,7 +7868,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -7914,7 +7913,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -7959,7 +7958,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -8005,7 +8004,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -8049,7 +8048,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -8087,8 +8086,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="OPENBANKING">
-        <CodeGroup>
-          ```bash title="curl"
+        <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+          ```curl curl
           curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
           curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
           	-d "authentication.memberId=11344" \
@@ -8117,7 +8116,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           	-d "notificationUrl=www.merchantNotificationUrl.com"
           ```
 
-          ```groovy title="groovy"
+          ```groovy groovy
           import groovy.json.JsonSlurper
 
           public static String request() {
@@ -8157,7 +8156,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           println request()
           ```
 
-          ```java title="java"
+          ```java java
           private String request() throws IOException {
           	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -8207,7 +8206,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```javascript title="node.js"
+          ```javascript node.js
           var http = require('https');
           var querystring = require('querystring');
 
@@ -8266,7 +8265,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           });
           ```
 
-          ```php title="php"
+          ```php php
           function request() {
           	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
           	$data = "authentication.memberId=11344" .
@@ -8311,7 +8310,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           $responseData = request();
           ```
 
-          ```python title="python2.7"
+          ```python python2.7
           import urllib, urllib2, json
 
           def request():
@@ -8356,7 +8355,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print responseData;
           ```
 
-          ```python title="python3"
+          ```python python3
           import urllib.request, urllib.parse, urllib.error, json
 
           def request():
@@ -8402,7 +8401,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           print (responseData)
           ```
 
-          ```ruby title="ruby"
+          ```ruby ruby
           require 'net/https'
           require 'uri'
           require 'json'
@@ -8446,7 +8445,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           puts request()
           ```
 
-          ```json title="json"
+          ```json json
           {
             "authentication": {
               "memberId": "11344",
@@ -8494,8 +8493,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
   <Tab title="CreditCards">
     <Tabs>
       <Tab title="VISA">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34267",
            "paymentType": "PA",
@@ -8515,7 +8514,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34267</paymentId>	
@@ -8539,8 +8538,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="MC">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34270",
            "paymentType": "PA",
@@ -8609,7 +8608,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34270</paymentId>	
@@ -8696,8 +8695,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
   <Tab title="EWallet">
     <Tabs>
       <Tab title="IDEAL">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34272",
            "paymentType": "PA",
@@ -8716,7 +8715,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34272</paymentId>	
@@ -8739,8 +8738,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="SKRILL">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34272",
            "paymentType": "PA",
@@ -8759,7 +8758,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34272</paymentId>	
@@ -8782,8 +8781,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="NETELLER">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34273",
            "paymentType": "PA",
@@ -8802,7 +8801,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34273</paymentId>	
@@ -8825,8 +8824,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="PERFECTMONEY">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34275",
            "paymentType": "PA",
@@ -8845,7 +8844,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34275</paymentId>	
@@ -8868,8 +8867,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="JETON">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34277",
            "paymentType": "PA",
@@ -8888,7 +8887,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34277</paymentId>	
@@ -8911,8 +8910,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="EPAY">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34278",
            "paymentType": "PA",
@@ -8931,7 +8930,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34278</paymentId>	
@@ -8954,8 +8953,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="QIWI">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "56033",
            "paymentType": "DB",
@@ -8979,7 +8978,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>56033</paymentId>	
@@ -9007,8 +9006,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="YANDEX">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "56033",
            "paymentType": "DB",
@@ -9032,7 +9031,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>56033</paymentId>	
@@ -9060,8 +9059,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="APPLEPAY">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34272",
            "paymentType": "PA",
@@ -9080,7 +9079,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34272</paymentId>	
@@ -9103,8 +9102,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="GOOGLEPAY">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34272",
            "paymentType": "PA",
@@ -9123,7 +9122,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34272</paymentId>	
@@ -9146,8 +9145,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="BLIK">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34272",
            "paymentType": "PA",
@@ -9166,7 +9165,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34272</paymentId>	
@@ -9189,8 +9188,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="BANCONTACT">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34272",
            "paymentType": "PA",
@@ -9209,7 +9208,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34272</paymentId>	
@@ -9232,8 +9231,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="MBWAY">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34272",
            "paymentType": "PA",
@@ -9252,7 +9251,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34272</paymentId>	
@@ -9275,8 +9274,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="PAYBOL">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34272",
            "paymentType": "PA",
@@ -9295,7 +9294,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34272</paymentId>	
@@ -9318,8 +9317,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="MANDATO">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "34272",
            "paymentType": "PA",
@@ -9338,7 +9337,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>34272</paymentId>	
@@ -9365,8 +9364,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
   <Tab title="Bank Transfer">
     <Tabs>
       <Tab title="EFT">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "195569",
            "paymentType": "DB",
@@ -9387,7 +9386,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>195569</paymentId>	
@@ -9412,8 +9411,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="VFD">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "195570",
            "paymentType": "DB",
@@ -9434,7 +9433,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>195570</paymentId>	
@@ -9459,8 +9458,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="MULTIBANCO">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "195570",
            "paymentType": "DB",
@@ -9481,7 +9480,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>195570</paymentId>	
@@ -9506,8 +9505,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
       </Tab>
 
       <Tab title="OPENBANKING">
-        <CodeGroup>
-          ```json title="JSON"
+        <CodeGroup tabs={["JSON","XML"]}>
+          ```json JSON
           {
            "paymentId": "195570",
            "paymentType": "DB",
@@ -9528,7 +9527,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
           }
           ```
 
-          ```xml title="XML"
+          ```xml XML
           <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
           <response>
           	<paymentId>195570</paymentId>	
@@ -9557,7 +9556,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
 
 ---
 
-<a id="credit"></a>
+<a id="credit" />
 
 ## Hashing Rule
 
@@ -9565,21 +9564,21 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below is the description of fields used for generating checksum:
 
-- memberId &lt;Merchant ID as shared by Transactworld>
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
-- merchantTransactionId &lt;Unique transaction ID provided by merchant>
-- amount &lt;Amount of transaction>
+- memberId \<Merchant ID as shared by Transactworld>
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
+- merchantTransactionId \<Unique transaction ID provided by merchant>
+- amount \<Amount of transaction>
 
 How to generate Checksum?
 
-Checksum has to be calculated with following combination.<br />&lt;memberId>|&lt;secureKey>|&lt;merchantTransactionId>|&lt;amount>
+Checksum has to be calculated with following combination.\<memberId>|\<secureKey>|\<merchantTransactionId>|\<amount>
 
 ---
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "11344|secureKey|RestTransaction01|50.00";
@@ -9589,7 +9588,7 @@ Checksum has to be calculated with following combination.<br />&lt;memberId>|&lt
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "11344|secureKey|RestTransaction01|50.00";
@@ -9599,12 +9598,12 @@ Checksum has to be calculated with following combination.<br />&lt;memberId>|&lt
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "11344|secureKey|RestTransaction01|50.00";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "11344|secureKey|RestTransaction01|50.00";
   $generatedCheckSum=md5($values);
@@ -9612,19 +9611,19 @@ Checksum has to be calculated with following combination.<br />&lt;memberId>|&lt
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "11344|secureKey|RestTransaction01|50.00";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "11344|secureKey|RestTransaction01|50.00";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "11344|secureKey|RestTransaction01|50.00";
   md5hash1 = Digest::MD5.hexdigest( values)
@@ -9633,17 +9632,17 @@ Checksum has to be calculated with following combination.<br />&lt;memberId>|&lt
 
 ---
 
-<a id="Step2"></a>
+<a id="Step2" />
 
-## 2\. Redirect the Customer
+## 2. Redirect the Customer
 
 The account holder has to be redirected to `redirect.url` received in the initial payment response. If any parameters are present in the initial payment response than they should be POST in the redirect. If not, it’s enough to forward it straight to the `redirect.url`.
 
-Once the payment has been processed, the customer is redirected to your `merchantRedirectUrl` along with a POST parameter `resourcePath`. 
+Once the payment has been processed, the customer is redirected to your `merchantRedirectUrl` along with a POST parameter `resourcePath`.
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
@@ -9651,14 +9650,14 @@ Once the payment has been processed, the customer is redirected to your `merchan
 <form action="<redirectUrl>">  <input type="hidden" name=<name1> value=<value1> >  <input type="hidden" name=<name2> value=<value1> >  ...  <input type="hidden" name=<nameN> value=<valueN> ></form>
 ```
 
-<a id="formdiv"></a>
+<a id="formdiv" />
 
 ---
 
 ## Sample response
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+  ```groovy groovy
   def response = {
   	 def trackingid = params.trackingid
   	 def paymentId = params.paymentId
@@ -9691,7 +9690,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   }
   ```
 
-  ```jsp title="jsp"
+  ```jsp jsp
   String trackingid= request.getParameter("trackingid");
   String paymentId= request.getParameter("paymentId");
   String token= request.getParameter("token");
@@ -9722,7 +9721,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   String timestamp= request.getParameter("timestamp");
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var trackingid= request.body.trackingid
   var paymentId= request.body.paymentId
   var token= request.body.token
@@ -9753,7 +9752,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   var timestamp= request.body.timestamp
   ```
 
-  ```php title="php"
+  ```php php
   $trackingid= $_REQUEST["trackingid"];
   $paymentId= $_REQUEST["paymentId"];
   $token= $_REQUEST["token"];
@@ -9784,7 +9783,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   $timestamp= $_REQUEST["timestamp"];
   ```
 
-  ```python title="python"
+  ```python python
   trackingid= form.getvalue('trackingid');
   paymentId= form.getvalue('paymentId');
   token= form.getvalue('token');
@@ -9815,7 +9814,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   timestamp= form.getvalue('timestamp');
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   def show_data
   	@trackingid= params[:trackingid] || []
   	@paymentId= params[:paymentId] || []
@@ -9850,9 +9849,9 @@ Once the payment has been processed, the customer is redirected to your `merchan
 
 ---
 
-<a id="Step3"></a>
+<a id="Step3" />
 
-## 3\. Get Payment Status
+## 3. Get Payment Status
 
 To get the status of the payment you have to use a GET request. The request goes to the baseUrl + resourcePath and includes the authentication parameters.
 
@@ -9864,12 +9863,12 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```curl curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "authentication.memberId=11344" \
@@ -9879,7 +9878,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   	-d "merchantTransactionId=#081756894916609"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -9900,7 +9899,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}");
 
@@ -9931,7 +9930,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -9971,7 +9970,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}";
   	$data = "authentication.memberId=11344" .
@@ -9997,7 +9996,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -10023,7 +10022,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -10050,7 +10049,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -10075,7 +10074,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "memberId": "11344",
@@ -10092,8 +10091,8 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "paymentId": "56020",
    "status": "capturesuccess",
@@ -10128,7 +10127,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<paymentId>56020</paymentId>	
@@ -10167,7 +10166,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
 
 ---
 
-<a id="credit"></a>
+<a id="credit" />
 
 ## Hashing Rule for Get Status
 
@@ -10175,28 +10174,28 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below are the description of fields used for generating checksum:
 
-- memberId &lt;Merchant ID as shared by Transactworld>
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
-- paymentId &lt;Id of previous transaction>
+- memberId \<Merchant ID as shared by Transactworld>
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
+- paymentId \<Id of previous transaction>
 
 How to generate Checksum?
 
-Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request: <br />&lt;memberId>|&lt;secureKey>|&lt;paymentId> 
+Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request: \<memberId>|\<secureKey>|\<paymentId>
 
 ---
 
 Standard Notification/ Callback
 
-Checksum has to be calculated with following combination. <br />&lt;paymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;short status of transaction>|&lt;secret key> 
+Checksum has to be calculated with following combination. \<paymentId>|\<merchantTransactionId>|\<amount>|\<short status of transaction>|\<secret key>
 
-Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
+Example :  77251|011E1D8A5C034|156.00|N|\<merchant secret key>
 
 ---
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "11344|secureKey|54303|1.00";
@@ -10206,7 +10205,7 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "11344|secureKey|54303|1.00";
@@ -10216,12 +10215,12 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "11344|secureKey|54303|1.00";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "11344|secureKey|54303|1.00";
   $generatedCheckSum=md5($values);
@@ -10229,19 +10228,19 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "11344|secureKey|54303|1.00";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "11344|secureKey|54303|1.00";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "11344|secureKey|54303|1.00";
   md5hash1 = Digest::MD5.hexdigest( values)
@@ -10254,4 +10253,4 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
 
 Below are the list of payment brands for asynchronous workflow which requires the payment data.
 
-<a id="showAllBrandsBtn"></a> Show all modes & brands
+&#x20;Show all modes & brands
