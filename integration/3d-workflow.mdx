@@ -1537,7 +1537,7 @@ Below is the description of fields used for generating checksum:
 - merchantTransactionId \<Unique transaction ID provided by merchant>
 - amount \<Amount of transaction>
 
-How to generate Checksum?
+**How to generate Checksum?**
 
 Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:\<memberId>|\<secureKey>|\<merchantTransactionId>|\<amount>
 
@@ -2150,13 +2150,13 @@ Below are the description of fields used for generating checksum:
 - secureKey \<Secure Key that can be generated through Transactworld's dashboard>
 - paymentId \<Id of previous transaction>
 
-How to generate Checksum?
+**How to generate Checksum?**
 
 Checksum has to be calculated with following combination. \<memberId>|\<secureKey>|\<paymentId>
 
 ---
 
-Standard Notification/ Callback
+**Standard Notification/ Callback**
 
 Checksum has to be calculated with following combination. \<paymentId>|\<merchantTransactionId>|\<amount>|\<short status of transaction>|\<secret key>
 
@@ -2166,7 +2166,7 @@ Example :  77251|011E1D8A5C034|156.00|N|\<merchant secret key>
 
 ### Sample Code
 
-<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+<CodeGroup show-lines="true" tabs={["groovy"]}>
   ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
@@ -2176,53 +2176,5 @@ Example :  77251|011E1D8A5C034|156.00|N|\<merchant secret key>
   new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
   }
   ```
-
-  ```java java
-  public static String generateMD5Checksum()
-  {
-  String values= "11344|secureKey|54303|1.00";
-  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
-  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
-  return generatedCheckSum;
-  }
-  ```
-
-  ```javascript node.js
-  var values= "11344|secureKey|54303|1.00";
-  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
-  ```
-
-  ```php php
-  function generateMD5Checksum() {
-  $values= "11344|secureKey|54303|1.00";
-  $generatedCheckSum=md5($values);
-  return $generatedCheckSum;
-  }
-  ```
-
-  ```python python2.7
-  import hashlib
-  values= "11344|secureKey|54303|1.00";
-  md5hash1 = hashlib.md5(values).hexdigest()
-  ```
-
-  ```python python3
-  import hashlib
-  values= "11344|secureKey|54303|1.00";
-  md5hash1 = hashlib.md5(values.encode()).hexdigest()
-  ```
-
-  ```ruby ruby
-  require 'digest/md5'
-  $values= "11344|secureKey|54303|1.00";
-  md5hash1 = Digest::MD5.hexdigest( values)
-  ```
 </CodeGroup>
 
----
-
-### Payment Modes and Brands
-
-Below are the list of payment brands for asynchronous workflow which requires the payment data.
-
-&#x20;Show all modes & brands
