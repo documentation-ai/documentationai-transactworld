@@ -1,7 +1,6 @@
 ---
 title: BackOffice
 ---
-
 A merchant can perform following BackOffice operations using our REST API.
 
 - [Capture](#capture) an authorization
@@ -13,7 +12,7 @@ In the `ID` field you will receive the `referencedPaymentId` as value.
 
 ---
 
-<a id="capture"></a>
+<a id="capture" />
 
 ### How to Capture an Authorization?
 
@@ -23,7 +22,7 @@ The `paymentID` will be referred and a POST request will be send over HTTPS to t
 
 To Capture the transaction, you have to send the `paymentType` as `CP`.
 
-<a id="refund"></a>
+<a id="refund" />
 
 ### How to Refund a Payment?
 
@@ -33,7 +32,7 @@ The `paymentID` has to be send with a POST request over HTTPS to the `/transacti
 
 You can refund previous payments and a refund is allowed against debits or captured payment types.
 
-<a id="reversal"></a>
+<a id="reversal" />
 
 ### How to Reverse/Cancel a Payment?
 
@@ -45,7 +44,7 @@ You can cancel previous payments and a cancelation is allowed against preauthori
 
 Partial reversal is not possible.
 
-<a id="inquiry"></a>
+<a id="inquiry" />
 
 ### How to Inquire about a Payment?
 
@@ -63,8 +62,8 @@ Merchant needs to set authentication token in header for each request. To genera
 
 <Tabs>
   <Tab title="Inquiry">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```curl curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -74,7 +73,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	-d "merchantTransactionId=#081756894916609"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -95,7 +94,7 @@ Merchant needs to set authentication token in header for each request. To genera
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}");
 
@@ -126,7 +125,7 @@ Merchant needs to set authentication token in header for each request. To genera
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -166,7 +165,7 @@ Merchant needs to set authentication token in header for each request. To genera
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}";
       	$data = "authentication.memberId=11344" .
@@ -192,7 +191,7 @@ Merchant needs to set authentication token in header for each request. To genera
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -218,7 +217,7 @@ Merchant needs to set authentication token in header for each request. To genera
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -245,7 +244,7 @@ Merchant needs to set authentication token in header for each request. To genera
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -270,7 +269,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -285,8 +284,8 @@ Merchant needs to set authentication token in header for each request. To genera
   </Tab>
 
   <Tab title="Capture">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id} \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -296,7 +295,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	-d "paymentId=54279"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -317,7 +316,7 @@ Merchant needs to set authentication token in header for each request. To genera
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}");
 
@@ -348,7 +347,7 @@ Merchant needs to set authentication token in header for each request. To genera
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -388,7 +387,7 @@ Merchant needs to set authentication token in header for each request. To genera
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}";
       	$data = "authentication.memberId=11344" .
@@ -414,7 +413,7 @@ Merchant needs to set authentication token in header for each request. To genera
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -440,7 +439,7 @@ Merchant needs to set authentication token in header for each request. To genera
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -467,7 +466,7 @@ Merchant needs to set authentication token in header for each request. To genera
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -492,7 +491,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -507,8 +506,8 @@ Merchant needs to set authentication token in header for each request. To genera
   </Tab>
 
   <Tab title="Refund">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id} \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -518,7 +517,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	-d "paymentId=54279"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -539,7 +538,7 @@ Merchant needs to set authentication token in header for each request. To genera
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id}");
 
@@ -570,7 +569,7 @@ Merchant needs to set authentication token in header for each request. To genera
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -610,7 +609,7 @@ Merchant needs to set authentication token in header for each request. To genera
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/refund/{id}";
       	$data = "authentication.memberId=11344" .
@@ -636,7 +635,7 @@ Merchant needs to set authentication token in header for each request. To genera
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -662,7 +661,7 @@ Merchant needs to set authentication token in header for each request. To genera
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -689,7 +688,7 @@ Merchant needs to set authentication token in header for each request. To genera
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -714,7 +713,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -729,8 +728,8 @@ Merchant needs to set authentication token in header for each request. To genera
   </Tab>
 
   <Tab title="Reversal/Cancel">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id} \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -739,7 +738,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	-d "paymentId=54279"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -759,7 +758,7 @@ Merchant needs to set authentication token in header for each request. To genera
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}");
 
@@ -789,7 +788,7 @@ Merchant needs to set authentication token in header for each request. To genera
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -828,7 +827,7 @@ Merchant needs to set authentication token in header for each request. To genera
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments/{id}";
       	$data = "authentication.memberId=11344" .
@@ -853,7 +852,7 @@ Merchant needs to set authentication token in header for each request. To genera
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -878,7 +877,7 @@ Merchant needs to set authentication token in header for each request. To genera
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -904,7 +903,7 @@ Merchant needs to set authentication token in header for each request. To genera
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -928,7 +927,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -948,8 +947,8 @@ Merchant needs to set authentication token in header for each request. To genera
 
 <Tabs>
   <Tab title="Inquiry">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "54289",
        "status": "capturesuccess",
@@ -987,7 +986,7 @@ Merchant needs to set authentication token in header for each request. To genera
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>54289</paymentId>	
@@ -1029,8 +1028,8 @@ Merchant needs to set authentication token in header for each request. To genera
   </Tab>
 
   <Tab title="Capture">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "54304",
        "result": {
@@ -1041,7 +1040,7 @@ Merchant needs to set authentication token in header for each request. To genera
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>54304</paymentId>	
@@ -1056,8 +1055,8 @@ Merchant needs to set authentication token in header for each request. To genera
   </Tab>
 
   <Tab title="Refund">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "54304",
        "result": {
@@ -1068,7 +1067,7 @@ Merchant needs to set authentication token in header for each request. To genera
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>54304</paymentId>	
@@ -1083,8 +1082,8 @@ Merchant needs to set authentication token in header for each request. To genera
   </Tab>
 
   <Tab title="Reversal/Cancel">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "54303",
        "result": {
@@ -1095,7 +1094,7 @@ Merchant needs to set authentication token in header for each request. To genera
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>54303</paymentId>	
@@ -1112,7 +1111,9 @@ Merchant needs to set authentication token in header for each request. To genera
 
 ---
 
-<a id="getAllTrn"></a><a id="getTransactionList"></a>
+<a id="getAllTrn" />
+
+<a id="getTransactionList" />
 
 ### How to Get All Transactions List?
 
@@ -1122,12 +1123,12 @@ To get transaction list merchant first needs to generate authentication token an
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "authentication.memberId=11979" \
@@ -1139,7 +1140,7 @@ To get transaction list merchant first needs to generate authentication token an
   	-d "status=capturesuccess"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -1162,7 +1163,7 @@ To get transaction list merchant first needs to generate authentication token an
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList");
 
@@ -1195,7 +1196,7 @@ To get transaction list merchant first needs to generate authentication token an
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -1237,7 +1238,7 @@ To get transaction list merchant first needs to generate authentication token an
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList";
   	$data = "authentication.memberId=11979" .
@@ -1265,7 +1266,7 @@ To get transaction list merchant first needs to generate authentication token an
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -1293,7 +1294,7 @@ To get transaction list merchant first needs to generate authentication token an
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -1322,7 +1323,7 @@ To get transaction list merchant first needs to generate authentication token an
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -1349,7 +1350,7 @@ To get transaction list merchant first needs to generate authentication token an
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "memberId": "11979",
@@ -1370,81 +1371,19 @@ To get transaction list merchant first needs to generate authentication token an
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+  ```json JSON
   {
+   "paymentId": "54303",
    "result": {
-    "code": "00029",
-    "description": "Transaction details retrived successfully."
+    "code": "00006",
+    "description": "Transaction cancelled successfully"
    },
-   "transaction": [
-    {
-     "amount": "1.00",
-     "currency": "USD",
-     "systemPaymentId": "167574",
-     "merchantTransactionId": "txn-1",
-     "transactionStatus": "capturesuccess",
-     "captureamount": "1.00",
-     "refundamount": "0.00",
-     "chargebackamount": "0.00",
-     "payoutamount": "0.00",
-     "date": "2021-08-10 13:51:19.0",
-     "transactionDate": "2021-08-10 13:51:18.0",
-     "remark": "SYS:Transaction Successful",
-     "customer": {
-      "givenName": "Adam",
-      "surname": "Mouse",
-      "phone": "9874563210",
-      "email": "john@gmail.com",
-      "telnocc": "91",
-      "country": "GB",
-      "city": "Wales",
-      "street": "Represented on Armagh City"
-     },
-     "card": {
-      "bin": "474152",
-      "lastFourDigits": "0003"
-     },
-     "transactionReceiptImg": "",
-     "bankReferenceId": "55-9-1183183",
-     "terminalid": "2284"
-    },
-    {
-     "amount": "50.00",
-     "currency": "EUR",
-     "systemPaymentId": "167566",
-     "merchantTransactionId": "txn-2",
-     "transactionStatus": "capturesuccess",
-     "captureamount": "50.00",
-     "refundamount": "0.00",
-     "chargebackamount": "0.00",
-     "payoutamount": "0.00",
-     "date": "2021-08-10 13:44:39.0",
-     "transactionDate": "2021-08-10 13:44:37.0",
-     "remark": "Approved or completed successfully",
-     "customer": {
-      "givenName": "Sneha",
-      "surname": "Veer",
-      "phone": "9854789658",
-      "email": "john@gmail.com",
-      "telnocc": "091",
-      "country": "IN",
-      "city": "malad",
-      "street": "malad"
-     },
-     "card": {
-      "bin": "444433",
-      "lastFourDigits": "1111"
-     },
-     "transactionReceiptImg": "",
-     "bankReferenceId": "672319",
-     "terminalid": "1167"
-    }
-   ]
+   "timestamp": "2018-04-02 15:29:34"
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<result>	
@@ -1521,7 +1460,7 @@ To get transaction list merchant first needs to generate authentication token an
 
 ---
 
-<a id="credit"></a>
+<a id="credit" />
 
 ## Hashing Rule
 
@@ -1529,26 +1468,26 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below are the description of fields used for generating checksum:
 
-- memberId &lt;Merchant ID as shared by Transactworld>
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
-- paymentId &lt;Id of previous transaction>
+- memberId \<Merchant ID as shared by Transactworld>
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
+- paymentId \<Id of previous transaction>
 
 How to generate Checksum?
 
 Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:
 
-Capture And Refund Payment: <br />&lt;memberId>|&lt;secureKey>|&lt;paymentId>|&lt;amount> 
+Capture And Refund Payment: \<memberId>|\<secureKey>|\<paymentId>|\<amount>
 
-Inquire & Cancel Payment: <br />&lt;memberId>|&lt;secureKey>|&lt;paymentId> 
+Inquire & Cancel Payment: \<memberId>|\<secureKey>|\<paymentId>
 
-Get all transactions list: <br />&lt;memberId>|&lt;secureKey> 
+Get all transactions list: \<memberId>|\<secureKey>
 
 ---
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "11344|secureKey|54303|1.00";
@@ -1558,7 +1497,7 @@ Get all transactions list: <br />&lt;memberId>|&lt;secureKey>
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "11344|secureKey|54303|1.00";
@@ -1568,12 +1507,12 @@ Get all transactions list: <br />&lt;memberId>|&lt;secureKey>
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "11344|secureKey|54303|1.00";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "11344|secureKey|54303|1.00";
   $generatedCheckSum=md5($values);
@@ -1581,19 +1520,19 @@ Get all transactions list: <br />&lt;memberId>|&lt;secureKey>
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "11344|secureKey|54303|1.00";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "11344|secureKey|54303|1.00";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "11344|secureKey|54303|1.00";
   md5hash1 = Digest::MD5.hexdigest( values)
