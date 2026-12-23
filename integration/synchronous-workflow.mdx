@@ -1195,29 +1195,29 @@ Merchant needs to set Authentication token in header while posting request. To g
       ```json JSON
       {
        "paymentId": "54279",
-       "paymentBrand": "VISA",
        "paymentType": "DB",
+       "paymentBrand": "MC",
        "paymentMode": "CC",
-       "amount": "50.00",
-       "descriptor": "RestTransDescriptor",
+       "amount": "1.00",
+       "currency": "GBP",
+       "descriptor": "TestTransactionDescriptor",
        "result": {
         "code": "00001",
         "description": "Transaction succeeded"
        },
        "card": {
-        "bin": "400000",
-        "last4Digits": "0051",
+        "bin": "510108",
+        "last4Digits": "6500",
         "holder": "John Doe",
-        "expiryMonth": "07",
-        "expiryYear": "2022"
+        "expiryMonth": "12",
+        "expiryYear": "2018"
        },
-       "timestamp": "2018-06-01 16:31:36",
-       "transactionStatus": "Y",
+       "timestamp": "2018-04-02 12:38:59",
        "merchantTransactionId": "01234",
-       "remark": "AUTHORIZATION SUCCESS",
-       "currency": "GBP",
+       "transactionStatus": "Y",
+       "remark": "SUCCESS",
        "tmpl_currency": "GBP",
-       "tmpl_amount": "50.00"
+       "tmpl_amount": "1.00"
       }
       ```
 
