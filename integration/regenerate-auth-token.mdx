@@ -1,35 +1,32 @@
 ---
 title: Regenerate Authentication Token
 ---
-
 A merchant can regenerate authentication token with previously expired token.
 
 Merchant will get unique AuthToken. Using this AuthToken, merchant can access transaction APIs.
 
----
-
-<a id="authtoken"></a>
+<a id="authtoken" />
 
 ## How to regenerate auth token?
 
 The POST request will be send over HTTPS to the `transactionServices/REST/v1/regenerateToken` endpoint.
 
-In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/regenerateToken \
   	-d "authentication.partnerId=489" \
   	-d "authToken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -46,7 +43,7 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/regenerateToken");
 
@@ -73,7 +70,7 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -109,7 +106,7 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/regenerateToken";
   	$data = "authentication.partnerId=489" .
@@ -131,7 +128,7 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -153,7 +150,7 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -177,7 +174,7 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
   print(responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -198,7 +195,7 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "partnerId": "489"
@@ -212,8 +209,8 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "partnerId": "489",
    "memberId": "11344",
@@ -227,7 +224,7 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<partnerId>489</partnerId>	
@@ -242,3 +239,4 @@ In our [API Specifications](/integration/rest-api-specifications) you can find a
   </response>
   ```
 </CodeGroup>
+
