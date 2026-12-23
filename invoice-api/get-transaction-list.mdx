@@ -1,7 +1,6 @@
 ---
 title: Get Transaction List
 ---
-
 A merchant can perform following Invoice operations using our REST API.
 
 - [Get Transaction List](#getTransactionList)
@@ -10,7 +9,9 @@ Merchant can get List Of Transaction for the customer.
 
 ---
 
-<a id="capture"></a><a id="getTransactionList"></a>
+<a id="capture" />
+
+<a id="getTransactionList" />
 
 ## How to Get Transaction List?
 
@@ -20,12 +21,12 @@ To get transaction list merchant first needs to generate authentication token an
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```curl curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "authentication.memberId=11979" \
@@ -39,7 +40,7 @@ To get transaction list merchant first needs to generate authentication token an
   	-d "pagination.todate=20/07/2026"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -64,7 +65,7 @@ To get transaction list merchant first needs to generate authentication token an
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList");
 
@@ -99,7 +100,7 @@ To get transaction list merchant first needs to generate authentication token an
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -143,7 +144,7 @@ To get transaction list merchant first needs to generate authentication token an
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getTransactionList";
   	$data = "authentication.memberId=11979" .
@@ -173,7 +174,7 @@ To get transaction list merchant first needs to generate authentication token an
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -203,7 +204,7 @@ To get transaction list merchant first needs to generate authentication token an
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -234,7 +235,7 @@ To get transaction list merchant first needs to generate authentication token an
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -263,7 +264,7 @@ To get transaction list merchant first needs to generate authentication token an
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "memberId": "11979",
@@ -288,8 +289,8 @@ To get transaction list merchant first needs to generate authentication token an
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "result": {
     "code": "00029",
@@ -354,7 +355,7 @@ To get transaction list merchant first needs to generate authentication token an
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<result>	
@@ -429,21 +430,21 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below is the description of fields use for generating checksum.
 
-- memberId &lt;Merchant ID as shared by Transactworld >
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
+- memberId \<Merchant ID as shared by Transactworld >
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
 
 How to generate Checksum ?
 
 Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:
 
-Generate Invoice: <br />&lt;memberId>|&lt;memberSecureKey>
+Generate Invoice: \<memberId>|\<memberSecureKey>
 
 ---
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "memberID|key";
@@ -453,7 +454,7 @@ Generate Invoice: <br />&lt;memberId>|&lt;memberSecureKey>
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "memberID|key";
@@ -463,12 +464,12 @@ Generate Invoice: <br />&lt;memberId>|&lt;memberSecureKey>
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "memberID|key";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "memberID|key";
   $generatedCheckSum=md5($values);
@@ -476,19 +477,19 @@ Generate Invoice: <br />&lt;memberId>|&lt;memberSecureKey>
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "memberID|key";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "memberID|key";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "memberID|key";
   md5hash1 = Digest::MD5.hexdigest( values)
