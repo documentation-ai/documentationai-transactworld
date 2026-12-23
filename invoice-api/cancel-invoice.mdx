@@ -1,7 +1,6 @@
 ---
 title: Cancel Invoice
 ---
-
 A merchant can perform following Invoice operations using our REST API.
 
 - [Cancel](#cancel) an invoice
@@ -10,24 +9,26 @@ Merchant can cancel invoice for his customer. Customer will be informed regardin
 
 ---
 
-<a id="capture"></a><a id="cancel"></a>
+<a id="capture" />
+
+<a id="cancel" />
 
 ## How to Cancel Invoice?
 
 The `merchantInvoiceId` will be referred and a POST request will be send over HTTPS to the `invoiceServices/REST/v1/cancel` endpoint.
 
-In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/invoice-api/invoice-api-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 To cancel invoice merchant first needs to generate authentication token and set it in header. To generate auth token please refer [Auth token API](/invoice-api/auth-api).
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```curl curl
   curl https://sandbox.transactworld.com/invoiceServices/REST/v1/cancel \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "invoiceId=1760" \
@@ -36,7 +37,7 @@ To cancel invoice merchant first needs to generate authentication token and set 
   	-d "cancelReason=Cancelling invoice 1760"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -56,7 +57,7 @@ To cancel invoice merchant first needs to generate authentication token and set 
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/invoiceServices/REST/v1/cancel");
 
@@ -86,7 +87,7 @@ To cancel invoice merchant first needs to generate authentication token and set 
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -125,7 +126,7 @@ To cancel invoice merchant first needs to generate authentication token and set 
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/invoiceServices/REST/v1/cancel";
   	$data = "invoiceId=1760" .
@@ -150,7 +151,7 @@ To cancel invoice merchant first needs to generate authentication token and set 
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -175,7 +176,7 @@ To cancel invoice merchant first needs to generate authentication token and set 
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -201,7 +202,7 @@ To cancel invoice merchant first needs to generate authentication token and set 
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -225,7 +226,7 @@ To cancel invoice merchant first needs to generate authentication token and set 
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "invoiceId": "1760",
     "authentication": {
@@ -241,8 +242,8 @@ To cancel invoice merchant first needs to generate authentication token and set 
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "memberId": "11344",
    "statusInvoiceResult": {
@@ -257,7 +258,7 @@ To cancel invoice merchant first needs to generate authentication token and set 
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<memberId>11344</memberId>	
