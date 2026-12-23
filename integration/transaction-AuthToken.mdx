@@ -1,8 +1,7 @@
 ---
 title: Get Transaction AuthToken
 ---
-
-There are following Transaction operations using our REST API : 
+There are following Transaction operations using our REST API :
 
 - [Merchant AuthToken](#authtoken)
 - [Partner AuthToken](#partnerauthtoken)
@@ -12,31 +11,31 @@ Merchant/Partner will get unique AuthToken.Using that AuthToken, merchant/partne
 
 ---
 
-<a id="authtoken"></a>
+<a id="authtoken" />
 
 ## Get Merchant AuthToken ?
 
-The POST request will be send over HTTPS to the `transactionServices/REST/v1/authToken` endpoint. 
+The POST request will be send over HTTPS to the `transactionServices/REST/v1/authToken` endpoint.
 
-In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 In authentication.sKey, you need to pass Merchant's Secret Key, which can be found in the Merchant Back Office.
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup default-tab="4" show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/authToken \
   	-d "authentication.partnerId=489" \
   	-d "merchant.username=testdoc" \
   	-d "authentication.sKey=secureKey"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -54,7 +53,7 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/authToken");
 
@@ -82,7 +81,7 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -119,7 +118,7 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/authToken";
   	$data = "authentication.partnerId=489" .
@@ -142,7 +141,7 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -165,7 +164,7 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -190,7 +189,7 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
   print(responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -212,7 +211,7 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "partnerId": "489",
@@ -229,8 +228,8 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "partnerId": "489",
    "memberId": "11344",
@@ -244,7 +243,7 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<partnerId>489</partnerId>	
@@ -262,31 +261,31 @@ In authentication.sKey, you need to pass Merchant's Secret Key, which can be fou
 
 ---
 
-<a id="partnerauthtoken"></a>
+<a id="partnerauthtoken" />
 
 ## Get Partner AuthToken ?
 
-The POST request will be send over HTTPS to the `transactionServices/REST/v1/partnerAuthToken` endpoint. 
+The POST request will be send over HTTPS to the `transactionServices/REST/v1/partnerAuthToken` endpoint.
 
-In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 In authentication.sKey, you need to pass Partner's Secret Key, which can be found in the Partner Back Office.
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken \
   	-d "authentication.partnerId=489" \
   	-d "partner.userName=testdoc" \
   	-d "authentication.sKey=secureKey"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -304,7 +303,7 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken");
 
@@ -332,7 +331,7 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -369,7 +368,7 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/partnerAuthToken";
   	$data = "authentication.partnerId=489" .
@@ -392,7 +391,7 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -415,7 +414,7 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -440,7 +439,7 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
   print(responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -462,7 +461,7 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "partnerId": "489",
@@ -479,8 +478,8 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "partnerId": "489",
    "result": {
@@ -493,7 +492,7 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<partnerId>489</partnerId>	
@@ -510,13 +509,13 @@ In authentication.sKey, you need to pass Partner's Secret Key, which can be foun
 
 ---
 
-<a id="payoutauthtoken"></a>
+<a id="payoutauthtoken" />
 
 ## Get Payout AuthToken ?
 
-The POST request will be send over HTTPS to the `transactionServices/REST/v1/payoutAuthToken` endpoint. 
+The POST request will be send over HTTPS to the `transactionServices/REST/v1/payoutAuthToken` endpoint.
 
-In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/integration/rest-api-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 - **Enabled (Yes):** The GenerateKey option will be available in Admin.
 - Generate the Payout Key in the Merchant Module. Once generated, the key will be available in the View Payout Key section of the Merchant Module.
@@ -525,19 +524,19 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken \
   	-d "authentication.partnerId=1" \
   	-d "partner.userName=testdoc" \
   	-d "authentication.sKey=Payoutkey"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -555,7 +554,7 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken");
 
@@ -583,7 +582,7 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -620,7 +619,7 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payoutAuthToken";
   	$data = "authentication.partnerId=1" .
@@ -643,7 +642,7 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -666,7 +665,7 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -691,7 +690,7 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
   print(responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -713,7 +712,7 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "partnerId": "1",
@@ -730,8 +729,8 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "partnerId": "11",
    "memberId": "14824",
@@ -745,7 +744,7 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<partnerId>11</partnerId>	
@@ -760,3 +759,4 @@ In payout Key, you need to pass Payout's Secret Key, which can be found in the M
   </response>
   ```
 </CodeGroup>
+
