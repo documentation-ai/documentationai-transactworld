@@ -1269,13 +1269,13 @@ Below is the description of fields use for generating checksum.
 - merchantTransactionId \<Unique transaction ID prived by merchant>
 - amount \<Amount of transaction>
 
-How to generate Checksum ?
+**How to generate Checksum ?**
 
 Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:\<memberId>|\<secureKey>|\<merchantTransactionId>|\<amount>
 
 ---
 
-Standard Notification/ Callback
+**Standard Notification/ Callback**
 
 Checksum has to be calculated with following combination. \<paymentId>|\<merchantTransactionId>|\<amount>|\<short status of transaction>|\<secret key>
 
