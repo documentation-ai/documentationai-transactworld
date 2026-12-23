@@ -474,13 +474,7 @@
           },
           {
             "group": "User Guide",
-            "pages": [
-              {
-                "title": "Partner Sign-Up & Login",
-                "path": "user-guide/partner-login",
-                "icon": "user-plus"
-              }
-            ],
+            "pages": [],
             "icon": "users"
           }
         ],
@@ -939,6 +933,11 @@
         "title": "QR Checkout Specifications",
         "path": "integration/qr-checkout-specifications",
         "icon": "qr-code"
+      },
+      {
+        "title": "Partner Sign-Up & Login",
+        "path": "user-guide/partner-login",
+        "icon": "user-plus"
       }
     ]
   }
