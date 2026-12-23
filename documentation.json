@@ -471,11 +471,6 @@
               }
             ],
             "icon": "layout-dashboard"
-          },
-          {
-            "group": "User Guide",
-            "pages": [],
-            "icon": "users"
           }
         ],
         "icon": "users"
