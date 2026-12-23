@@ -1,16 +1,15 @@
 ---
 title: 3D Flow
 ---
-
 Merchant needs to be PCI compliant in order to perform synchronous payment.
 
 In a 3D workflow the account holder has to verify the payment. Once the account holder verifies the payment he/she is redirected back to the merchantRedirectUrl. The merchant then can query the status of payment.
 
 The initial request must contain all the required information:
 
-- \- authentication credentials
-- \- mode, brand , type and amount of transaction
-- \- merchantRedirectUrl
+- authentication credentials
+- mode, brand , type and amount of transaction
+- merchantRedirectUrl
 
 You can perform the following types of initial payments using our Asynchronous Workflow REST API.
 
@@ -19,7 +18,7 @@ You can perform the following types of initial payments using our Asynchronous W
 
 ---
 
-<a id="preauth"></a>
+<a id="preauth" />
 
 ## Preauthorization (PA):
 
@@ -29,7 +28,7 @@ The `paymentType` for this request will be `PA`.
 
 You can also place a capture transaction request against a successful PA using our [Backoffice](/integration/backoffice) APIs.
 
-<a id="debit"></a>
+<a id="debit" />
 
 ## Debit (DB):
 
@@ -47,23 +46,23 @@ Merchant needs to set Authentication token in header while posting request. To g
 
 ## Workflow
 
-## [1\. Send a 3D Payment](#Step1)
+## [1. Send a 3D Payment](#Step1)
 
 After you send the request parameters server-to-server you receive the redirected information with all the parameters for ACS check.
 
-## [2\. Redirect the customer](#Step2)
+## [2. Redirect the customer](#Step2)
 
 Redirect the consumer to the ACS page with provided parameters.
 
-## [3\. Get the payment status](#Step3)
+## [3. Get the payment status](#Step3)
 
 Now you can check if the payment was successful.
 
 ---
 
-<a id="Step1"></a>
+<a id="Step1" />
 
-## 1\. Send a 3D Payment
+## 1. Send a 3D Payment
 
 To start the process, the merchant has to send a server-to-server initial payment request. Here `merchantRedirectUrl` has to be url-encoded.
 
@@ -73,8 +72,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -125,7 +124,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       	-d "merchant_website_url=https://www.abc.com"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -187,7 +186,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -259,7 +258,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -340,7 +339,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
       	$data = "authentication.memberId=11344" .
@@ -407,7 +406,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -474,7 +473,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -542,7 +541,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -608,7 +607,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -674,8 +673,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -728,7 +727,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       	-d "merchant_website_url=https://www.abc.com"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -792,7 +791,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -866,7 +865,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -949,7 +948,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
       	$data = "authentication.memberId=11344" .
@@ -1018,7 +1017,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -1087,7 +1086,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -1157,7 +1156,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -1225,7 +1224,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -1299,8 +1298,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "54288",
        "paymentType": "DB",
@@ -1353,7 +1352,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>54288</paymentId>	
@@ -1413,8 +1412,8 @@ To start the process, the merchant has to send a server-to-server initial paymen
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "54288",
        "paymentType": "DB",
@@ -1467,7 +1466,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>54288</paymentId>	
@@ -1529,7 +1528,7 @@ To start the process, the merchant has to send a server-to-server initial paymen
 
 ---
 
-<a id="credit"></a>
+<a id="credit" />
 
 ## Hashing Rule
 
@@ -1537,21 +1536,21 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below is the description of fields used for generating checksum:
 
-- memberId &lt;Merchant ID as shared by Transactworld>
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
-- merchantTransactionId &lt;Unique transaction ID provided by merchant>
-- amount &lt;Amount of transaction>
+- memberId \<Merchant ID as shared by Transactworld>
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
+- merchantTransactionId \<Unique transaction ID provided by merchant>
+- amount \<Amount of transaction>
 
 How to generate Checksum?
 
-Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:<br />&lt;memberId>|&lt;secureKey>|&lt;merchantTransactionId>|&lt;amount>
+Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:\<memberId>|\<secureKey>|\<merchantTransactionId>|\<amount>
 
 ---
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "11344|secureKey|RestTransaction01|50.00";
@@ -1561,7 +1560,7 @@ Checksum has to be calculated with following combination & needs to be send alon
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "11344|secureKey|RestTransaction01|50.00";
@@ -1571,12 +1570,12 @@ Checksum has to be calculated with following combination & needs to be send alon
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "11344|secureKey|RestTransaction01|50.00";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "11344|secureKey|RestTransaction01|50.00";
   $generatedCheckSum=md5($values);
@@ -1584,19 +1583,19 @@ Checksum has to be calculated with following combination & needs to be send alon
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "11344|secureKey|RestTransaction01|50.00";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "11344|secureKey|RestTransaction01|50.00";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "11344|secureKey|RestTransaction01|50.00";
   md5hash1 = Digest::MD5.hexdigest( values)
@@ -1605,9 +1604,9 @@ Checksum has to be calculated with following combination & needs to be send alon
 
 ---
 
-<a id="Step2"></a>
+<a id="Step2" />
 
-## 2\. Redirect the Customer
+## 2. Redirect the Customer
 
 The account holder has to be redirected to `redirect.url` received in the initial payment response. If any parameters are present in the initial payment response than they should be POST in the redirect. If not, it’s enough to forward it straight to the `redirect.url`.
 
@@ -1615,22 +1614,22 @@ Once the payment has been processed, the customer is redirected to your `merchan
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-```
+```typescript
 <form action="<redirectUrl>">  <input type="hidden" name=<name1> value=<value1> >  <input type="hidden" name=<name2> value=<value1> >  ...  <input type="hidden" name=<nameN> value=<valueN> ></form>
 ```
 
-<a id="formdiv"></a>
+<a id="formdiv" />
 
 ---
 
 ## Sample Response
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup show-lines="true" tabs={["groovy","jsp","node.js","php","python","ruby"]}>
+  ```groovy groovy
   def response = {
   	 def trackingid = params.trackingid
   	 def paymentId = params.paymentId
@@ -1663,7 +1662,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   }
   ```
 
-  ```jsp title="jsp"
+  ```jsp jsp
   String trackingid= request.getParameter("trackingid");
   String paymentId= request.getParameter("paymentId");
   String token= request.getParameter("token");
@@ -1694,7 +1693,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   String timestamp= request.getParameter("timestamp");
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var trackingid= request.body.trackingid
   var paymentId= request.body.paymentId
   var token= request.body.token
@@ -1725,7 +1724,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   var timestamp= request.body.timestamp
   ```
 
-  ```php title="php"
+  ```php php
   $trackingid= $_REQUEST["trackingid"];
   $paymentId= $_REQUEST["paymentId"];
   $token= $_REQUEST["token"];
@@ -1756,7 +1755,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   $timestamp= $_REQUEST["timestamp"];
   ```
 
-  ```python title="python"
+  ```python python
   trackingid= form.getvalue('trackingid');
   paymentId= form.getvalue('paymentId');
   token= form.getvalue('token');
@@ -1787,7 +1786,7 @@ Once the payment has been processed, the customer is redirected to your `merchan
   timestamp= form.getvalue('timestamp');
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   def show_data
   	@trackingid= params[:trackingid] || []
   	@paymentId= params[:paymentId] || []
@@ -1822,26 +1821,26 @@ Once the payment has been processed, the customer is redirected to your `merchan
 
 ---
 
-<a id="Step3"></a>
+<a id="Step3" />
 
-## 3\. Get Payment Status
+## 3. Get Payment Status
 
 To get the status of the payment you have to use a GET request. The request goes to the baseUrl + resourcePath and includes the authentication parameters.
 
 resourcePath example:
 
-```
+```typescript
 resourcePath=/transactionServices/REST/v1/payments/{id}
 ```
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+  ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "authentication.memberId=11344" \
@@ -1851,7 +1850,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   	-d "merchantTransactionId=#081756894916609"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -1872,7 +1871,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}");
 
@@ -1903,7 +1902,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -1943,7 +1942,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/inquiry/{id}";
   	$data = "authentication.memberId=11344" .
@@ -1969,7 +1968,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   $responseData = request();
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import urllib, urllib2, json
 
   def request():
@@ -1995,7 +1994,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   print responseData;
   ```
 
-  ```python title="python3"
+  ```python python3
   import urllib.request, urllib.parse, urllib.error, json
 
   def request():
@@ -2022,7 +2021,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   print (responseData)
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -2047,7 +2046,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   puts request()
   ```
 
-  ```json title="json"
+  ```json json
   {
     "authentication": {
       "memberId": "11344",
@@ -2064,8 +2063,8 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "paymentId": "34265",
    "status": "capturesuccess",
@@ -2102,7 +2101,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<paymentId>34265</paymentId>	
@@ -2143,7 +2142,7 @@ resourcePath=/transactionServices/REST/v1/payments/{id}
 
 ---
 
-<a id="credit"></a>
+<a id="credit" />
 
 ## Hashing Rule for Get Status
 
@@ -2151,28 +2150,28 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below are the description of fields used for generating checksum:
 
-- memberId &lt;Merchant ID as shared by Transactworld>
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
-- paymentId &lt;Id of previous transaction>
+- memberId \<Merchant ID as shared by Transactworld>
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
+- paymentId \<Id of previous transaction>
 
 How to generate Checksum?
 
-Checksum has to be calculated with following combination. <br />&lt;memberId>|&lt;secureKey>|&lt;paymentId>
+Checksum has to be calculated with following combination. \<memberId>|\<secureKey>|\<paymentId>
 
 ---
 
 Standard Notification/ Callback
 
-Checksum has to be calculated with following combination. <br />&lt;paymentId>|&lt;merchantTransactionId>|&lt;amount>|&lt;short status of transaction>|&lt;secret key>
+Checksum has to be calculated with following combination. \<paymentId>|\<merchantTransactionId>|\<amount>|\<short status of transaction>|\<secret key>
 
-Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
+Example :  77251|011E1D8A5C034|156.00|N|\<merchant secret key>
 
 ---
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "11344|secureKey|54303|1.00";
@@ -2182,7 +2181,7 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "11344|secureKey|54303|1.00";
@@ -2192,12 +2191,12 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "11344|secureKey|54303|1.00";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "11344|secureKey|54303|1.00";
   $generatedCheckSum=md5($values);
@@ -2205,19 +2204,19 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "11344|secureKey|54303|1.00";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "11344|secureKey|54303|1.00";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "11344|secureKey|54303|1.00";
   md5hash1 = Digest::MD5.hexdigest( values)
@@ -2230,4 +2229,4 @@ Example : <br /> 77251|011E1D8A5C034|156.00|N|&lt;merchant secret key>
 
 Below are the list of payment brands for asynchronous workflow which requires the payment data.
 
-<a id="showAllBrandsBtn"></a> Show all modes & brands
+&#x20;Show all modes & brands
