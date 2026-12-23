@@ -1,57 +1,56 @@
 ---
 title: iOS Standard SDK
 ---
-
-In a iOS Standard SDK merchant needs to post the intial request to Transactworld hosted checkout page where customer will provide card/account details. Once the payment is verified customer is redirected back to the `iOS application` along with the payment result. 
+In a iOS Standard SDK merchant needs to post the intial request to Transactworld hosted checkout page where customer will provide card/account details. Once the payment is verified customer is redirected back to the `iOS application` along with the payment result.
 
 The initial request must contain all the required information:
 
-- \- authentication credentials
-- \- type and amount of transaction
-- \- merchantTransactionId
+- authentication credentials
+- type and amount of transaction
+- merchantTransactionId
 
 The mobile standard checkout request has to be sent to our endpoint i.e. `/transaction/Checkout` using POST method.
 
-In our [API Specifications](/integration/standard-checkout-specifications) you can find a full list of parameters that can be sent in the initial request. 
+In our [API Specifications](/integration/standard-checkout-specifications) you can find a full list of parameters that can be sent in the initial request.
 
 ---
 
 ## Workflow
 
-## [1\. Post an Initial Payment](#Step1)
+## [1. Post an Initial Payment](#Step1)
 
 Merchant needs to post the intial request to Transactworld hosted checkout page.
 
-## [2\. Redirect to Transactworld hosted page](#Step2)
+## [2. Redirect to Transactworld hosted page](#Step2)
 
-Customer will provide his/her card/account details on Transactworld hosted checkout page. 
+Customer will provide his/her card/account details on Transactworld hosted checkout page.
 
-## [3\. Return to the iOS application](#Step3)
+## [3. Return to the iOS application](#Step3)
 
 After payment confirmation, the payment result will be returned as a Object to the iOS app.
 
 ---
 
-<a id="Step1"></a>
+<a id="Step1" />
 
 ## Configuration of the **StandardCheckoutKit.framework** file
 
 Import Library to your project and follow the steps to config the framework:
 
-- \- Download the library from [**here**](kit/StandardCheckoutKit.xcframework.zip).
-- \- Unzip the library.
-- \- Open your project in Xcode and Drag the **"StandardCheckoutKit.framework"** file from unzipped folder to your project.
-- \- In target of your project under **"Frameworks, Libraries and Embeded Content"** click on **(+)** to add this framework.
-- \- After adding framework, Change "**Do not Embed**" to "**Embed & Sign**".
-- \- Clean and build the Project.
-- \- For test environment use hostname as: **https://sandbox.transactworld.com/**
-- \- For live environment use hostname as: **https://secure.transactworld.com/**
+- Download the library from [**here**](kit/StandardCheckoutKit.xcframework.zip).
+- Unzip the library.
+- Open your project in Xcode and Drag the **"StandardCheckoutKit.framework"** file from unzipped folder to your project.
+- In target of your project under **"Frameworks, Libraries and Embeded Content"** click on **(+)** to add this framework.
+- After adding framework, Change "**Do not Embed**" to "**Embed & Sign**".
+- Clean and build the Project.
+- For test environment use hostname as: [**https://sandbox.transactworld.com/**](https://sandbox.transactworld.com/)
+- For live environment use hostname as: [**https://secure.transactworld.com/**](https://secure.transactworld.com/)
 
 ---
 
-<a id="Step1"></a>
+<a id="Step1" />
 
-## 1\. Post an Initial Payment
+## 1. Post an Initial Payment
 
 To start the process, merchant has to `POST` request to our endpoint i.e. `/transaction/Checkout`
 
@@ -61,7 +60,7 @@ To start the process, merchant has to `POST` request to our endpoint i.e. `/tran
 
 <Tabs>
   <Tab title="VISA">
-    ```swift title="swift"
+    ```swift swift
     import StandardCheckoutKit
     class ViewController: UIViewController, StandardCheckoutDelegate {
 
@@ -99,7 +98,7 @@ To start the process, merchant has to `POST` request to our endpoint i.e. `/tran
   </Tab>
 
   <Tab title="MC">
-    ```swift title="swift"
+    ```swift swift
     import StandardCheckoutKit
     class ViewController: UIViewController, StandardCheckoutDelegate {
 
@@ -137,7 +136,7 @@ To start the process, merchant has to `POST` request to our endpoint i.e. `/tran
   </Tab>
 
   <Tab title="AMEX">
-    ```swift title="swift"
+    ```swift swift
     import StandardCheckoutKit
     class ViewController: UIViewController, StandardCheckoutDelegate {
 
@@ -177,17 +176,17 @@ To start the process, merchant has to `POST` request to our endpoint i.e. `/tran
 
 ---
 
-<a id="Step2"></a>
+<a id="Step2" />
 
-## 2\. Redirect to Transactworld hosted page
+## 2. Redirect to Transactworld hosted page
 
 The account holder will be redirected to Transactworld hosted page, where the account holder can fill the card/account details.
 
 ---
 
-<a id="Step3"></a>
+<a id="Step3" />
 
-## 3\. Return to the iOS application
+## 3. Return to the iOS application
 
 Once the payment has been processed, the flow will be redirected to the `iOS application` along with the payment result parameters. These parameters will be accessible via the get methods from the TransactworldResult class. Please check the example below.
 
@@ -197,7 +196,7 @@ You can also check the payment confirmation with our [Backoffice Inquiry](/integ
 
 ## Sample code for reading the response
 
-```swift title="swift"
+```swift swift
 // Delegate methods is where you will receive the payment result
 func onSuccess(standardCheckoutResult: StandardCheckoutResult) {
 	 print('standardCheckoutResult: (standardCheckoutResult.json)')
@@ -227,4 +226,4 @@ func onSuccess(standardCheckoutResult: StandardCheckoutResult) {
 
 Find below the list of payment modes and brands for standard checkout.
 
-<a id="showAllBrandsBtn"></a> Show all modes and brands
+&#x20;Show all modes and brands
