@@ -1415,51 +1415,47 @@ To start the process, the merchant has to send a server-to-server initial paymen
     <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
-       "paymentId": "54288",
+       "paymentId": "34267",
        "paymentType": "DB",
-       "paymentBrand": "VISA",
+       "paymentBrand": "MC",
        "paymentMode": "CC",
-       "amount": "1.00",
+       "amount": "50.00",
        "currency": "GBP",
        "result": {
-        "code": "90026",
-        "description": "ThreeD Authentication Pending"
+        "code": "10004",
+        "description": "Transaction is pending"
        },
        "card": {
-        "bin": "400000",
-        "last4Digits": "0002",
+        "bin": "411111",
+        "last4Digits": "1111",
         "holder": "John Doe",
         "expiryMonth": "12",
-        "expiryYear": "2022"
+        "expiryYear": "2018"
        },
-       "timestamp": "2018-04-02 13:57:24",
+       "timestamp": "2016-07-05 16:03:53",
        "transactionStatus": "3D",
        "tmpl_currency": "GBP",
-       "tmpl_amount": "1.00",
+       "tmpl_amount": "50.00",
        "redirect": {
-        "url": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect",
+        "url": "https:///www.merchantRedirectUrl.com/payment/ideal?user_id=105952&project_id=220079&amount=50.0&reason_1=34749&reason_2=73226JHG54&sender_bank_code=ABNANL2A&sender_country_id=NL&hash=16b33c6ca721dfdf845c19e119aabde2e7ed10a4&interface_timeout=0",
         "method": "POST",
         "target": "blank",
         "parameters": [
          {
           "name": "PaReq",
-          "value": "P.2d9582a044da8bed6368e5b80fbc7f286776c6d0d411d4e80134b15cb1d01645ccfca9b921eefb53bc91c10dd87056c4930f67799fe2c045e95aec40a3b633bac8db7f71911a89c702dfc709f2b9c5d4"
+          "value": "IT8ubu+5z4YupUCOEHKsbiPep8UzIAcPKJEjpwGlzD8#KioqKioqKioqKioqMDAwMCMxMi41MCBFVVIj"
          },
          {
           "name": "launch3D",
-          "value": "https://0eafstag.cardinalcommerce.com/EAFService/jsp/v1/redirect"
+          "value": "https://c3-test.wirecard.com/acssim/app/bank"
          },
          {
           "name": "TermUrl",
-          "value": "https://sandbox.transactworld.com/transaction/PVFrontEndServlet?referenceNo=54288-ETLbewAAAWKFd9ByABRBRVMvQ0JDL1BLQ1M1UGFkZGluZwEAABAAEDbfCLaGsUF0tIb9k5sSbGQAAAAQJQ8k50/iWnb38Ch8ZERu1AAUhc2tKQomHvfhLahnxMENub3xq4I="
+          "value": "https://www.termUrl.com/transaction/WirecardFrontEndServlet"
          },
          {
           "name": "MD",
           "value": "8a829449603181160160359779187ff0"
-         },
-         {
-          "name": "creq",
-          "value": "eyJtZXNzYWdlVmVyc2lvbiI6IjIuMS4wIiwibWVzc2FnZVR5cGUiOiJDUmVxIiwidGhyZWVEU1NlcnZlclRyYW5zSUQiOiJjOTZhODI5Ny04MGZmLTQ3NjItODA4Yi1jNTFmZTJmNTNlZTQiLCJhY3NUcmFuc0lEIjoiOGZjNDhhZWYtMTcyYS00MDg0LWIzYjUtOTQ0ZDAxZmYwMzBhIiwiY2hhbGxlbmdlV2luZG93U2l6ZSI6IjA0In0="
          }
         ]
        }
