@@ -1285,7 +1285,7 @@ Example :  77251|011E1D8A5C034|156.00|N|\<merchant secret key>
 
 ### Sample Code
 
-<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+<CodeGroup show-lines="true" tabs={["groovy"]}>
   ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
@@ -1295,53 +1295,5 @@ Example :  77251|011E1D8A5C034|156.00|N|\<merchant secret key>
   new BigInteger(1, digest.digest()).toString(16).padLeft(32, '0')
   }
   ```
-
-  ```java java
-  public static String generateMD5Checksum()
-  {
-  String values= "11344|secureKey|RestTransaction01|50.00";
-  MessageDigest messageDigest = MessageDigest.getInstance(MD5);
-  String generatedCheckSum = getString(messageDigest.digest(values.getBytes()));
-  return generatedCheckSum;
-  }
-  ```
-
-  ```javascript node.js
-  var values= "11344|secureKey|RestTransaction01|50.00";
-  var md5 = require('crypto').createHash('md5').update(values).digest(hex);
-  ```
-
-  ```php php
-  function generateMD5Checksum() {
-  $values= "11344|secureKey|RestTransaction01|50.00";
-  $generatedCheckSum=md5($values);
-  return $generatedCheckSum;
-  }
-  ```
-
-  ```python python2.7
-  import hashlib
-  values= "11344|secureKey|RestTransaction01|50.00";
-  md5hash1 = hashlib.md5(values).hexdigest()
-  ```
-
-  ```python python3
-  import hashlib
-  values= "11344|secureKey|RestTransaction01|50.00";
-  md5hash1 = hashlib.md5(values.encode()).hexdigest()
-  ```
-
-  ```ruby ruby
-  require 'digest/md5'
-  $values= "11344|secureKey|RestTransaction01|50.00";
-  md5hash1 = Digest::MD5.hexdigest( values)
-  ```
 </CodeGroup>
 
----
-
-### Payment Modes and Brands
-
-Find below the list of payment modes and brands for synchronous workflow.
-
-&#x20;Show all modes & brands
