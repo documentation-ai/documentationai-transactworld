@@ -1,19 +1,18 @@
 ---
 title: Notification/Callback
 ---
-
 Merchant needs to provide notificationUrl in the initial request, where he’ll receive notification response from transactworld platform upon completion of transaction.
 
 ---
 
-<a id="payout"></a>
+<a id="payout" />
 
 ## Payin Successful Response
 
 <Tabs>
   <Tab title="Card">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "19478127",
        "status": "capturesuccess",
@@ -23,7 +22,7 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
        "firstName": "MASAYUKI",
        "lastName": "YAMAMOTO",
        "amount": "22.83",
-       "currency": "GBP",
+       "currency": "EUR",
        "descriptor": "EXFRAME*ATLASK",
        "merchantTransactionId": "116761206568304836213750725627",
        "remark": "Payment successful",
@@ -52,7 +51,7 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>19478127</paymentId>	
@@ -95,47 +94,48 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
   </Tab>
 
   <Tab title="Bank Transfer">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup default-tab="0" show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
-       "paymentId": "19478127",
+       "paymentId": "19476167",
        "status": "capturesuccess",
        "transactionStatus": "Y",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "firstName": "MASAYUKI",
-       "lastName": "YAMAMOTO",
-       "amount": "22.83",
+       "paymentBrand": "Bank Transfer",
+       "paymentMode": "NB",
+       "firstName": "takamitu",
+       "lastName": "takezawa",
+       "amount": "10000.00",
        "currency": "GBP",
-       "descriptor": "EXFRAME*ATLASK",
-       "merchantTransactionId": "116761206568304836213750725627",
-       "remark": "Payment successful",
-       "tmpl_amount": "22.83",
+       "descriptor": "",
+       "merchantTransactionId": "1067146645",
+       "remark": "completed",
+       "tmpl_amount": "10000.00",
        "tmpl_currency": "GBP",
-       "checksum": "9531d97adb6b974bdfece5044aa4d2c9",
+       "checksum": "018fa92307ca4e10b42b6c92427cdc2a",
        "result": {
         "code": "00001",
         "description": "Transaction succeeded"
        },
        "customer": {
-        "email": "61c9a4cec0a95e7ed2cba9ef@mail.com",
-        "id": "61c9a4cec0a95e7ed2cba9ef"
+        "email": "kouki3188013@yahoo.co.jp",
+        "id": ""
        },
        "card": {
-        "bin": "431134",
-        "lastFourDigits": "9171",
-        "last4Digits": "9171",
-        "expiryMonth": "08",
-        "expiryYear": "2037"
+        "bin": "",
+        "lastFourDigits": "",
+        "last4Digits": "",
+        "holder": "",
+        "expiryMonth": "",
+        "expiryYear": ""
        },
-       "timestamp": "2023-02-11 18:18:13",
+       "timestamp": "2023-02-11 14:05:18",
        "eci": "",
-       "bankReferenceId": "19478127",
-       "terminalId": "19530"
+       "bankReferenceId": "",
+       "terminalId": ""
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>19478127</paymentId>	
@@ -178,47 +178,48 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
   </Tab>
 
   <Tab title="Applepay">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
-       "paymentId": "19478127",
+       "paymentId": "19476168",
        "status": "capturesuccess",
        "transactionStatus": "Y",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "firstName": "MASAYUKI",
-       "lastName": "YAMAMOTO",
-       "amount": "22.83",
+       "paymentBrand": "Applepay",
+       "paymentMode": "EW",
+       "firstName": "John",
+       "lastName": "Bos",
+       "amount": "250.00",
        "currency": "GBP",
-       "descriptor": "EXFRAME*ATLASK",
-       "merchantTransactionId": "116761206568304836213750725627",
-       "remark": "Payment successful",
-       "tmpl_amount": "22.83",
+       "descriptor": "WealthPay",
+       "merchantTransactionId": "1067146685",
+       "remark": "successful",
+       "tmpl_amount": "250.00",
        "tmpl_currency": "GBP",
-       "checksum": "9531d97adb6b974bdfece5044aa4d2c9",
+       "checksum": "018fa92307ca4e10b42b6c92427cdc2a",
        "result": {
         "code": "00001",
         "description": "Transaction succeeded"
        },
        "customer": {
-        "email": "61c9a4cec0a95e7ed2cba9ef@mail.com",
-        "id": "61c9a4cec0a95e7ed2cba9ef"
+        "email": "kouki3188013@email.com",
+        "id": ""
        },
        "card": {
-        "bin": "431134",
-        "lastFourDigits": "9171",
-        "last4Digits": "9171",
-        "expiryMonth": "08",
-        "expiryYear": "2037"
+        "bin": "",
+        "lastFourDigits": "",
+        "last4Digits": "",
+        "holder": "",
+        "expiryMonth": "",
+        "expiryYear": ""
        },
-       "timestamp": "2023-02-11 18:18:13",
+       "timestamp": "2023-02-11 14:05:18",
        "eci": "",
-       "bankReferenceId": "19478127",
-       "terminalId": "19530"
+       "bankReferenceId": "",
+       "terminalId": ""
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>19478127</paymentId>	
@@ -261,47 +262,48 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
   </Tab>
 
   <Tab title="Googlepay">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
-       "paymentId": "19478127",
+       "paymentId": "19476168",
        "status": "capturesuccess",
        "transactionStatus": "Y",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "firstName": "MASAYUKI",
-       "lastName": "YAMAMOTO",
-       "amount": "22.83",
+       "paymentBrand": "Googlepay",
+       "paymentMode": "EW",
+       "firstName": "John",
+       "lastName": "Bos",
+       "amount": "250.00",
        "currency": "GBP",
-       "descriptor": "EXFRAME*ATLASK",
-       "merchantTransactionId": "116761206568304836213750725627",
-       "remark": "Payment successful",
-       "tmpl_amount": "22.83",
+       "descriptor": "WealthPay",
+       "merchantTransactionId": "1067146685",
+       "remark": "successful",
+       "tmpl_amount": "250.00",
        "tmpl_currency": "GBP",
-       "checksum": "9531d97adb6b974bdfece5044aa4d2c9",
+       "checksum": "018fa92307ca4e10b42b6c92427cdc2a",
        "result": {
         "code": "00001",
         "description": "Transaction succeeded"
        },
        "customer": {
-        "email": "61c9a4cec0a95e7ed2cba9ef@mail.com",
-        "id": "61c9a4cec0a95e7ed2cba9ef"
+        "email": "kouki3188013@email.com",
+        "id": ""
        },
        "card": {
-        "bin": "431134",
-        "lastFourDigits": "9171",
-        "last4Digits": "9171",
-        "expiryMonth": "08",
-        "expiryYear": "2037"
+        "bin": "",
+        "lastFourDigits": "",
+        "last4Digits": "",
+        "holder": "",
+        "expiryMonth": "",
+        "expiryYear": ""
        },
-       "timestamp": "2023-02-11 18:18:13",
+       "timestamp": "2023-02-11 14:05:18",
        "eci": "",
-       "bankReferenceId": "19478127",
-       "terminalId": "19530"
+       "bankReferenceId": "",
+       "terminalId": ""
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>19478127</paymentId>	
@@ -350,8 +352,8 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
 
 <Tabs>
   <Tab title="Card">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "19478132",
        "status": "authfailed",
@@ -390,7 +392,7 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>19478132</paymentId>	
@@ -433,47 +435,48 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
   </Tab>
 
   <Tab title="Bank Transfer">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
-       "paymentId": "19478132",
+       "paymentId": "19476157",
        "status": "authfailed",
        "transactionStatus": "N",
-       "paymentBrand": "MC",
-       "paymentMode": "CC",
-       "firstName": "Patrik",
-       "lastName": "Andersson",
-       "amount": "109.02",
+       "paymentBrand": "Bank Transfer",
+       "paymentMode": "NB",
+       "firstName": "takamitu",
+       "lastName": "takezawa",
+       "amount": "2000.00",
        "currency": "GBP",
-       "descriptor": "",
-       "merchantTransactionId": "100277021A1210345498",
-       "remark": "PLATFORM_ERROR_LIST_VALIDATION_ERROR",
-       "tmpl_amount": "109.02",
+       "descriptor": "TigerGateWay",
+       "merchantTransactionId": "1067966645",
+       "remark": "completed",
+       "tmpl_amount": "2000.00",
        "tmpl_currency": "GBP",
-       "checksum": "f3d56609c812e1f6f9e3e8a412169098",
+       "checksum": "018fa92307ca4e10b42b6c92427cdc2a",
        "result": {
         "code": "10001",
         "description": "Transaction declined by authorization system"
        },
        "customer": {
-        "email": "putterik11@hotmail.com",
-        "id": "251170280"
+        "email": "kouki3188013@yahoo.co.jp",
+        "id": ""
        },
        "card": {
-        "bin": "516715",
-        "lastFourDigits": "7760",
-        "last4Digits": "7960",
-        "expiryMonth": "01",
-        "expiryYear": "2037"
+        "bin": "",
+        "lastFourDigits": "",
+        "last4Digits": "",
+        "holder": "",
+        "expiryMonth": "",
+        "expiryYear": ""
        },
-       "timestamp": "2023-02-11 18:18:01",
+       "timestamp": "2023-02-11 14:05:18",
        "eci": "",
        "bankReferenceId": "",
-       "terminalId": "19827"
+       "terminalId": ""
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>19478132</paymentId>	
@@ -516,47 +519,48 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
   </Tab>
 
   <Tab title="Applepay">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
-       "paymentId": "19478132",
+       "paymentId": "19476007",
        "status": "authfailed",
        "transactionStatus": "N",
-       "paymentBrand": "MC",
-       "paymentMode": "CC",
-       "firstName": "Patrik",
-       "lastName": "Andersson",
-       "amount": "109.02",
+       "paymentBrand": "Applepay",
+       "paymentMode": "EW",
+       "firstName": "John",
+       "lastName": "Bos",
+       "amount": "250.00",
        "currency": "GBP",
-       "descriptor": "",
-       "merchantTransactionId": "100277021A1210345498",
-       "remark": "PLATFORM_ERROR_LIST_VALIDATION_ERROR",
-       "tmpl_amount": "109.02",
+       "descriptor": "WealthPay",
+       "merchantTransactionId": "1067966645",
+       "remark": "Failed",
+       "tmpl_amount": "250.00",
        "tmpl_currency": "GBP",
-       "checksum": "f3d56609c812e1f6f9e3e8a412169098",
+       "checksum": "018fa92307ca4e10b42b6c92427cdc2a",
        "result": {
         "code": "10001",
         "description": "Transaction declined by authorization system"
        },
        "customer": {
-        "email": "putterik11@hotmail.com",
-        "id": "251170280"
+        "email": "kouki3188013@email.com",
+        "id": ""
        },
        "card": {
-        "bin": "516715",
-        "lastFourDigits": "7760",
-        "last4Digits": "7960",
-        "expiryMonth": "01",
-        "expiryYear": "2037"
+        "bin": "",
+        "lastFourDigits": "",
+        "last4Digits": "",
+        "holder": "",
+        "expiryMonth": "",
+        "expiryYear": ""
        },
-       "timestamp": "2023-02-11 18:18:01",
+       "timestamp": "2023-02-11 14:05:18",
        "eci": "",
        "bankReferenceId": "",
-       "terminalId": "19827"
+       "terminalId": ""
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>19478132</paymentId>	
@@ -599,47 +603,48 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
   </Tab>
 
   <Tab title="Googlepay">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
+      ```json JSON
       {
-       "paymentId": "19478132",
+       "paymentId": "19476007",
        "status": "authfailed",
        "transactionStatus": "N",
-       "paymentBrand": "MC",
-       "paymentMode": "CC",
-       "firstName": "Patrik",
-       "lastName": "Andersson",
-       "amount": "109.02",
+       "paymentBrand": "Googlepay",
+       "paymentMode": "EW",
+       "firstName": "John",
+       "lastName": "Bos",
+       "amount": "250.00",
        "currency": "GBP",
-       "descriptor": "",
-       "merchantTransactionId": "100277021A1210345498",
-       "remark": "PLATFORM_ERROR_LIST_VALIDATION_ERROR",
-       "tmpl_amount": "109.02",
+       "descriptor": "WealthPay",
+       "merchantTransactionId": "1067966645",
+       "remark": "Failed",
+       "tmpl_amount": "250.00",
        "tmpl_currency": "GBP",
-       "checksum": "f3d56609c812e1f6f9e3e8a412169098",
+       "checksum": "018fa92307ca4e10b42b6c92427cdc2a",
        "result": {
         "code": "10001",
         "description": "Transaction declined by authorization system"
        },
        "customer": {
-        "email": "putterik11@hotmail.com",
-        "id": "251170280"
+        "email": "kouki3188013@email.com",
+        "id": ""
        },
        "card": {
-        "bin": "516715",
-        "lastFourDigits": "7760",
-        "last4Digits": "7960",
-        "expiryMonth": "01",
-        "expiryYear": "2037"
+        "bin": "",
+        "lastFourDigits": "",
+        "last4Digits": "",
+        "holder": "",
+        "expiryMonth": "",
+        "expiryYear": ""
        },
-       "timestamp": "2023-02-11 18:18:01",
+       "timestamp": "2023-02-11 14:05:18",
        "eci": "",
        "bankReferenceId": "",
-       "terminalId": "19827"
+       "terminalId": ""
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>19478132</paymentId>	
@@ -681,3 +686,4 @@ Merchant needs to provide notificationUrl in the initial request, where he’ll 
     </CodeGroup>
   </Tab>
 </Tabs>
+
