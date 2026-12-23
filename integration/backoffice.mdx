@@ -1472,15 +1472,15 @@ Below are the description of fields used for generating checksum:
 - secureKey \<Secure Key that can be generated through Transactworld's dashboard>
 - paymentId \<Id of previous transaction>
 
-How to generate Checksum?
+**How to generate Checksum?**
 
 Checksum has to be calculated with following combination & needs to be send along with the authentication parameters in each server-to-server request:
 
-Capture And Refund Payment: \<memberId>|\<secureKey>|\<paymentId>|\<amount>
+**Capture And Refund Payment:** \<memberId>|\<secureKey>|\<paymentId>|\<amount>
 
-Inquire & Cancel Payment: \<memberId>|\<secureKey>|\<paymentId>
+**Inquire & Cancel Payment:** \<memberId>|\<secureKey>|\<paymentId>
 
-Get all transactions list: \<memberId>|\<secureKey>
+**Get all transactions list:** \<memberId>|\<secureKey>
 
 ---
 
@@ -1538,3 +1538,4 @@ Get all transactions list: \<memberId>|\<secureKey>
   md5hash1 = Digest::MD5.hexdigest( values)
   ```
 </CodeGroup>
+
