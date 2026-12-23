@@ -7853,21 +7853,25 @@ Merchant needs to set authentication token in header for each request. To genera
     <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
-       "paymentId": "196679",
-       "status": "P",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "amount": "5.00",
-       "currency": "EUR",
+       "paymentId": "181092",
+       "status": "Y",
+       "paymentBrand": "Airtel Uganda",
+       "paymentMode": "MMA",
+       "amount": "700.00",
+       "currency": "UGX",
        "result": {
-        "code": "10004",
-        "description": "Transaction is pending"
+        "code": "00001",
+        "description": "Transaction succeeded"
        },
-       "timestamp": "2023-02-09 16:50:30",
-       "merchantTransactionId": "payou001",
-       "remark": "pending",
-       "transactionStatus": "P",
-       "tmpl_amount": "0.00"
+       "customer": {
+        "email": "john.doe@example.com"
+       },
+       "timestamp": "2022-04-12 13:52:40",
+       "merchantTransactionId": "Test160",
+       "remark": "The operation was successfully processed.",
+       "transactionStatus": "Y",
+       "tmpl_amount": "1000.00",
+       "tmpl_currency": "UGX"
       }
       ```
 
@@ -7898,21 +7902,25 @@ Merchant needs to set authentication token in header for each request. To genera
     <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
-       "paymentId": "196679",
+       "paymentId": "181092",
        "status": "P",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "amount": "5.00",
-       "currency": "EUR",
+       "paymentBrand": "MTN Uganda",
+       "paymentMode": "MMA",
+       "amount": "700.00",
+       "currency": "UGX",
        "result": {
         "code": "10004",
         "description": "Transaction is pending"
        },
-       "timestamp": "2023-02-09 16:50:30",
-       "merchantTransactionId": "payou001",
-       "remark": "pending",
+       "customer": {
+        "email": "john.doe@example.com"
+       },
+       "timestamp": "2022-04-12 13:52:40",
+       "merchantTransactionId": "Test160",
+       "remark": "Transaction is pending",
        "transactionStatus": "P",
-       "tmpl_amount": "0.00"
+       "tmpl_amount": "1000.00",
+       "tmpl_currency": "UGX"
       }
       ```
 
@@ -7943,21 +7951,25 @@ Merchant needs to set authentication token in header for each request. To genera
     <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
-       "paymentId": "196679",
+       "paymentId": "193633",
        "status": "P",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "amount": "5.00",
-       "currency": "EUR",
+       "paymentBrand": "Momo wallet",
+       "paymentMode": "EW",
+       "amount": "100000.65",
+       "currency": "VND",
        "result": {
         "code": "10004",
         "description": "Transaction is pending"
        },
-       "timestamp": "2023-02-09 16:50:30",
-       "merchantTransactionId": "payou001",
-       "remark": "pending",
+       "customer": {
+        "email": "john.doe@example.com"
+       },
+       "timestamp": "2022-11-15 13:13:59",
+       "merchantTransactionId": "MomoPayout-1",
+       "remark": "Successful create request",
        "transactionStatus": "P",
-       "tmpl_amount": "0.00"
+       "tmpl_amount": "0.00",
+       "tmpl_currency": "VND"
       }
       ```
 
@@ -7988,21 +8000,25 @@ Merchant needs to set authentication token in header for each request. To genera
     <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
-       "paymentId": "196679",
+       "paymentId": "193632",
        "status": "P",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "amount": "5.00",
-       "currency": "EUR",
+       "paymentBrand": "Bank Transfer",
+       "paymentMode": "NB",
+       "amount": "100000.65",
+       "currency": "VND",
        "result": {
         "code": "10004",
         "description": "Transaction is pending"
        },
-       "timestamp": "2023-02-09 16:50:30",
-       "merchantTransactionId": "payou001",
-       "remark": "pending",
+       "customer": {
+        "email": "test@pix.com"
+       },
+       "timestamp": "2022-11-15 13:12:36",
+       "merchantTransactionId": "Payout-Infipay-BT-4",
+       "remark": "Successful create request",
        "transactionStatus": "P",
-       "tmpl_amount": "0.00"
+       "tmpl_amount": "0.00",
+       "tmpl_currency": "VND"
       }
       ```
 
@@ -8033,19 +8049,19 @@ Merchant needs to set authentication token in header for each request. To genera
     <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
-       "paymentId": "196679",
+       "paymentId": "185674",
        "status": "P",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "amount": "5.00",
-       "currency": "EUR",
+       "paymentBrand": "JPBANK",
+       "paymentMode": "TPAY",
+       "amount": "30.00",
+       "currency": "USD",
        "result": {
         "code": "10004",
         "description": "Transaction is pending"
        },
-       "timestamp": "2023-02-09 16:50:30",
-       "merchantTransactionId": "payou001",
-       "remark": "pending",
+       "timestamp": "2022-04-16 15:43:35",
+       "merchantTransactionId": "TGPA79546dasd13",
+       "remark": "applying",
        "transactionStatus": "P",
        "tmpl_amount": "0.00"
       }
@@ -8078,20 +8094,20 @@ Merchant needs to set authentication token in header for each request. To genera
     <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
-       "paymentId": "196679",
-       "status": "P",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "amount": "5.00",
-       "currency": "EUR",
+       "paymentId": "183428",
+       "status": "Y",
+       "paymentBrand": "TigerPay Wallet",
+       "paymentMode": "TPAY",
+       "amount": "30.00",
+       "currency": "USD",
        "result": {
-        "code": "10004",
-        "description": "Transaction is pending"
+        "code": "00001",
+        "description": "Transaction succeeded"
        },
-       "timestamp": "2023-02-09 16:50:30",
-       "merchantTransactionId": "payou001",
-       "remark": "pending",
-       "transactionStatus": "P",
+       "timestamp": "2022-04-16 14:50:25",
+       "merchantTransactionId": "LFIT15052624T",
+       "remark": "OK",
+       "transactionStatus": "Y",
        "tmpl_amount": "0.00"
       }
       ```
@@ -8123,19 +8139,22 @@ Merchant needs to set authentication token in header for each request. To genera
     <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
-       "paymentId": "196679",
+       "paymentId": "196589",
        "status": "P",
-       "paymentBrand": "VISA",
-       "paymentMode": "CC",
-       "amount": "5.00",
-       "currency": "EUR",
+       "paymentBrand": "PIX",
+       "paymentMode": "SFP",
+       "amount": "15.00",
+       "currency": "USD",
        "result": {
         "code": "10004",
         "description": "Transaction is pending"
        },
-       "timestamp": "2023-02-09 16:50:30",
-       "merchantTransactionId": "payou001",
-       "remark": "pending",
+       "customer": {
+        "email": "john.doe@example.com"
+       },
+       "timestamp": "2023-01-18 13:06:13",
+       "merchantTransactionId": "smartfastpay12345",
+       "remark": "Pending",
        "transactionStatus": "P",
        "tmpl_amount": "0.00"
       }
