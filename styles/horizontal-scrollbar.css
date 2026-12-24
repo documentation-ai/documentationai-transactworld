@@ -4,7 +4,7 @@
   overflow-y: hidden !important;
   scrollbar-width: thin !important;
   scrollbar-color: #f28c1e rgb(0 0 0 / 0.08) !important;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
 }
 .dark .dai-article .mdx-container div:has(> button + button + button) {
   scrollbar-color: #f28c1e rgb(255 255 255 / 0.12) !important;
