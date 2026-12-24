@@ -676,11 +676,6 @@
             "title": "Response Codes",
             "path": "integration/qr-response-codes",
             "icon": "list-ordered"
-          },
-          {
-            "title": "Apple Pay Integration Guide",
-            "path": "integration/apple-pay-integration-guide",
-            "icon": "puzzle"
           }
         ],
         "icon": "puzzle"
@@ -936,6 +931,11 @@
         "title": "Partner Sign-Up & Login",
         "path": "user-guide/partner-login",
         "icon": "user-plus"
+      },
+      {
+        "title": "Apple Pay Integration Guide",
+        "path": "integration/apple-pay-integration-guide",
+        "icon": "puzzle"
       }
     ]
   }
