@@ -19,7 +19,7 @@ Either paymentID or customer account details (using customer object) need to be 
 
 To place the payout transaction, you have to send the `paymentType` as `PO`.
 
-<Callout kind="info">
+<Callout kind="info" collapsed="false">
   Merchant needs to set authentication token in header for each request. To generate authentication token, please refer [Auth token API](/integration/transaction-AuthToken).
 </Callout>
 
@@ -363,7 +363,7 @@ To place the payout transaction, you have to send the `paymentType` as `PO`.
   </Tab>
 
   <Tab title="OCTACCOUNT">
-    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup default-tab="0" show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payout \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -8325,3 +8325,4 @@ Payout transaction: \<memberId>|\<merchantTransactionId>|\<amount>|\<secureKey>
   md5hash1 = Digest::MD5.hexdigest( values)
   ```
 </CodeGroup>
+
