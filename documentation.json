@@ -22,6 +22,9 @@
   "customCss": [
     {
       "src": "styles/migration.css"
+    },
+    {
+      "src": "styles/horizontal-scrollbar.css"
     }
   ],
   "redirects": [
