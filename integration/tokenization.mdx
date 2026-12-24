@@ -2946,7 +2946,32 @@ When the customer has just registered his data but didn’t send the payment on 
 
 ## Sample Response
 
-<Image src="https://docs.transactworld.com/assets/img/ajax-loader.gif" width="66" height="66" alt="" />
+<CodeGroup default-tab="1" show-lines="true" tabs={["JSON","XML"]}>
+  ```json JSON
+  {
+   "paymentId": "34463",
+   "paymentType": "PA",
+   "result": {
+    "code": "00001",
+    "description": "Transaction succeeded"
+   },
+   "timestamp": "2016-06-27 15:05:25"
+  }
+  ```
+
+  ```xml XML
+  <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
+  <response>
+  	<paymentId>34463</paymentId>
+  	<paymentType>PA</paymentType>
+  	<result>
+  		<code>00001</code>
+  		<description>Transaction succeeded</description>
+  	</result>
+  	<timestamp>2016-06-27 15:05:25</timestamp>
+  </response>
+  ```
+</CodeGroup>
 
 ---
 
