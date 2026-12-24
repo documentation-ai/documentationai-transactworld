@@ -1927,7 +1927,8 @@ The initial payment request: \<memberId>|\<secureKey>|\<merchantTransactionId>|\
   ```
 
   ```ruby ruby
-   
+  require 'digest/md5'
+  $values= "11344|secureKey|RestTransaction01|50.00";
+  md5hash1 = Digest::MD5.hexdigest( values)
   ```
 </CodeGroup>
-
