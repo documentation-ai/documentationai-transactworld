@@ -27,7 +27,7 @@ Merchant needs to set authentication token in header for each request. To genera
 
 <Tabs>
   <Tab title="Card">
-    <CodeGroup default-tab="5" show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```curl curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payout \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -172,7 +172,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -330,7 +330,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -506,7 +506,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -664,7 +664,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -840,7 +840,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -998,7 +998,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -1174,7 +1174,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -1332,7 +1332,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -1508,7 +1508,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -1666,7 +1666,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -1842,7 +1842,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -2000,7 +2000,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -2176,7 +2176,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -2334,7 +2334,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -2510,7 +2510,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -2668,7 +2668,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -2844,7 +2844,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -3002,7 +3002,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -3178,7 +3178,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -3336,7 +3336,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -3512,7 +3512,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -3670,7 +3670,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -3846,7 +3846,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -4004,7 +4004,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -4180,7 +4180,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -4338,7 +4338,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -4514,7 +4514,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -4672,7 +4672,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -4848,7 +4848,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -5006,7 +5006,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -5182,7 +5182,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -5340,7 +5340,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -5516,7 +5516,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -5674,7 +5674,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -5850,7 +5850,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -6008,7 +6008,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -6184,7 +6184,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -6342,7 +6342,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -6518,7 +6518,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -6676,7 +6676,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -6852,7 +6852,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -7010,7 +7010,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -7186,7 +7186,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -7344,7 +7344,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -7520,7 +7520,7 @@ Merchant needs to set authentication token in header for each request. To genera
       	postRequest.write(data);
       	postRequest.end();
       }
-      	
+
       request(function(responseData) {
       	console.log(responseData);
       });
@@ -7678,7 +7678,7 @@ Merchant needs to set authentication token in header for each request. To genera
       puts request()
       ```
 
-      ```json json
+      ```json2 json
       {
         "bankAccount": {
           "transferType": "cards"
@@ -7739,21 +7739,21 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>196679</paymentId>
+      	<status>P</status>
+      	<paymentBrand>VISA</paymentBrand>
+      	<paymentMode>CC</paymentMode>
+      	<amount>5.00</amount>
+      	<currency>EUR</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<timestamp>2023-02-09 16:50:30</timestamp>
+      	<merchantTransactionId>payou001</merchantTransactionId>
+      	<remark>pending</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -7784,21 +7784,21 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>196679</paymentId>
+      	<status>P</status>
+      	<paymentBrand>VISA</paymentBrand>
+      	<paymentMode>CC</paymentMode>
+      	<amount>5.00</amount>
+      	<currency>EUR</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<timestamp>2023-02-09 16:50:30</timestamp>
+      	<merchantTransactionId>payou001</merchantTransactionId>
+      	<remark>pending</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -7829,21 +7829,21 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>196679</paymentId>
+      	<status>P</status>
+      	<paymentBrand>VISA</paymentBrand>
+      	<paymentMode>CC</paymentMode>
+      	<amount>5.00</amount>
+      	<currency>EUR</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<timestamp>2023-02-09 16:50:30</timestamp>
+      	<merchantTransactionId>payou001</merchantTransactionId>
+      	<remark>pending</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -7878,21 +7878,25 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>181092</paymentId>
+      	<status>Y</status>
+      	<paymentBrand>Airtel Uganda</paymentBrand>
+      	<paymentMode>MMA</paymentMode>
+      	<amount>700.00</amount>
+      	<currency>UGX</currency>
+      	<result>
+      		<code>00001</code>
+      		<description>Transaction succeeded</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@example.com</email>
+      	</customer>
+      	<timestamp>2022-04-12 13:52:40</timestamp>
+      	<merchantTransactionId>Test160</merchantTransactionId>
+      	<remark>The operation was successfully processed.</remark>
+      	<transactionStatus>Y</transactionStatus>
+      	<tmpl_amount>1000.00</tmpl_amount>
+      	<tmpl_currency>UGX</tmpl_currency>
       </response>
       ```
     </CodeGroup>
@@ -7927,21 +7931,25 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>181092</paymentId>
+      	<status>P</status>
+      	<paymentBrand>MTN Uganda</paymentBrand>
+      	<paymentMode>MMA</paymentMode>
+      	<amount>700.00</amount>
+      	<currency>UGX</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@example.com</email>
+      	</customer>
+      	<timestamp>2022-04-12 13:52:40</timestamp>
+      	<merchantTransactionId>Test160</merchantTransactionId>
+      	<remark>Transaction is pending</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>1000.00</tmpl_amount>
+      	<tmpl_currency>UGX</tmpl_currency>
       </response>
       ```
     </CodeGroup>
@@ -7976,21 +7984,25 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>193633</paymentId>
+      	<status>P</status>
+      	<paymentBrand>Momo wallet</paymentBrand>
+      	<paymentMode>EW</paymentMode>
+      	<amount>100000.65</amount>
+      	<currency>VND</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@example.com</email>
+      	</customer>
+      	<timestamp>2022-11-15 13:13:59</timestamp>
+      	<merchantTransactionId>MomoPayout-1</merchantTransactionId>
+      	<remark>Successful create request</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
+      	<tmpl_currency>VND</tmpl_currency>
       </response>
       ```
     </CodeGroup>
@@ -8025,21 +8037,25 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>193632</paymentId>
+      	<status>P</status>
+      	<paymentBrand>Bank Transfer</paymentBrand>
+      	<paymentMode>NB</paymentMode>
+      	<amount>100000.65</amount>
+      	<currency>VND</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>test@pix.com</email>
+      	</customer>
+      	<timestamp>2022-11-15 13:12:36</timestamp>
+      	<merchantTransactionId>Payout-Infipay-BT-4</merchantTransactionId>
+      	<remark>Successful create request</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
+      	<tmpl_currency>VND</tmpl_currency>
       </response>
       ```
     </CodeGroup>
@@ -8070,21 +8086,21 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>185674</paymentId>
+      	<status>P</status>
+      	<paymentBrand>JPBANK</paymentBrand>
+      	<paymentMode>TPAY</paymentMode>
+      	<amount>30.00</amount>
+      	<currency>USD</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<timestamp>2022-04-16 15:43:35</timestamp>
+      	<merchantTransactionId>TGPA79546dasd13</merchantTransactionId>
+      	<remark>applying</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8115,21 +8131,21 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>183428</paymentId>
+      	<status>Y</status>
+      	<paymentBrand>TigerPay Wallet</paymentBrand>
+      	<paymentMode>TPAY</paymentMode>
+      	<amount>30.00</amount>
+      	<currency>USD</currency>
+      	<result>
+      		<code>00001</code>
+      		<description>Transaction succeeded</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<timestamp>2022-04-16 14:50:25</timestamp>
+      	<merchantTransactionId>LFIT15052624T</merchantTransactionId>
+      	<remark>OK</remark>
+      	<transactionStatus>Y</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8163,21 +8179,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>196589</paymentId>
+      	<status>P</status>
+      	<paymentBrand>PIX</paymentBrand>
+      	<paymentMode>SFP</paymentMode>
+      	<amount>15.00</amount>
+      	<currency>USD</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@example.com</email>
+      	</customer>
+      	<timestamp>2023-01-18 13:06:13</timestamp>
+      	<merchantTransactionId>smartfastpay12345</merchantTransactionId>
+      	<remark>Pending</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8211,21 +8230,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>196609</paymentId>
+      	<status>P</status>
+      	<paymentBrand>TED</paymentBrand>
+      	<paymentMode>SFP</paymentMode>
+      	<amount>65.00</amount>
+      	<currency>USD</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@example.com</email>
+      	</customer>
+      	<timestamp>2023-01-18 13:58:08</timestamp>
+      	<merchantTransactionId>1860</merchantTransactionId>
+      	<remark>Pending</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8259,21 +8281,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>193633</paymentId>
+      	<status>P</status>
+      	<paymentBrand>Momo wallet</paymentBrand>
+      	<paymentMode>EW</paymentMode>
+      	<amount>100000.65</amount>
+      	<currency>VND</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@example.com</email>
+      	</customer>
+      	<timestamp>2022-11-15 13:13:59</timestamp>
+      	<merchantTransactionId>MomoPayout-1</merchantTransactionId>
+      	<remark>Successful create request</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8307,21 +8332,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>193632</paymentId>
+      	<status>P</status>
+      	<paymentBrand>Bank Transfer</paymentBrand>
+      	<paymentMode>NB</paymentMode>
+      	<amount>100000.65</amount>
+      	<currency>VND</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>test@pix.com</email>
+      	</customer>
+      	<timestamp>2022-11-15 13:12:36</timestamp>
+      	<merchantTransactionId>Payout-Infipay-BT-4</merchantTransactionId>
+      	<remark>Successful create request</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8355,21 +8383,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>196649</paymentId>
+      	<status>P</status>
+      	<paymentBrand>EFT</paymentBrand>
+      	<paymentMode>BT</paymentMode>
+      	<amount>10.00</amount>
+      	<currency>ZAR</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>test@pix.com</email>
+      	</customer>
+      	<timestamp>2023-01-18 18:37:01</timestamp>
+      	<merchantTransactionId>Test-payout-02</merchantTransactionId>
+      	<remark>Accounts successfully saved</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8403,21 +8434,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>196649</paymentId>
+      	<status>P</status>
+      	<paymentBrand>VFD</paymentBrand>
+      	<paymentMode>BT</paymentMode>
+      	<amount>10.00</amount>
+      	<currency>ZAR</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>test@pix.com</email>
+      	</customer>
+      	<timestamp>2023-01-18 18:37:01</timestamp>
+      	<merchantTransactionId>Test-payout-02</merchantTransactionId>
+      	<remark>Accounts successfully saved</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8448,21 +8482,21 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>201219</paymentId>
+      	<status>P</status>
+      	<paymentBrand>FLEXEPIN VOUCHER</paymentBrand>
+      	<paymentMode>PV</paymentMode>
+      	<amount>50.00</amount>
+      	<currency>CAD</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<timestamp>2023-02-16 14:11:45</timestamp>
+      	<merchantTransactionId>payouttest8118</merchantTransactionId>
+      	<remark>Your Transaction is Pending Please check the status after some time</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8496,21 +8530,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>198840</paymentId>
+      	<status>P</status>
+      	<paymentBrand>DepositExpress</paymentBrand>
+      	<paymentMode>BT</paymentMode>
+      	<amount>20.00</amount>
+      	<currency>BRL</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@test.com</email>
+      	</customer>
+      	<timestamp>2023-03-10 16:40:29</timestamp>
+      	<merchantTransactionId>test-payout7</merchantTransactionId>
+      	<remark>Your Transaction is Pending Please check the status after some time</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8544,21 +8581,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>198843</paymentId>
+      	<status>P</status>
+      	<paymentBrand>PIX</paymentBrand>
+      	<paymentMode>BT</paymentMode>
+      	<amount>20.00</amount>
+      	<currency>BRL</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@test.com</email>
+      	</customer>
+      	<timestamp>2023-03-10 16:47:17</timestamp>
+      	<merchantTransactionId>test-payout8</merchantTransactionId>
+      	<remark>Your Transaction is Pending Please check the status after some time</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8592,21 +8632,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>198857</paymentId>
+      	<status>P</status>
+      	<paymentBrand>SPEI</paymentBrand>
+      	<paymentMode>BT</paymentMode>
+      	<amount>20.00</amount>
+      	<currency>MXN</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@test.com</email>
+      	</customer>
+      	<timestamp>2023-03-10 17:17:59</timestamp>
+      	<merchantTransactionId>test-payout9</merchantTransactionId>
+      	<remark>Your Transaction is Pending Please check the status after some time</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8640,21 +8683,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>198861</paymentId>
+      	<status>P</status>
+      	<paymentBrand>BankTransferPG</paymentBrand>
+      	<paymentMode>BT</paymentMode>
+      	<amount>20.00</amount>
+      	<currency>CLP</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@test.com</email>
+      	</customer>
+      	<timestamp>2023-03-10 17:23:39</timestamp>
+      	<merchantTransactionId>test-payout50</merchantTransactionId>
+      	<remark>Your Transaction is Pending Please check the status after some time</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8688,21 +8734,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>198862</paymentId>
+      	<status>P</status>
+      	<paymentBrand>PSE</paymentBrand>
+      	<paymentMode>BT</paymentMode>
+      	<amount>20.00</amount>
+      	<currency>COP</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@test.com</email>
+      	</customer>
+      	<timestamp>2023-03-10 17:37:38</timestamp>
+      	<merchantTransactionId>test-payout51</merchantTransactionId>
+      	<remark>Your Transaction is Pending Please check the status after some time</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8736,21 +8785,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>198863</paymentId>
+      	<status>P</status>
+      	<paymentBrand>BankTransferPG</paymentBrand>
+      	<paymentMode>BT</paymentMode>
+      	<amount>20.00</amount>
+      	<currency>PEN</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@test.com</email>
+      	</customer>
+      	<timestamp>2023-03-10 17:44:10</timestamp>
+      	<merchantTransactionId>test-payout52</merchantTransactionId>
+      	<remark>IN_PROCESSING</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8784,21 +8836,24 @@ Merchant needs to set authentication token in header for each request. To genera
       ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
-      	<paymentId>196679</paymentId>	
-      	<status>P</status>	
-      	<paymentBrand>VISA</paymentBrand>	
-      	<paymentMode>CC</paymentMode>	
-      	<amount>5.00</amount>	
-      	<currency>EUR</currency>	
-      	<result>	
-      		<code>10004</code>	
-      		<description>Transaction is pending</description>	
+      	<paymentId>198864</paymentId>
+      	<status>P</status>
+      	<paymentBrand>BankTransferPG</paymentBrand>
+      	<paymentMode>BT</paymentMode>
+      	<amount>20.00</amount>
+      	<currency>USD</currency>
+      	<result>
+      		<code>10004</code>
+      		<description>Transaction is pending</description>
       	</result>
-      	<timestamp>2023-02-09 16:50:30</timestamp>	
-      	<merchantTransactionId>payou001</merchantTransactionId>	
-      	<remark>pending</remark>	
-      	<transactionStatus>P</transactionStatus>	
-      	<tmpl_amount>0.00</tmpl_amount>	
+      	<customer>
+      		<email>john.doe@test.com</email>
+      	</customer>
+      	<timestamp>2023-03-10 17:47:59</timestamp>
+      	<merchantTransactionId>test-payout53</merchantTransactionId>
+      	<remark>IN_PROCESSING</remark>
+      	<transactionStatus>P</transactionStatus>
+      	<tmpl_amount>0.00</tmpl_amount>
       </response>
       ```
     </CodeGroup>
@@ -8882,4 +8937,3 @@ Payout transaction: \<memberId>|\<merchantTransactionId>|\<amount>|\<secureKey>
   md5hash1 = Digest::MD5.hexdigest( values)
   ```
 </CodeGroup>
-
