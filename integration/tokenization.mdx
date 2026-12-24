@@ -1,7 +1,6 @@
 ---
 title: Tokenization
 ---
-
 Tokenization makes your transactions easier. Once you have created a token, you don’t have to enter all the payment data every time, because the data will be stored with the tokenization. That makes it possible to use the payment data later. The token can be used for recurring transactions.
 
 The Tokenization includes the registration, the use of the stored payment data and then the cancellation of the stored payment data.
@@ -10,11 +9,11 @@ Merchant needs to set authentication token in header for each request. To genera
 
 ---
 
-<a id="register"></a>
+<a id="register" />
 
 ## Registering the payment data
 
-You have two opportunities to create a token. 
+You have two opportunities to create a token.
 
 - Store the data [during a payment](#during-payment)
 - Store the data as [stand-alone](#stand-alone)
@@ -23,20 +22,20 @@ You have two opportunities to create a token.
 
 ## Customer sign up :
 
-Merchant or Partner can register a customer with Transactworld using this API.<br /> 
+Merchant or Partner can register a customer with Transactworld using this API.
 
 Customer sign up request is send over HTTPS to the `merchantServices/api/v1/customerSignup` resource using POST method.
 
 ---
 
-<a id="customerSampleRequest"></a>
+<a id="customerSampleRequest" />
 
 ## Sample Request
 
 <Tabs>
   <Tab title="Merchant">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```curl curl
       curl https://sandbox.transactworld.com/merchantServices/api/v1/customerSignup \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -51,7 +50,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       	-d "customer.birthDate=19981202"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -77,7 +76,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/customerSignup");
 
@@ -113,7 +112,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -158,7 +157,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/customerSignup";
       	$data = "authentication.memberId=11344" .
@@ -189,7 +188,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -220,7 +219,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -252,7 +251,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -282,7 +281,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -306,8 +305,8 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
   </Tab>
 
   <Tab title="Partner">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/merchantServices/api/v1/customerSignup \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.partnerId=489" \
@@ -322,7 +321,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       	-d "customer.birthDate=19801202"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -348,7 +347,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/merchantServices/api/v1/customerSignup");
 
@@ -384,7 +383,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -429,7 +428,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/merchantServices/api/v1/customerSignup";
       	$data = "authentication.partnerId=489" .
@@ -460,7 +459,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -491,7 +490,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -523,7 +522,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -553,7 +552,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "partnerId": "489",
@@ -583,8 +582,8 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
 
 <Tabs>
   <Tab title="Merchant">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "memberId": "11344",
        "customerId": "10279",
@@ -596,7 +595,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<memberId>11344</memberId>	
@@ -612,8 +611,8 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
   </Tab>
 
   <Tab title="Partner">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "partnerId": "489",
        "customerId": "10198",
@@ -625,7 +624,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<partnerId>489</partnerId>	
@@ -643,13 +642,13 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
 
 ---
 
-<a id="during-payment"></a>
+<a id="during-payment" />
 
 ### Data storing during a payment:
 
-While sending a POST request to the ` /transactionServices/REST/v1/payments  ` endpoint it is possible to store the payment’s data simultaneous to the payment. The POST request you have to send is the `createRegistration` parameter with a value of `true`.
+While sending a POST request to the `/transactionServices/REST/v1/payments ` endpoint it is possible to store the payment’s data simultaneous to the payment. The POST request you have to send is the `createRegistration` parameter with a value of `true`.
 
-For future operations you need the parameter `registrationId` which you get as an additional response. With this parameter you have access to the stored parameter data later. 
+For future operations you need the parameter `registrationId` which you get as an additional response. With this parameter you have access to the stored parameter data later.
 
 ---
 
@@ -657,8 +656,8 @@ For future operations you need the parameter `registrationId` which you get as a
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -698,7 +697,7 @@ For future operations you need the parameter `registrationId` which you get as a
       	-d "merchant_website_url=https://www.abc.com"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -749,7 +748,7 @@ For future operations you need the parameter `registrationId` which you get as a
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -810,7 +809,7 @@ For future operations you need the parameter `registrationId` which you get as a
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -880,7 +879,7 @@ For future operations you need the parameter `registrationId` which you get as a
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
       	$data = "authentication.memberId=11344" .
@@ -936,7 +935,7 @@ For future operations you need the parameter `registrationId` which you get as a
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -992,7 +991,7 @@ For future operations you need the parameter `registrationId` which you get as a
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -1049,7 +1048,7 @@ For future operations you need the parameter `registrationId` which you get as a
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -1104,7 +1103,7 @@ For future operations you need the parameter `registrationId` which you get as a
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -1157,8 +1156,8 @@ For future operations you need the parameter `registrationId` which you get as a
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -1197,7 +1196,7 @@ For future operations you need the parameter `registrationId` which you get as a
       	-d "merchant_website_url=https://www.abc.com"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -1247,7 +1246,7 @@ For future operations you need the parameter `registrationId` which you get as a
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/payments");
 
@@ -1307,7 +1306,7 @@ For future operations you need the parameter `registrationId` which you get as a
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -1376,7 +1375,7 @@ For future operations you need the parameter `registrationId` which you get as a
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/payments";
       	$data = "authentication.memberId=11344" .
@@ -1431,7 +1430,7 @@ For future operations you need the parameter `registrationId` which you get as a
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -1486,7 +1485,7 @@ For future operations you need the parameter `registrationId` which you get as a
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -1542,7 +1541,7 @@ For future operations you need the parameter `registrationId` which you get as a
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -1596,7 +1595,7 @@ For future operations you need the parameter `registrationId` which you get as a
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -1650,14 +1649,14 @@ For future operations you need the parameter `registrationId` which you get as a
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Response
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "55312",
        "registrationId": "lEboh2679uwnGjqKLS8H63WQBcM5PVv3",
@@ -1687,7 +1686,7 @@ For future operations you need the parameter `registrationId` which you get as a
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>55312</paymentId>	
@@ -1721,8 +1720,8 @@ For future operations you need the parameter `registrationId` which you get as a
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "55312",
        "registrationId": "lEboh2679uwnGjqKLS8H63WQBcM5PVv3",
@@ -1752,7 +1751,7 @@ For future operations you need the parameter `registrationId` which you get as a
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>55312</paymentId>	
@@ -1786,8 +1785,8 @@ For future operations you need the parameter `registrationId` which you get as a
   </Tab>
 
   <Tab title="AMEX">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "paymentId": "55312",
        "registrationId": "lEboh2679uwnGjqKLS8H63WQBcM5PVv3",
@@ -1817,7 +1816,7 @@ For future operations you need the parameter `registrationId` which you get as a
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<paymentId>55312</paymentId>	
@@ -1853,7 +1852,7 @@ For future operations you need the parameter `registrationId` which you get as a
 
 ---
 
-<a id="stand-alone"></a>
+<a id="stand-alone" />
 
 ### Data storing as stand-alone:
 
@@ -1865,8 +1864,8 @@ Your second option for a registration is a stand-alone request to `/transactionS
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/registrations \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -1894,7 +1893,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       	-d "createRegistration=true"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -1933,7 +1932,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/registrations");
 
@@ -1982,7 +1981,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -2040,7 +2039,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/registrations";
       	$data = "authentication.memberId=11344" .
@@ -2084,7 +2083,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -2128,7 +2127,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -2173,7 +2172,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -2216,15 +2215,15 @@ Your second option for a registration is a stand-alone request to `/transactionS
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       default
       ```
     </CodeGroup>
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/registrations \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
@@ -2254,7 +2253,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       	-d "createRegistration=true"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -2295,7 +2294,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/registrations");
 
@@ -2346,7 +2345,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -2406,7 +2405,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/registrations";
       	$data = "authentication.memberId=11344" .
@@ -2452,7 +2451,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -2498,7 +2497,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -2545,7 +2544,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -2590,7 +2589,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       default
       ```
     </CodeGroup>
@@ -2599,14 +2598,14 @@ Your second option for a registration is a stand-alone request to `/transactionS
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Response
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "registrationId": "kGuadVKOymeTYkuAYoxon2vKUzu88Po1",
        "memberId": "11344",
@@ -2620,7 +2619,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<registrationId>kGuadVKOymeTYkuAYoxon2vKUzu88Po1</registrationId>	
@@ -2638,8 +2637,8 @@ Your second option for a registration is a stand-alone request to `/transactionS
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "registrationId": "OiUytVKOymeTYkuAYoxon2vKUzu88Po1",
        "memberId": "11344",
@@ -2653,7 +2652,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<registrationId>OiUytVKOymeTYkuAYoxon2vKUzu88Po1</registrationId>	
@@ -2671,8 +2670,8 @@ Your second option for a registration is a stand-alone request to `/transactionS
   </Tab>
 
   <Tab title="AMEX">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "registrationId": "326HuVKOymeTYkuAYoxon2vKUzu88Po1",
        "memberId": "11344",
@@ -2686,7 +2685,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<registrationId>326HuVKOymeTYkuAYoxon2vKUzu88Po1</registrationId>	
@@ -2706,9 +2705,9 @@ Your second option for a registration is a stand-alone request to `/transactionS
 
 ---
 
-<a id="initialid"></a>
+<a id="initialid" />
 
-<a id="initialWithRegid"></a>
+<a id="initialWithRegid" />
 
 ### Payments using the stored payment data:
 
@@ -2718,8 +2717,8 @@ When the customer has just registered his data but didn’t send the payment on 
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup tabs={["curl","groovy","java","node.js","php","python","ruby"]}>
+  ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id} \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "authentication.memberId=11344" \
@@ -2735,7 +2734,7 @@ When the customer has just registered his data but didn’t send the payment on 
   	-d "installment=3"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -2762,7 +2761,7 @@ When the customer has just registered his data but didn’t send the payment on 
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}");
 
@@ -2799,7 +2798,7 @@ When the customer has just registered his data but didn’t send the payment on 
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -2845,7 +2844,7 @@ When the customer has just registered his data but didn’t send the payment on 
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}";
   	$data = "authentication.memberId=11344" .
@@ -2877,7 +2876,7 @@ When the customer has just registered his data but didn’t send the payment on 
   $responseData = request();
   ```
 
-  ```python title="python"
+  ```python python
   import urllib, urllib2, json
 
   def request():
@@ -2909,7 +2908,7 @@ When the customer has just registered his data but didn’t send the payment on 
   print responseData;
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -2943,15 +2942,15 @@ When the customer has just registered his data but didn’t send the payment on 
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Response
 
-<Image src="https://docs.transactworld.com/assets/img/ajax-loader.gif" alt="" width={66} height={66} />
+<Image src="https://docs.transactworld.com/assets/img/ajax-loader.gif" alt="" width="66" height="66" />
 
 ---
 
-<a id="use"></a>
+<a id="use" />
 
 ## Use stored payment data for Recurring Payments
 
@@ -2966,25 +2965,25 @@ If you are in need of a more detailed explanation, please check the [Recurring t
 
 ---
 
-<a id="installment"></a>
+<a id="installment" />
 
 ## Get Installment With Token
 
-To get the list of Installment values, the request to be sent over `/transactionServices/REST/v1/getInstallmentWithToken/{id}` endpoint, where token has to be sent in place of `  {id}  ` in the URL. 
+To get the list of Installment values, the request to be sent over `/transactionServices/REST/v1/getInstallmentWithToken/{id}` endpoint, where token has to be sent in place of `  {id}  ` in the URL.
 
 ---
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup tabs={["curl","groovy","java","node.js","php","python","ruby"]}>
+  ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/getInstallmentWithToken/{id} \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
   	-d "authentication.memberId=11344" \
   	-d "authentication.checksum=6LkB101d0b30bc51771567f9957cec58"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -3002,7 +3001,7 @@ To get the list of Installment values, the request to be sent over `/transaction
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/getInstallmentWithToken/{id}");
 
@@ -3030,7 +3029,7 @@ To get the list of Installment values, the request to be sent over `/transaction
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -3067,7 +3066,7 @@ To get the list of Installment values, the request to be sent over `/transaction
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getInstallmentWithToken/{id}";
   	$data = "authentication.memberId=11344" .
@@ -3090,7 +3089,7 @@ To get the list of Installment values, the request to be sent over `/transaction
   $responseData = request();
   ```
 
-  ```python title="python"
+  ```python python
   import urllib, urllib2, json
 
   def request():
@@ -3113,7 +3112,7 @@ To get the list of Installment values, the request to be sent over `/transaction
   print responseData;
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -3138,12 +3137,12 @@ To get the list of Installment values, the request to be sent over `/transaction
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "registrationId": "ECctbYC5rprluSdQvsmRsSHS1v80f0u2",
    "card": {
@@ -3155,7 +3154,7 @@ To get the list of Installment values, the request to be sent over `/transaction
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<registrationId>ECctbYC5rprluSdQvsmRsSHS1v80f0u2</registrationId>	
@@ -3171,7 +3170,7 @@ To get the list of Installment values, the request to be sent over `/transaction
 
 ---
 
-<a id="delete"></a>
+<a id="delete" />
 
 ## Delete the Stored Data
 
@@ -3181,8 +3180,8 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
 
 ## Sample Request
 
-<CodeGroup>
-  ```bash title="curl"
+<CodeGroup tabs={["curl","groovy","java","node.js","php","python","ruby"]}>
+  ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}\
   -d authentication.memberId=11344\
   -d authentication.checksum=3d1079465e8f3ffef07c086605289df1\
@@ -3190,7 +3189,7 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
   -d paymentType=DL"
   ```
 
-  ```groovy title="groovy"
+  ```groovy groovy
   import groovy.json.JsonSlurper
 
   public static String request() {
@@ -3208,7 +3207,7 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
   println request()
   ```
 
-  ```java title="java"
+  ```java java
   private String request() throws IOException {
   	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}" +
   		"?authentication.memberId=11344" +
@@ -3228,7 +3227,7 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var http = require('https');
   var querystring = require('querystring');
 
@@ -3259,7 +3258,7 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
   });
   ```
 
-  ```php title="php"
+  ```php php
   function request() {
   	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}";
   	$url .= "?authentication.memberId=11344";
@@ -3283,7 +3282,7 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
   $responseData = request();
   ```
 
-  ```python title="python"
+  ```python python
   import urllib, urllib2, json
 
   def request():
@@ -3305,7 +3304,7 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
   print responseData;
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'net/https'
   require 'uri'
   require 'json'
@@ -3328,12 +3327,12 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
 
 ---
 
-<a id="Checkit"></a>
+<a id="Checkit" />
 
 ## Sample Response
 
-<CodeGroup>
-  ```json title="JSON"
+<CodeGroup tabs={["JSON","XML"]}>
+  ```json JSON
   {
    "registrationId": "kGuadVKOymeTYkuAYoxon2vKUzu88Po1",
    "result": {
@@ -3344,7 +3343,7 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
   }
   ```
 
-  ```xml title="XML"
+  ```xml XML
   <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
   <response>
   	<registrationId>kGuadVKOymeTYkuAYoxon2vKUzu88Po1</registrationId>	
@@ -3359,13 +3358,13 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
 
 ---
 
-<a id="listOfRegistration"></a>
+<a id="listOfRegistration" />
 
 ### The list of registration IDs
 
 To get the list of registration IDs which registred against the customer.
 
-The `customer.customerId` parameters has to be send  *if customer specific are details required*  with a POST request over HTTPS to the `/transactionServices/REST/v1/getCardsAndAccounts` . 
+The `customer.customerId` parameters has to be send  _if customer specific are details required_  with a POST request over HTTPS to the `/transactionServices/REST/v1/getCardsAndAccounts` .
 
 ---
 
@@ -3373,15 +3372,15 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
 
 <Tabs>
   <Tab title="Merchant">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/getCardsAndAccounts \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.memberId=11344" \
       	-d "authentication.checksum=6LkB101d0b30bc51771567f9957cec58"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -3399,7 +3398,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/getCardsAndAccounts");
 
@@ -3427,7 +3426,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -3464,7 +3463,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getCardsAndAccounts";
       	$data = "authentication.memberId=11344" .
@@ -3487,7 +3486,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -3510,7 +3509,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -3534,7 +3533,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -3556,7 +3555,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "memberId": "11344",
@@ -3568,15 +3567,15 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
   </Tab>
 
   <Tab title="Partner">
-    <CodeGroup>
-      ```bash title="curl"
+    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+      ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/getCardsAndAccounts \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
       	-d "authentication.partnerId=489" \
       	-d "authentication.checksum=6LkB101d0b30bc51771567f9957cec58"
       ```
 
-      ```groovy title="groovy"
+      ```groovy groovy
       import groovy.json.JsonSlurper
 
       public static String request() {
@@ -3594,7 +3593,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       println request()
       ```
 
-      ```java title="java"
+      ```java java
       private String request() throws IOException {
       	URL url = new URL("https://sandbox.transactworld.com/transactionServices/REST/v1/getCardsAndAccounts");
 
@@ -3622,7 +3621,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       }
       ```
 
-      ```javascript title="node.js"
+      ```javascript node.js
       var http = require('https');
       var querystring = require('querystring');
 
@@ -3659,7 +3658,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       });
       ```
 
-      ```php title="php"
+      ```php php
       function request() {
       	$url = "https://sandbox.transactworld.com/transactionServices/REST/v1/getCardsAndAccounts";
       	$data = "authentication.partnerId=489" .
@@ -3682,7 +3681,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       $responseData = request();
       ```
 
-      ```python title="python2.7"
+      ```python python2.7
       import urllib, urllib2, json
 
       def request():
@@ -3705,7 +3704,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       print responseData;
       ```
 
-      ```python title="python3"
+      ```python python3
       import urllib.request, urllib.parse, urllib.error, json
 
       def request():
@@ -3729,7 +3728,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       print (responseData)
       ```
 
-      ```ruby title="ruby"
+      ```ruby ruby
       require 'net/https'
       require 'uri'
       require 'json'
@@ -3751,7 +3750,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       puts request()
       ```
 
-      ```json title="json"
+      ```json json
       {
         "authentication": {
           "partnerId": "489",
@@ -3769,8 +3768,8 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
 
 <Tabs>
   <Tab title="Merchant">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "memberId": "11344",
        "customerId": "10179",
@@ -3811,7 +3810,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<memberId>11344</memberId>	
@@ -3856,8 +3855,8 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
   </Tab>
 
   <Tab title="Partner">
-    <CodeGroup>
-      ```json title="JSON"
+    <CodeGroup tabs={["JSON","XML"]}>
+      ```json JSON
       {
        "partnerId": "489",
        "customerId": "10180",
@@ -3898,7 +3897,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
       }
       ```
 
-      ```xml title="XML"
+      ```xml XML
       <?xml version='1.0' encoding='UTF-8' standalone='yes' ?/>
       <response>
       	<partnerId>489</partnerId>	
@@ -3945,7 +3944,7 @@ The `customer.customerId` parameters has to be send  *if customer specific are d
 
 ---
 
-<a id="hash"></a>
+<a id="hash" />
 
 ## Hashing Rule
 
@@ -3953,40 +3952,40 @@ Transactworld is supporting MD5 Cryptographic Hash for the authenticity of payme
 
 Below is the description of fields use for generating checksum:
 
-- memberId &lt;Merchant ID as shared by Transactworld>
-- secureKey &lt;Secure Key that can be generated through Transactworld's dashboard>
-- merchantTransactionId &lt;Unique transaction ID provided by merchant>
-- amount &lt;Amount of transaction>
-- cardNumber/bic &lt;Card number or bic through which you want to register>
-- amount &lt;Amount of transactions>
-- customerId &lt;Customer's ID generated against the card or account>
-- givenName &lt;First name of a Merchant>
-- surname &lt;Last name of a Merchant>
-- partner's secureKey &lt;Partner secure key that can be generated through Transactworld's dashboard >
-- merchant's secureKey &lt;Merchant secure key that can be generated through Transactworld's dashboard >
-- registrationId &lt;Generated after Card Registration>
+- memberId \<Merchant ID as shared by Transactworld>
+- secureKey \<Secure Key that can be generated through Transactworld's dashboard>
+- merchantTransactionId \<Unique transaction ID provided by merchant>
+- amount \<Amount of transaction>
+- cardNumber/bic \<Card number or bic through which you want to register>
+- amount \<Amount of transactions>
+- customerId \<Customer's ID generated against the card or account>
+- givenName \<First name of a Merchant>
+- surname \<Last name of a Merchant>
+- partner's secureKey \<Partner secure key that can be generated through Transactworld's dashboard >
+- merchant's secureKey \<Merchant secure key that can be generated through Transactworld's dashboard >
+- registrationId \<Generated after Card Registration>
 
 How to generate Checksum?
 
 A checksum has to be calculated with following combination & need to be send along with the authentication parameters in each server-to-server request:
 
-Store the data during a payment:<br /> &lt;memberId>|&lt;secureKey>|&lt;merchantTransactionId>|&lt;amount> 
+Store the data during a payment: \<memberId>|\<secureKey>|\<merchantTransactionId>|\<amount>
 
-Store the data as stand-alone:<br /> &lt;memberId>|&lt;secureKey>|&lt;cardNumber>/&lt;bic> 
+Store the data as stand-alone: \<memberId>|\<secureKey>|\<cardNumber>/\<bic>
 
-Using the stored payment data:<br /> &lt;memberId>|&lt;secureKey>|&lt;registrationId>|&lt;amount> 
+Using the stored payment data: \<memberId>|\<secureKey>|\<registrationId>|\<amount>
 
-Deleting the stored payment data:<br /> &lt;memberId>|&lt;secureKey>|&lt;registrationId> 
+Deleting the stored payment data: \<memberId>|\<secureKey>|\<registrationId>
 
-Customer registration by Merchant:<br /> &lt;merchantId>|&lt;Merchant's secureKey>|&lt;givenName>|&lt;surname>|&lt;email> 
+Customer registration by Merchant: \<merchantId>|\<Merchant's secureKey>|\<givenName>|\<surname>|\<email>
 
-Customer registration by Partner:<br /> &lt;partnerId>|&lt;Partner's secureKey>|&lt;givenName>|&lt;surname>|&lt;email> 
+Customer registration by Partner: \<partnerId>|\<Partner's secureKey>|\<givenName>|\<surname>|\<email>
 
-Getting list of cards and accounts by Merchant: <br /> &lt;merchantId>|&lt;Merchant's secureKey> 
+Getting list of cards and accounts by Merchant:  \<merchantId>|\<Merchant's secureKey>
 
-Getting list of cards and accounts by Partner: <br /> &lt;partnerId>|&lt;Partner's secureKey> 
+Getting list of cards and accounts by Partner:  \<partnerId>|\<Partner's secureKey>
 
-Getting list of Installment with Token: <br /> &lt;memberid>|&lt;secureKey>|&lt;registrationId> 
+Getting list of Installment with Token:  \<memberid>|\<secureKey>|\<registrationId>
 
 The Secure key varies, If the request is come from Partner then it must contain the Partner's secure key otherwise it will consider the Merchant's key.
 
@@ -3994,8 +3993,8 @@ The Secure key varies, If the request is come from Partner then it must contain 
 
 ### Sample Code
 
-<CodeGroup>
-  ```groovy title="groovy"
+<CodeGroup tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+  ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
   String values= "11344|secureKey|hcZRVi0AGc2jFZ82WNo1Ncs0oOYCdRvQ|50.00";
@@ -4005,7 +4004,7 @@ The Secure key varies, If the request is come from Partner then it must contain 
   }
   ```
 
-  ```java title="java"
+  ```java java
   public static String generateMD5Checksum()
   {
   String values= "11344|secureKey|hcZRVi0AGc2jFZ82WNo1Ncs0oOYCdRvQ|50.00";
@@ -4015,12 +4014,12 @@ The Secure key varies, If the request is come from Partner then it must contain 
   }
   ```
 
-  ```javascript title="node.js"
+  ```javascript node.js
   var values= "11344|secureKey|hcZRVi0AGc2jFZ82WNo1Ncs0oOYCdRvQ|50.00";
   var md5 = require('crypto').createHash('md5').update(values).digest(hex);
   ```
 
-  ```php title="php"
+  ```php php
   function generateMD5Checksum() {
   $values= "11344|secureKey|hcZRVi0AGc2jFZ82WNo1Ncs0oOYCdRvQ|50.00";
   $generatedCheckSum=md5($values);
@@ -4028,19 +4027,19 @@ The Secure key varies, If the request is come from Partner then it must contain 
   }
   ```
 
-  ```python title="python2.7"
+  ```python python2.7
   import hashlib
   values= "11344|secureKey|hcZRVi0AGc2jFZ82WNo1Ncs0oOYCdRvQ|50.00";
   md5hash1 = hashlib.md5(values).hexdigest()
   ```
 
-  ```python title="python3"
+  ```python python3
   import hashlib
   values= "11344|secureKey|hcZRVi0AGc2jFZ82WNo1Ncs0oOYCdRvQ|50.00";
   md5hash1 = hashlib.md5(values.encode()).hexdigest()
   ```
 
-  ```ruby title="ruby"
+  ```ruby ruby
   require 'digest/md5'
   $values= "11344|secureKey|hcZRVi0AGc2jFZ82WNo1Ncs0oOYCdRvQ|50.00";
   md5hash1 = Digest::MD5.hexdigest( values)
