@@ -34,7 +34,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
 
 <Tabs>
   <Tab title="Merchant">
-    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```curl curl
       curl https://sandbox.transactworld.com/merchantServices/api/v1/customerSignup \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -305,7 +305,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
   </Tab>
 
   <Tab title="Partner">
-    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```bash curl
       curl https://sandbox.transactworld.com/merchantServices/api/v1/customerSignup \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -582,7 +582,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
 
 <Tabs>
   <Tab title="Merchant">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "memberId": "11344",
@@ -611,7 +611,7 @@ Customer sign up request is send over HTTPS to the `merchantServices/api/v1/cust
   </Tab>
 
   <Tab title="Partner">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "partnerId": "489",
@@ -656,7 +656,7 @@ For future operations you need the parameter `registrationId` which you get as a
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -1156,7 +1156,7 @@ For future operations you need the parameter `registrationId` which you get as a
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/payments \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -1655,7 +1655,7 @@ For future operations you need the parameter `registrationId` which you get as a
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "paymentId": "55312",
@@ -1720,7 +1720,7 @@ For future operations you need the parameter `registrationId` which you get as a
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "paymentId": "55312",
@@ -1785,7 +1785,7 @@ For future operations you need the parameter `registrationId` which you get as a
   </Tab>
 
   <Tab title="AMEX">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "paymentId": "55312",
@@ -1864,7 +1864,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/registrations \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -2222,7 +2222,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/registrations \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -2604,7 +2604,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
 
 <Tabs>
   <Tab title="VISA">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "registrationId": "kGuadVKOymeTYkuAYoxon2vKUzu88Po1",
@@ -2637,7 +2637,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
   </Tab>
 
   <Tab title="MC">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "registrationId": "OiUytVKOymeTYkuAYoxon2vKUzu88Po1",
@@ -2670,7 +2670,7 @@ Your second option for a registration is a stand-alone request to `/transactionS
   </Tab>
 
   <Tab title="AMEX">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "registrationId": "326HuVKOymeTYkuAYoxon2vKUzu88Po1",
@@ -2717,7 +2717,7 @@ When the customer has just registered his data but didn’t send the payment on 
 
 ## Sample Request
 
-<CodeGroup tabs={["curl","groovy","java","node.js","php","python","ruby"]}>
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python","ruby"]}>
   ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id} \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -2946,7 +2946,7 @@ When the customer has just registered his data but didn’t send the payment on 
 
 ## Sample Response
 
-<Image src="https://docs.transactworld.com/assets/img/ajax-loader.gif" alt="" width="66" height="66" />
+<Image src="https://docs.transactworld.com/assets/img/ajax-loader.gif" width="66" height="66" alt="" />
 
 ---
 
@@ -2975,7 +2975,7 @@ To get the list of Installment values, the request to be sent over `/transaction
 
 ## Sample Request
 
-<CodeGroup tabs={["curl","groovy","java","node.js","php","python","ruby"]}>
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python","ruby"]}>
   ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/getInstallmentWithToken/{id} \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -3141,7 +3141,7 @@ To get the list of Installment values, the request to be sent over `/transaction
 
 ## Sample Response
 
-<CodeGroup tabs={["JSON","XML"]}>
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
   ```json JSON
   {
    "registrationId": "ECctbYC5rprluSdQvsmRsSHS1v80f0u2",
@@ -3180,7 +3180,7 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
 
 ## Sample Request
 
-<CodeGroup tabs={["curl","groovy","java","node.js","php","python","ruby"]}>
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python","ruby"]}>
   ```bash curl
   curl https://sandbox.transactworld.com/transactionServices/REST/v1/paywithtoken/{id}\
   -d authentication.memberId=11344\
@@ -3331,7 +3331,7 @@ Sometimes it’s necessary to delete the stored registration. Therefore send the
 
 ## Sample Response
 
-<CodeGroup tabs={["JSON","XML"]}>
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
   ```json JSON
   {
    "registrationId": "kGuadVKOymeTYkuAYoxon2vKUzu88Po1",
@@ -3372,7 +3372,7 @@ The `customer.customerId` parameters has to be send  _if customer specific are d
 
 <Tabs>
   <Tab title="Merchant">
-    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/getCardsAndAccounts \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -3567,7 +3567,7 @@ The `customer.customerId` parameters has to be send  _if customer specific are d
   </Tab>
 
   <Tab title="Partner">
-    <CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+    <CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
       ```bash curl
       curl https://sandbox.transactworld.com/transactionServices/REST/v1/getCardsAndAccounts \
       curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -3768,7 +3768,7 @@ The `customer.customerId` parameters has to be send  _if customer specific are d
 
 <Tabs>
   <Tab title="Merchant">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "memberId": "11344",
@@ -3855,7 +3855,7 @@ The `customer.customerId` parameters has to be send  _if customer specific are d
   </Tab>
 
   <Tab title="Partner">
-    <CodeGroup tabs={["JSON","XML"]}>
+    <CodeGroup show-lines="true" tabs={["JSON","XML"]}>
       ```json JSON
       {
        "partnerId": "489",
@@ -3965,27 +3965,27 @@ Below is the description of fields use for generating checksum:
 - merchant's secureKey \<Merchant secure key that can be generated through Transactworld's dashboard >
 - registrationId \<Generated after Card Registration>
 
-How to generate Checksum?
+**How to generate Checksum?**
 
 A checksum has to be calculated with following combination & need to be send along with the authentication parameters in each server-to-server request:
 
-Store the data during a payment: \<memberId>|\<secureKey>|\<merchantTransactionId>|\<amount>
+**Store the data during a payment**: \<memberId>|\<secureKey>|\<merchantTransactionId>|\<amount>
 
-Store the data as stand-alone: \<memberId>|\<secureKey>|\<cardNumber>/\<bic>
+**Store the data as stand-alone**: \<memberId>|\<secureKey>|\<cardNumber>/\<bic>
 
-Using the stored payment data: \<memberId>|\<secureKey>|\<registrationId>|\<amount>
+**Using the stored payment data**: \<memberId>|\<secureKey>|\<registrationId>|\<amount>
 
-Deleting the stored payment data: \<memberId>|\<secureKey>|\<registrationId>
+**Deleting the stored payment data**: \<memberId>|\<secureKey>|\<registrationId>
 
-Customer registration by Merchant: \<merchantId>|\<Merchant's secureKey>|\<givenName>|\<surname>|\<email>
+**Customer registration by Merchant**: \<merchantId>|\<Merchant's secureKey>|\<givenName>|\<surname>|\<email>
 
-Customer registration by Partner: \<partnerId>|\<Partner's secureKey>|\<givenName>|\<surname>|\<email>
+**Customer registration by Partner**: \<partnerId>|\<Partner's secureKey>|\<givenName>|\<surname>|\<email>
 
-Getting list of cards and accounts by Merchant:  \<merchantId>|\<Merchant's secureKey>
+**Getting list of cards and accounts by Merchant**:  \<merchantId>|\<Merchant's secureKey>
 
-Getting list of cards and accounts by Partner:  \<partnerId>|\<Partner's secureKey>
+**Getting list of cards and accounts by Partner**:  \<partnerId>|\<Partner's secureKey>
 
-Getting list of Installment with Token:  \<memberid>|\<secureKey>|\<registrationId>
+**Getting list of Installment with Token**:  \<memberid>|\<secureKey>|\<registrationId>
 
 The Secure key varies, If the request is come from Partner then it must contain the Partner's secure key otherwise it will consider the Merchant's key.
 
@@ -3993,7 +3993,7 @@ The Secure key varies, If the request is come from Partner then it must contain 
 
 ### Sample Code
 
-<CodeGroup tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
   ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
@@ -4045,3 +4045,4 @@ The Secure key varies, If the request is come from Partner then it must contain 
   md5hash1 = Digest::MD5.hexdigest( values)
   ```
 </CodeGroup>
+
