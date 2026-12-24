@@ -27,7 +27,7 @@ To generate invoice merchant first needs to generate authentication token and se
 
 ## Sample Request
 
-<CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
   ```curl curl
   curl https://sandbox.transactworld.com/invoiceServices/REST/v1/generate \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -390,7 +390,7 @@ To generate invoice merchant first needs to generate authentication token and se
 
 ## Sample Response
 
-<CodeGroup tabs={["JSON","XML"]}>
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
   ```json JSON
   {
    "memberId": "11344",
@@ -453,7 +453,7 @@ Below is the description of fields use for generating checksum.
 - amount \<Amount of transaction>
 - merchantRedirectUrl \<Redirect URL which is given by merchant in request>
 
-How to generate Checksum ?
+**How to generate Checksum ?**
 
 Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:
 
@@ -463,7 +463,7 @@ Generate Invoice: \<memberId>|\<memberSecureKey>|\<merchantInvoiceId>|\<amount>|
 
 ### Sample Code
 
-<CodeGroup tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
   ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
@@ -517,3 +517,4 @@ Generate Invoice: \<memberId>|\<memberSecureKey>|\<merchantInvoiceId>|\<amount>|
 </CodeGroup>
 
 ---
+
