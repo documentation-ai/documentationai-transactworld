@@ -27,7 +27,7 @@ To regenerate invoice merchant first needs to generate authentication token and 
 
 ## Sample Request
 
-<CodeGroup tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
+<CodeGroup show-lines="true" tabs={["curl","groovy","java","node.js","php","python2.7","python3","ruby","json"]}>
   ```curl curl
   curl https://sandbox.transactworld.com/invoiceServices/REST/v1/regenerate \
   curl --header "AuthToken:eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjb25tZXJjaGFudDEiLCJyb2xlIjoibWVyY2hhbnQiLCJpc3MiOiJQWiIsImV4cCI6MTUwMTE0NjY0MX0.TFmGGKDUgkktmZQvrUTeox1buH1J6lgBVE3Mcy8OVjA"
@@ -260,7 +260,7 @@ To regenerate invoice merchant first needs to generate authentication token and 
 
 ## Sample Response
 
-<CodeGroup tabs={["JSON","XML"]}>
+<CodeGroup show-lines="true" tabs={["JSON","XML"]}>
   ```json JSON
   {
    "memberId": "11344",
@@ -322,17 +322,17 @@ Below is the description of fields use for generating checksum.
 - secureKey \<Secure Key that can be generated through Transactworld's dashboard>
 - merchantRedirectUrl \<This URL will receive the result of an asynchronous payment. It must be sent URL encoded>
 
-How to generate Checksum ?
+**How to generate Checksum ?**
 
 Checksum has to be calculated with following combination and need to be send along with the authentication parameters in each server-to-server request:
 
-Regenerate Invoice: \<invoiceId>|\<memberId>|\<secureKey>|\<merchantRedirectUrl>
+**Regenerate Invoice:** \<invoiceId>|\<memberId>|\<secureKey>|\<merchantRedirectUrl>
 
 ---
 
 ### Sample Code
 
-<CodeGroup tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
+<CodeGroup show-lines="true" tabs={["groovy","java","node.js","php","python2.7","python3","ruby"]}>
   ```groovy groovy
   import java.security.MessageDigest
   def generateMD5Checksum() {
@@ -386,3 +386,4 @@ Regenerate Invoice: \<invoiceId>|\<memberId>|\<secureKey>|\<merchantRedirectUrl>
 </CodeGroup>
 
 ---
+
